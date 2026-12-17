@@ -28,8 +28,13 @@ float fbm(vec2 p){
   return v;
 }
 vec3 foil(float t){
-  // pink -> lilac -> cyan -> mint -> gold
-  return .58+.42*cos(6.28318*(t+vec3(.0,.2,.45)));
+  // The aurora stops in a loop: iris, sky, cyan, mint, lime, back to iris.
+  t=fract(t)*5.;
+  vec3 c=mix(vec3(.55,.58,1.),vec3(.35,.66,1.),smoothstep(0.,1.,t));
+  c=mix(c,vec3(.31,.88,.94),smoothstep(1.,2.,t));
+  c=mix(c,vec3(.37,.95,.75),smoothstep(2.,3.,t));
+  c=mix(c,vec3(.85,.96,.42),smoothstep(3.,4.,t));
+  return mix(c,vec3(.55,.58,1.),smoothstep(4.,5.,t));
 }
 void main(){
   vec2 uv=gl_FragCoord.xy/u_res;
@@ -44,7 +49,7 @@ void main(){
   float folds=pow(1.-abs(fract(f*3.2+t*.8)-.5)*2.,8.);
   vec3 col=foil(f*1.3+r.y*.9+t*.6);
   float body=smoothstep(.42,.95,f);
-  vec3 c=vec3(.027,.02,.05);
+  vec3 c=vec3(.02,.027,.055);
   c+=col*(body*.62+folds*.42);
   c+=col*exp(-d*d*2.5)*.16;
   float vig=smoothstep(1.35,.15,length((uv-vec2(.68,.62))*vec2(1.25,1.)));
@@ -150,7 +155,7 @@ export default function HoloCanvas({className = ""}: {className?: string}) {
       className={className}
       style={{
         background:
-          "radial-gradient(55% 60% at 72% 38%, rgba(169,155,255,0.35), transparent 70%), radial-gradient(40% 45% at 88% 75%, rgba(125,227,244,0.22), transparent 70%), radial-gradient(35% 40% at 55% 20%, rgba(255,139,209,0.25), transparent 70%), var(--void)",
+          "radial-gradient(55% 60% at 72% 38%, rgba(90,169,255,0.35), transparent 70%), radial-gradient(40% 45% at 88% 75%, rgba(79,224,240,0.22), transparent 70%), radial-gradient(35% 40% at 55% 20%, rgba(139,147,255,0.25), transparent 70%), var(--void)",
       }}
     >
       <canvas

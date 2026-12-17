@@ -168,13 +168,13 @@ export default function ProcessStory() {
               <div
                 data-glow
                 className="pointer-events-none absolute -inset-8 -z-10 rounded-[40px] opacity-100 blur-3xl"
-                style={{background: "radial-gradient(60% 60% at 50% 50%, rgba(166,245,200,0.28), rgba(125,227,244,0.18) 45%, transparent 75%)"}}
+                style={{background: "radial-gradient(60% 60% at 50% 50%, rgba(94,242,191,0.28), rgba(79,224,240,0.18) 45%, transparent 75%)"}}
               />
               <div className="foil-border overflow-hidden rounded-2xl bg-night shadow-[0_60px_120px_-40px_rgba(0,0,0,0.95)]">
                 <div className="flex items-center gap-3 border-b border-line bg-night-2 px-4 py-3">
                   <span className="flex gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-pink" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-gold" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-iris" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-lime" />
                     <span className="h-2.5 w-2.5 rounded-full bg-mint" />
                   </span>
                   <span className="relative flex h-7 flex-1 items-center rounded-full bg-[rgba(255,255,255,0.06)] px-4 text-[13px] text-dim">
@@ -208,16 +208,16 @@ export default function ProcessStory() {
                     </div>
                     <div className="grid grid-cols-[1.1fr_1fr] items-center gap-[5%]">
                       <div className="space-y-[6%]">
-                        <span data-block className="block h-6 w-[92%] origin-left rounded-md bg-[rgba(255,139,209,0.3)]" />
-                        <span data-block className="block h-6 w-[70%] origin-left rounded-md bg-[rgba(255,139,209,0.3)]" />
+                        <span data-block className="block h-6 w-[92%] origin-left rounded-md bg-[rgba(139,147,255,0.3)]" />
+                        <span data-block className="block h-6 w-[70%] origin-left rounded-md bg-[rgba(139,147,255,0.3)]" />
                         <span data-block className="block h-2.5 w-[80%] origin-left rounded-full bg-[rgba(255,255,255,0.1)]" />
                         <span data-block className="block h-2.5 w-[64%] origin-left rounded-full bg-[rgba(255,255,255,0.1)]" />
                         <span className="flex gap-3 pt-2">
-                          <span data-block className="h-8 w-[30%] origin-left rounded-full bg-[rgba(125,227,244,0.4)]" />
+                          <span data-block className="h-8 w-[30%] origin-left rounded-full bg-[rgba(79,224,240,0.4)]" />
                           <span data-block className="h-8 w-[26%] origin-left rounded-full border border-line-strong" />
                         </span>
                       </div>
-                      <span data-block className="block aspect-[4/3] origin-left rounded-xl bg-[rgba(169,155,255,0.22)]" />
+                      <span data-block className="block aspect-[4/3] origin-left rounded-xl bg-[rgba(90,169,255,0.22)]" />
                     </div>
                     <div className="grid grid-cols-3 gap-[3%]">
                       {[0, 1, 2].map((k) => (
@@ -241,13 +241,13 @@ export default function ProcessStory() {
                   {/* Review notes, pinned where they apply. */}
                   <span
                     data-note
-                    className="absolute left-[6%] top-[22%] rounded-full bg-pink px-3 py-1.5 text-[12px] font-bold text-void opacity-0 shadow-lg"
+                    className="absolute left-[6%] top-[22%] rounded-full bg-iris px-3 py-1.5 text-[12px] font-bold text-void opacity-0 shadow-lg"
                   >
                     Make the headline bigger
                   </span>
                   <span
                     data-note
-                    className="absolute bottom-[14%] right-[8%] rounded-full bg-gold px-3 py-1.5 text-[12px] font-bold text-void opacity-0 shadow-lg"
+                    className="absolute bottom-[14%] right-[8%] rounded-full bg-lime px-3 py-1.5 text-[12px] font-bold text-void opacity-0 shadow-lg"
                   >
                     Show the seasonal offer
                   </span>

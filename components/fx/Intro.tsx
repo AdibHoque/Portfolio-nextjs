@@ -72,7 +72,7 @@ export default function Intro() {
         className="pointer-events-none absolute inset-0 opacity-60"
         style={{
           background:
-            "radial-gradient(60% 50% at 70% 30%, rgba(169,155,255,0.22), transparent 70%), radial-gradient(50% 40% at 20% 80%, rgba(255,139,209,0.18), transparent 70%)",
+            "radial-gradient(60% 50% at 70% 30%, rgba(90,169,255,0.22), transparent 70%), radial-gradient(50% 40% at 20% 80%, rgba(139,147,255,0.18), transparent 70%)",
         }}
       />
       <p className="relative font-serif text-lg italic text-dim">{SITE.tagline}</p>

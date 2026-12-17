@@ -7,7 +7,7 @@ import {formatDate, topicById, type Post} from "@/lib/journal";
 export default function PostCard({post}: {post: Post}) {
   return (
     <Holo as="article" className="foil-border flex h-full flex-col rounded-[24px] bg-night p-6 sm:p-7">
-      <p className="text-[14px] font-bold text-gold">{topicById(post.topic)?.label}</p>
+      <p className="text-[14px] font-bold text-lime">{topicById(post.topic)?.label}</p>
       <h3 className="title mt-4 text-[1.6rem] leading-[1.08]">
         <Link href={`/journal/${post.slug}`} className="after:absolute after:inset-0 after:z-[4] after:rounded-[24px]">
           {post.title}

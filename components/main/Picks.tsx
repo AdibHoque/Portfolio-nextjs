@@ -17,7 +17,7 @@ export default function Picks() {
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[90vh]"
         style={{
           background:
-            "radial-gradient(50% 55% at 20% 30%, rgba(255,139,209,0.16), transparent 70%), radial-gradient(45% 50% at 85% 20%, rgba(255,217,138,0.12), transparent 70%)",
+            "radial-gradient(50% 55% at 20% 30%, rgba(139,147,255,0.16), transparent 70%), radial-gradient(45% 50% at 85% 20%, rgba(216,246,106,0.12), transparent 70%)",
         }}
       />
 

@@ -65,7 +65,7 @@ export default function Showreel() {
         <p data-word className="display outline-text whitespace-nowrap text-[26vw] leading-[0.8]">
           Showreel Showreel
         </p>
-        <p data-word className="display whitespace-nowrap text-[26vw] leading-[0.8] text-[rgba(255,139,209,0.06)]">
+        <p data-word className="display whitespace-nowrap text-[26vw] leading-[0.8] text-[rgba(139,147,255,0.06)]">
           Ads that sell
         </p>
       </div>
@@ -107,7 +107,7 @@ export default function Showreel() {
                     {/* Shade and play mark. */}
                     <span
                       aria-hidden
-                      className="absolute inset-0 rounded-2xl bg-[linear-gradient(to_top,rgba(7,5,13,0.85),transparent_45%)]"
+                      className="absolute inset-0 rounded-2xl bg-[linear-gradient(to_top,rgba(5,7,14,0.85),transparent_45%)]"
                     />
                     <span
                       aria-hidden
@@ -123,7 +123,7 @@ export default function Showreel() {
                         <span className="title line-clamp-2 block text-[1.1rem] text-text sm:text-[1.45rem]">{ad.title}</span>
                         <span className="mt-1 block text-[13px] text-dim">{ad.businessType}</span>
                       </span>
-                      <span className="shrink-0 rounded-full bg-[rgba(7,5,13,0.6)] px-2.5 py-1 text-[12px] font-bold text-text backdrop-blur">
+                      <span className="shrink-0 rounded-full bg-[rgba(5,7,14,0.6)] px-2.5 py-1 text-[12px] font-bold text-text backdrop-blur">
                         {ad.duration}
                       </span>
                     </span>
@@ -151,7 +151,7 @@ export default function Showreel() {
         onClick={(e) => {
           if (e.target === dialog.current) close();
         }}
-        className="m-auto max-h-[92vh] w-[min(94vw,1100px)] overflow-visible bg-transparent p-0 text-text backdrop:bg-[rgba(7,5,13,0.88)] backdrop:backdrop-blur-md"
+        className="m-auto max-h-[92vh] w-[min(94vw,1100px)] overflow-visible bg-transparent p-0 text-text backdrop:bg-[rgba(5,7,14,0.88)] backdrop:backdrop-blur-md"
       >
         {open && (
           <div className="flex flex-col items-center gap-4">

@@ -99,13 +99,13 @@ export default function ToolSphere({items, className = ""}: {items: string[]; cl
     };
   }, []);
 
-  const tints = ["var(--pink)", "var(--lilac)", "var(--cyan)", "var(--mint)", "var(--gold)", "var(--text)"];
+  const tints = ["var(--iris)", "var(--sky)", "var(--cyan)", "var(--mint)", "var(--lime)", "var(--text)"];
 
   return (
     <div ref={box} aria-hidden className={`relative aspect-square select-none ${className}`}>
       <div
         className="absolute inset-[18%] rounded-full opacity-60 blur-3xl"
-        style={{background: "radial-gradient(circle, rgba(169,155,255,0.45), rgba(125,227,244,0.15) 55%, transparent 70%)"}}
+        style={{background: "radial-gradient(circle, rgba(90,169,255,0.45), rgba(79,224,240,0.15) 55%, transparent 70%)"}}
       />
       <div className="absolute inset-[8%] rounded-full border border-line" />
       <div className="absolute inset-[8%] rounded-full border border-line [transform:rotateX(72deg)]" />

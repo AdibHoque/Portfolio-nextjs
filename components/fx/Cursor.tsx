@@ -34,7 +34,7 @@ export default function Cursor() {
       gsap.to(r, {
         width: next === "label" ? 96 : next === "link" ? 64 : 36,
         height: next === "label" ? 96 : next === "link" ? 64 : 36,
-        backgroundColor: next === "label" ? "rgba(244,240,255,1)" : "rgba(244,240,255,0)",
+        backgroundColor: next === "label" ? "rgba(238,243,255,1)" : "rgba(238,243,255,0)",
         duration: 0.45,
         ease: "expo.out",
       });
@@ -73,7 +73,7 @@ export default function Cursor() {
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[90] hidden mix-blend-difference [.has-cursor_&]:block">
       <div
         ref={ring}
-        className="absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(244,240,255,0.7)] opacity-0"
+        className="absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(238,243,255,0.7)] opacity-0"
       >
         <span
           ref={label}

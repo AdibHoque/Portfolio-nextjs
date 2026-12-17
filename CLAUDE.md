@@ -25,7 +25,7 @@ The npm package name is `spaceportfolio` for legacy reasons.
 
 The owner asked for a fancy, deliberately rich site that amazes on first look, so this design spends motion freely. Keep it that way, and keep the quality floor: reduced motion respected, keyboard focus visible, no horizontal overflow at 390px.
 
-- **Midnight lit by holographic foil.** Surfaces are `void`/`night`/`night-2`; accents are the five foil stops (`pink`, `lilac`, `cyan`, `mint`, `gold`), usually together as the `--foil` gradient. Film grain sits over everything (`body::after`).
+- **Blue-black night lit by an aurora foil.** Surfaces are `void`/`night`/`night-2`; accents are the five foil stops (`iris` periwinkle, `sky` blue, `cyan`, `mint`, `lime`), usually together as the `--foil` gradient. The owner asked for a palette that is not pink-dominant: keep pink and magenta out. Film grain sits over everything (`body::after`).
 - **The hero is a live scene.** `HoloCanvas` is a WebGL domain-warp shader (paused off screen, a still frame for reduced motion). The name's letters bend their width axis toward the pointer; the roles scramble in turn; real work floats in depth and scatters on scroll.
 - **Work keeps its real shape.** Screenshots and posters are never cropped to a uniform card.
 - **Scroll stories:** `ProcessStory` (sticky; the brief types out, the browser goes wireframe, site, live) and `Work` (sticky sideways gallery, height set from the track). Both fall back to a plain column for reduced motion and on phones.
@@ -63,8 +63,8 @@ The owner asked for a fancy, deliberately rich site that amazes on first look, s
 
 ## Design system
 
-- **Tokens** are CSS variables in `app/globals.css` `:root`, mapped in `tailwind.config.ts`: `void`, `night`, `night-2`, `text`, `dim`, `faint`, `pink`, `lilac`, `cyan`, `mint`, `gold`, `line`, `line-strong`, plus `--foil`. They are plain `var()` colors, so Tailwind opacity modifiers (`bg-night/80`) do not work; use an arbitrary `rgba()` value instead.
-- **Contrast:** `text`, `dim` (9.2:1) and `faint` (5.5:1) all pass on every surface. Text on a foil fill is `void`.
+- **Tokens** are CSS variables in `app/globals.css` `:root`, mapped in `tailwind.config.ts`: `void`, `night`, `night-2`, `text`, `dim`, `faint`, `iris`, `sky`, `cyan`, `mint`, `lime`, `line`, `line-strong`, plus `--foil`. They are plain `var()` colors, so Tailwind opacity modifiers (`bg-night/80`) do not work; use an arbitrary `rgba()` value instead.
+- **Contrast:** `text`, `dim` (9.6:1 on `void`) and `faint` (5.9:1 on `void`, 5.0:1 on `night-2`) all pass on every surface. Text on a foil fill is `void` (7.4:1 or more on every stop).
 - **Component classes** in `globals.css`: `.shell` (page container), `.display` (Anybody, width from `--wdth`, uppercase: names and big section titles), `.title` (width 125, card and post titles), `.lead` (Fraunces italic), `.foil-text`, `.sheen-text`, `.outline-text`, `.foil-border`, `.glass`, `.holo`, `.btn-foil`/`.btn-glass`, `.chip`, `.link`, `.field`, `.label`, and `.prose-journal` for long-form text.
 - **Display sizes are vw-based.** When a title must fit a column, check its longest word at 390px and 1440px; `data-split` masks lines, so a word wider than its box gets cut off.
 - **Type: two families, two jobs.** Anybody (variable `wdth` 50–150 and `wght`; the hero animates both per letter, so `.display [data-l]` sets them on the letter itself) for display and interface; Fraunces (opsz, SOFT, italic) for reading text, leads and the Velvet & Vanity wordmark. Both come with fallback metrics on Next 13.5. Do **not** switch to Bricolage Grotesque, Newsreader, Instrument Serif/Sans, Schibsted Grotesk or other faces missing from `next/dist/server/capsize-font-metrics.json`: they build but ship no fallback metrics, so text shifts on load.

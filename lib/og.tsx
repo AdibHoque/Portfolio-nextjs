@@ -30,10 +30,10 @@ async function loadFonts(): Promise<Font[]> {
   }
 }
 
-const voidC = "#07050d";
-const text = "#f4f0ff";
-const dim = "#b4aacd";
-const foil = "linear-gradient(100deg, #ff8bd1 0%, #a99bff 25%, #7de3f4 50%, #a6f5c8 72%, #ffd98a 100%)";
+const voidC = "#05070e";
+const text = "#eef3ff";
+const dim = "#a8b4cc";
+const foil = "linear-gradient(100deg, #8b93ff 0%, #5aa9ff 25%, #4fe0f0 50%, #5ef2bf 72%, #d8f66a 100%)";
 
 export async function renderCard({
   kicker,
@@ -59,7 +59,7 @@ export async function renderCard({
           padding: "60px 72px",
           backgroundColor: voidC,
           backgroundImage:
-            "radial-gradient(circle at 12% 0%, rgba(255,139,209,0.35), transparent 45%), radial-gradient(circle at 92% 10%, rgba(125,227,244,0.28), transparent 40%), radial-gradient(circle at 70% 110%, rgba(169,155,255,0.3), transparent 45%)",
+            "radial-gradient(circle at 12% 0%, rgba(139,147,255,0.35), transparent 45%), radial-gradient(circle at 92% 10%, rgba(79,224,240,0.28), transparent 40%), radial-gradient(circle at 70% 110%, rgba(90,169,255,0.3), transparent 45%)",
           color: text,
           fontFamily: "Anybody",
         }}

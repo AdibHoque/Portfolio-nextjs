@@ -3,28 +3,30 @@
 @tailwind utilities;
 
 :root {
-  /* Midnight, lit by holographic foil. */
-  --void: #07050d;
-  --night: #100b1d;
-  --night-2: #19122d;
-  --text: #f4f0ff;
-  --dim: #b4aacd;
-  --faint: #8a80a6;
-  --pink: #ff8bd1;
-  --lilac: #a99bff;
-  --cyan: #7de3f4;
-  --mint: #a6f5c8;
-  --gold: #ffd98a;
-  --line: rgba(244, 240, 255, 0.1);
-  --line-strong: rgba(244, 240, 255, 0.22);
+  /* Blue-black night, lit by an aurora foil: periwinkle, blue, cyan,
+     mint and a lime highlight. */
+  --void: #05070e;
+  --night: #0b1120;
+  --night-2: #131b30;
+  --text: #eef3ff;
+  --dim: #a8b4cc;
+  --faint: #7f8ba6;
+  --iris: #8b93ff;
+  --sky: #5aa9ff;
+  --cyan: #4fe0f0;
+  --mint: #5ef2bf;
+  --lime: #d8f66a;
+  --line: rgba(238, 243, 255, 0.1);
+  --line-strong: rgba(238, 243, 255, 0.22);
   --foil: linear-gradient(
     100deg,
-    #ff8bd1 0%,
-    #a99bff 20%,
-    #7de3f4 40%,
-    #a6f5c8 58%,
-    #ffd98a 76%,
-    #ff8bd1 100%
+    #8b93ff 0%,
+    #5aa9ff 18%,
+    #4fe0f0 36%,
+    #5ef2bf 54%,
+    #d8f66a 70%,
+    #5ef2bf 85%,
+    #8b93ff 100%
   );
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -57,7 +59,7 @@
   }
 
   ::selection {
-    background-color: var(--pink);
+    background-color: var(--iris);
     color: var(--void);
   }
 
@@ -135,10 +137,10 @@
       100deg,
       var(--text) 0%,
       var(--text) 38%,
-      var(--pink) 44%,
-      var(--lilac) 48%,
+      var(--iris) 44%,
+      var(--sky) 48%,
       var(--cyan) 52%,
-      var(--gold) 56%,
+      var(--lime) 56%,
       var(--text) 62%,
       var(--text) 100%
     );
@@ -207,12 +209,13 @@
       ),
       conic-gradient(
         from 200deg at var(--mx) var(--my),
-        #ff8bd1,
-        #a99bff,
-        #7de3f4,
-        #a6f5c8,
-        #ffd98a,
-        #ff8bd1
+        #8b93ff,
+        #5aa9ff,
+        #4fe0f0,
+        #5ef2bf,
+        #d8f66a,
+        #5ef2bf,
+        #8b93ff
       );
     mix-blend-mode: soft-light;
     opacity: 0.18;
@@ -232,7 +235,7 @@
     background-image: var(--foil);
     background-size: 200% 100%;
     animation: foil-shift 6s linear infinite;
-    box-shadow: 0 10px 40px -12px rgba(255, 139, 209, 0.55);
+    box-shadow: 0 10px 40px -12px rgba(139, 147, 255, 0.55);
   }
   .btn-glass {
     @apply btn glass text-text hover:border-[color:var(--line-strong)];
@@ -429,7 +432,7 @@
   font-variation-settings: "opsz" 18;
   font-size: 1.1875rem;
   line-height: 1.75;
-  color: #e7e1f5;
+  color: #dfe7f5;
 }
 .prose-journal > * + * {
   margin-top: 1.15em;
@@ -464,7 +467,7 @@
   text-underline-offset: 3px;
 }
 .prose-journal a:hover {
-  color: var(--pink);
+  color: var(--iris);
 }
 .prose-journal strong {
   font-weight: 650;
@@ -484,10 +487,10 @@
   margin-top: 0.45em;
 }
 .prose-journal li::marker {
-  color: var(--pink);
+  color: var(--iris);
 }
 .prose-journal blockquote {
-  border-left: 3px solid var(--lilac);
+  border-left: 3px solid var(--sky);
   padding-left: 1.1em;
   font-style: italic;
   color: var(--dim);

@@ -14,8 +14,8 @@ type AbilityId = (typeof SITE.abilities)[number]["id"];
 // Each card's foil accent, so the three read as one set and still differ.
 const accent: Record<AbilityId, string> = {
   build: "var(--cyan)",
-  create: "var(--pink)",
-  curate: "var(--gold)",
+  create: "var(--iris)",
+  curate: "var(--lime)",
 };
 
 function AgentWindow() {
@@ -28,10 +28,10 @@ function AgentWindow() {
     {who: "agent", text: "Updated. Preview is ready."},
   ];
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-[rgba(7,5,13,0.75)] text-[12.5px] leading-[1.55]">
+    <div className="overflow-hidden rounded-xl border border-line bg-[rgba(5,7,14,0.75)] text-[12.5px] leading-[1.55]">
       <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
-        <span className="h-2 w-2 rounded-full bg-pink" />
-        <span className="h-2 w-2 rounded-full bg-gold" />
+        <span className="h-2 w-2 rounded-full bg-iris" />
+        <span className="h-2 w-2 rounded-full bg-lime" />
         <span className="h-2 w-2 rounded-full bg-mint" />
         <span className="ml-2 text-[11px] text-faint">agent session</span>
       </div>
@@ -44,7 +44,7 @@ function AgentWindow() {
           >
             <span
               className="shrink-0 font-bold"
-              style={{color: l.who === "you" ? "var(--pink)" : "var(--cyan)"}}
+              style={{color: l.who === "you" ? "var(--iris)" : "var(--cyan)"}}
             >
               {l.who === "you" ? "You" : "Agent"}
             </span>
@@ -80,8 +80,8 @@ function ReelStrip() {
         ))}
       </div>
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,var(--void)_0%,transparent_22%,transparent_78%,var(--void)_100%)]" />
-      <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-[rgba(7,5,13,0.7)] px-2.5 py-1 text-[11px] font-bold text-text backdrop-blur">
-        <span className="h-1.5 w-1.5 rounded-full bg-pink" style={{animation: "rec 1.2s steps(1) infinite"}} />
+      <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-[rgba(5,7,14,0.7)] px-2.5 py-1 text-[11px] font-bold text-text backdrop-blur">
+        <span className="h-1.5 w-1.5 rounded-full bg-iris" style={{animation: "rec 1.2s steps(1) infinite"}} />
         Rec
       </span>
     </div>
@@ -91,9 +91,9 @@ function ReelStrip() {
 function PinFan({titles}: {titles: string[]}) {
   // Three guides as pins, fanned like a board, with a save badge.
   const tints = [
-    "linear-gradient(160deg,#ff8bd1,#a99bff)",
-    "linear-gradient(160deg,#ffd98a,#ff8bd1)",
-    "linear-gradient(160deg,#7de3f4,#a6f5c8)",
+    "linear-gradient(160deg,#8b93ff,#5aa9ff)",
+    "linear-gradient(160deg,#d8f66a,#5ef2bf)",
+    "linear-gradient(160deg,#4fe0f0,#5ef2bf)",
   ];
   return (
     <div className="relative h-[300px]">
@@ -109,7 +109,7 @@ function PinFan({titles}: {titles: string[]}) {
             animationDelay: `${i * 0.7}s`,
           }}
         >
-          <div className="aspect-[2/3] rounded-lg bg-[rgba(7,5,13,0.14)] p-3">
+          <div className="aspect-[2/3] rounded-lg bg-[rgba(5,7,14,0.14)] p-3">
             <p className="text-[10px] font-bold opacity-80">Velvet &amp; Vanity</p>
             <p className="mt-2 line-clamp-6 font-serif text-[14px] italic leading-[1.15]">{t}</p>
           </div>

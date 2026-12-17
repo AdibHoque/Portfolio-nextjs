@@ -42,7 +42,7 @@ export const Contact = () => {
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(40% 45% at 80% 60%, rgba(125,227,244,0.14), transparent 70%), radial-gradient(35% 40% at 15% 80%, rgba(169,155,255,0.16), transparent 70%)",
+            "radial-gradient(40% 45% at 80% 60%, rgba(79,224,240,0.14), transparent 70%), radial-gradient(35% 40% at 15% 80%, rgba(90,169,255,0.16), transparent 70%)",
         }}
       />
       <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-10">

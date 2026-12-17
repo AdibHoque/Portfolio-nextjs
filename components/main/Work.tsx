@@ -135,8 +135,8 @@ export default function Work() {
                   <div data-drift>
                     <Holo max={6} className="foil-border overflow-hidden rounded-2xl bg-night shadow-[0_60px_120px_-40px_rgba(0,0,0,0.95)]">
                       <div className="flex items-center gap-1.5 border-b border-line bg-night-2 px-4 py-2.5">
-                        <span className="h-2.5 w-2.5 rounded-full bg-pink" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-gold" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-iris" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-lime" />
                         <span className="h-2.5 w-2.5 rounded-full bg-mint" />
                         <span className="ml-3 truncate text-[12px] text-faint">
                           {new URL(p.link).host.replace(/^www\./, "")}

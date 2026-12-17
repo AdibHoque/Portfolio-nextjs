@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   },
   description: SITE.description,
   applicationName: SITE.name,
-  themeColor: "#07050D",
+  themeColor: "#05070e",
   authors: [{name: SITE.name, url: SITE.url}],
   creator: SITE.name,
   publisher: SITE.name,

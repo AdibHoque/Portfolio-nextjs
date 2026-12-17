@@ -55,8 +55,8 @@ function CardFace({id}: {id: (typeof cards)[number]["id"]}) {
     return (
       <div className="foil-border overflow-hidden rounded-xl bg-night shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]">
         <div className="flex items-center gap-1.5 border-b border-line bg-night-2 px-3 py-2">
-          <span className="h-2 w-2 rounded-full bg-pink" />
-          <span className="h-2 w-2 rounded-full bg-gold" />
+          <span className="h-2 w-2 rounded-full bg-iris" />
+          <span className="h-2 w-2 rounded-full bg-lime" />
           <span className="h-2 w-2 rounded-full bg-mint" />
           <span className="ml-2 h-3 flex-1 rounded-full bg-[rgba(255,255,255,0.06)]" />
         </div>
@@ -77,8 +77,8 @@ function CardFace({id}: {id: (typeof cards)[number]["id"]}) {
     return (
       <div className="foil-border relative overflow-hidden rounded-xl shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]">
         <Image src={src} alt="" width={1080} height={1920} sizes="16vw" className="h-auto w-full" />
-        <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-[rgba(7,5,13,0.6)] px-2 py-0.5 text-[10px] font-bold text-text backdrop-blur">
-          <span className="h-1.5 w-1.5 rounded-full bg-pink [animation:rec_1.2s_infinite]" />
+        <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-[rgba(5,7,14,0.6)] px-2 py-0.5 text-[10px] font-bold text-text backdrop-blur">
+          <span className="h-1.5 w-1.5 rounded-full bg-iris [animation:rec_1.2s_infinite]" />
           REC
         </span>
       </div>
@@ -88,7 +88,7 @@ function CardFace({id}: {id: (typeof cards)[number]["id"]}) {
   return (
     <div
       className="foil-border flex aspect-[2/3] flex-col justify-between overflow-hidden rounded-xl p-3 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]"
-      style={{background: "linear-gradient(160deg, #ff8bd1, #a99bff 55%, #7de3f4)"}}
+      style={{background: "linear-gradient(160deg, #8b93ff, #5aa9ff 55%, #4fe0f0)"}}
     >
       <span className="font-serif text-[0.7vw] italic text-void">Velvet &amp; Vanity</span>
       <span className="title text-[1.05vw] leading-[1] text-void">Cozy winter beauty gifts</span>
@@ -227,7 +227,7 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            "linear-gradient(to top, var(--void) 0%, rgba(7,5,13,0.75) 22%, transparent 55%), radial-gradient(70% 60% at 10% 85%, rgba(7,5,13,0.8), transparent 70%)",
+            "linear-gradient(to top, var(--void) 0%, rgba(5,7,14,0.75) 22%, transparent 55%), radial-gradient(70% 60% at 10% 85%, rgba(5,7,14,0.8), transparent 70%)",
         }}
       />
 
@@ -250,8 +250,8 @@ export default function Hero() {
       <div className="mx-auto flex min-h-[100svh] w-full max-w-[1800px] flex-col justify-end px-5 pb-8 pt-28 sm:px-8 sm:pb-10 lg:px-12">
         <div data-in className="glass mb-6 inline-flex w-fit items-center gap-3 rounded-full py-2 pl-3 pr-5">
           <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inset-0 animate-ping rounded-full bg-pink opacity-60" />
-            <span className="relative h-2.5 w-2.5 rounded-full bg-pink" />
+            <span className="absolute inset-0 animate-ping rounded-full bg-iris opacity-60" />
+            <span className="relative h-2.5 w-2.5 rounded-full bg-iris" />
           </span>
           <span
             ref={role}

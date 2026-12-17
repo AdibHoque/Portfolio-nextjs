@@ -149,7 +149,7 @@ export default function Header() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(60% 40% at 80% 10%, rgba(169,155,255,0.25), transparent 70%), radial-gradient(50% 40% at 10% 90%, rgba(255,139,209,0.2), transparent 70%)",
+              "radial-gradient(60% 40% at 80% 10%, rgba(90,169,255,0.25), transparent 70%), radial-gradient(50% 40% at 10% 90%, rgba(139,147,255,0.2), transparent 70%)",
           }}
         />
         <nav aria-label="Mobile" className="shell relative pb-10 pt-6">
