@@ -32,12 +32,11 @@ export const SITE = {
   // Leave a value empty to hide it everywhere.
   socials: {
     github: "https://github.com/AdibHoque",
-    linkedin: "https://www.linkedin.com/in/adibhoque",
-    x: "https://x.com/AdibHoque",
+    linkedin: "https://www.linkedin.com/in/adib-hoque",
+    x: "https://x.com/AdibHoque04",
     pinterest: "https://www.pinterest.com/Velvet_and_Vanity/",
-    // TODO: paste the video channel URLs. Links render only when set.
-    youtube: "",
-    facebook: "",
+    youtube: "https://www.youtube.com/@adibhoque",
+    facebook: "https://www.facebook.com/adibhoque04/",
   },
 
   knowsAbout: [

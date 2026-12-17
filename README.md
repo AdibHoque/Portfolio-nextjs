@@ -53,5 +53,4 @@ Affiliate posts get the disclosure note automatically. Amazon links get the stor
 
 ## Before publishing
 
-- Fill in `socials.youtube` and `socials.facebook` in `constants/site.ts` to show the video channel links.
 - Check each product's ASIN still points to the listing the post describes.
