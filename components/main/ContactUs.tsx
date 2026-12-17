@@ -35,95 +35,90 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="shell mt-24 sm:mt-32">
-      <h2 className="border-b border-line pb-4 text-sm font-medium text-muted">
-        Contact
-      </h2>
+    <section id="contact" aria-labelledby="contact-title" className="on-blush">
+      <div className="shell">
+        <div className="grid gap-12 border-t border-line py-20 sm:py-28 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <h2 id="contact-title" className="title text-[clamp(2.75rem,7vw,5.25rem)]">
+              {SITE.contact.title}
+            </h2>
+            <p className="mt-6 max-w-[34ch] font-serif text-[1.25rem] leading-[1.6]">
+              {SITE.contact.line}
+            </p>
+            <p className="mt-6 text-[15px] text-muted">
+              Or email me directly:{" "}
+              <a href={`mailto:${SITE.email}`} className="link text-ink">
+                {SITE.email}
+              </a>
+            </p>
+          </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-5">
-          <p className="max-w-[34ch] text-2xl leading-[1.35] tracking-[-0.015em] text-ink sm:text-[1.75rem]">
-            Have something you want built? Send a note and I&apos;ll reply
-            within a day.
-          </p>
-          <p className="mt-6 text-sm text-muted">
-            Or email me directly:{" "}
-            <a href={`mailto:${SITE.email}`} className="link text-ink">
-              {SITE.email}
-            </a>
-          </p>
-        </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <form ref={form} onSubmit={sendEmail} className="space-y-7">
+              <div>
+                <label htmlFor="from_name" className="block text-sm font-semibold">
+                  Your name
+                </label>
+                <input
+                  id="from_name"
+                  name="from_name"
+                  type="text"
+                  required
+                  autoComplete="name"
+                  className="field"
+                />
+              </div>
 
-        <div className="lg:col-span-6 lg:col-start-7">
-          <form ref={form} onSubmit={sendEmail} className="space-y-6">
-            <div>
-              <label htmlFor="from_name" className="block text-sm text-muted">
-                Your name
-              </label>
-              <input
-                id="from_name"
-                name="from_name"
-                type="text"
-                required
-                autoComplete="name"
-                className="field"
-              />
-            </div>
+              <div>
+                <label htmlFor="from_email" className="block text-sm font-semibold">
+                  Email
+                </label>
+                <input
+                  id="from_email"
+                  name="from_email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  className="field"
+                />
+              </div>
 
-            <div>
-              <label htmlFor="from_email" className="block text-sm text-muted">
-                Email
-              </label>
-              <input
-                id="from_email"
-                name="from_email"
-                type="email"
-                required
-                autoComplete="email"
-                className="field"
-              />
-            </div>
+              <div>
+                <label htmlFor="message" className="block text-sm font-semibold">
+                  What do you have in mind?
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows={4}
+                  className="field resize-y"
+                />
+              </div>
 
-            <div>
-              <label htmlFor="message" className="block text-sm text-muted">
-                What do you need?
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                required
-                rows={4}
-                className="field resize-y"
-              />
-            </div>
+              <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+                <button
+                  type="submit"
+                  disabled={state === "sending"}
+                  className="btn-wine"
+                >
+                  {state === "sending" ? "Sending…" : "Send message"}
+                </button>
 
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <button
-                type="submit"
-                disabled={state === "sending"}
-                className="btn-ink"
-              >
-                {state === "sending" ? "Sending…" : "Send message"}
-              </button>
-
-              <p
-                role="status"
-                aria-live="polite"
-                className="text-sm text-muted"
-              >
-                {state === "sent" &&
-                  "Sent. I'll get back to you within a day."}
-                {state === "error" && (
-                  <>
-                    That didn&apos;t send. Email me instead:{" "}
-                    <a href={`mailto:${SITE.email}`} className="link text-ink">
-                      {SITE.email}
-                    </a>
-                  </>
-                )}
-              </p>
-            </div>
-          </form>
+                <p role="status" aria-live="polite" className="text-[15px] text-muted">
+                  {state === "sent" && "Sent. I'll reply within a day."}
+                  {state === "error" && (
+                    <>
+                      That didn’t send. Email me instead:{" "}
+                      <a href={`mailto:${SITE.email}`} className="link text-ink">
+                        {SITE.email}
+                      </a>
+                    </>
+                  )}
+                </p>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </section>

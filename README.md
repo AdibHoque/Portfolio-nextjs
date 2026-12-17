@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# adibhoque.me
 
-## Getting Started
+The site of Adib Hoque: AI builder, content creator and affiliate marketer. It shows the apps he ships by directing AI agents, his video ads and Bangla documentaries, and a journal of beauty, home and AI tool posts that his Pinterest brand, Velvet & Vanity, links to.
 
-First, run the development server:
+Built with Next.js 13 (App Router), TypeScript and Tailwind CSS.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| To change | Edit |
+| --- | --- |
+| Name, profiles, homepage copy, Amazon store ID | `constants/site.ts` |
+| Projects | `constants/projects.json` (add `imageWidth`/`imageHeight` for each screenshot) |
+| Video ads and the hero frames | `constants/films.ts` |
+| Journal posts | `content/journal/*.md` |
+| Colors and type | `app/globals.css`, `tailwind.config.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Writing a journal post
 
-## Learn More
+Create `content/journal/<slug>.md`:
 
-To learn more about Next.js, take a look at the following resources:
+```markdown
+---
+title: "Six small decor gifts that make a room feel warmer"
+description: "One or two sentences for search results and the post list."
+date: 2026-12-17
+topic: home          # beauty, home, ai-tools, making-films or affiliate-notes
+affiliate: true      # true if any link earns a commission
+products:
+  - id: candle-warmer
+    name: "Candle Warmer Lamp"
+    brand: "Brand"
+    asin: "B0XXXXXXXX"
+    merchant: "Amazon"
+    note: "One line on what it is and who it suits."
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Write the post in Markdown. Put a product card on its own line:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+[[product:candle-warmer]]
+```
 
-## Deploy on Vercel
+Affiliate posts get the disclosure note automatically. Amazon links get the store ID and `rel="sponsored"` automatically. Don't add Amazon product photos or prices.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Before publishing
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- Fill in `socials.youtube` and `socials.facebook` in `constants/site.ts` to show the documentary channel links.
+- Check each product's ASIN still points to the listing the post describes.

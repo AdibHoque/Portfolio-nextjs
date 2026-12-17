@@ -1,47 +1,31 @@
 import raw from "./projects.json";
 
-export interface Project {
+// A product built by directing AI agents. Each one needs the screenshot's real
+// pixel size so next/image reserves the right box and never crops it.
+export interface BuiltProject {
   title: string;
   description: string;
   link: string;
   image: string;
-  // Native pixel size of the screenshot, used to reserve the right box before
-  // it loads. Without it next/image assumes a ratio and the screenshot crops.
   imageWidth: number;
   imageHeight: number;
-  clientcode: string | false;
-  servercode: string | false;
-  features: string[];
+  code: string | false;
+  builtWith: string[];
   technologies: string[];
-  vibeCodingTools?: string[];
 }
 
-const data = raw as {
-  main_projects: Project[];
-  vibe_coded_projects: Project[];
-  legacy_projects: Project[];
-};
+// An earlier app written by hand. Listed as text, without screenshots.
+export interface ArchiveProject {
+  title: string;
+  description: string;
+  link: string;
+  code: string | false;
+  technologies: string[];
+}
 
-// One ordered list: strongest work first. The old "Main / Vibe-Coded / Legacy"
-// tiers described how a project was made; that reads as a grading of his own
-// work, so the page presents them by name instead. The JSON keeps its groups
-// (it is the editor's file); only the flattening order matters here.
-export const projects: Project[] = [
-  ...data.main_projects,
-  ...data.vibe_coded_projects,
-  ...data.legacy_projects,
-];
+const data = raw as {ai_built: BuiltProject[]; hand_coded: ArchiveProject[]};
 
-// The featured case study. NextWear is the only project with a real card
-// through to payment, so it carries the page's longest look.
-//
-// VERIFY BEFORE SHIPPING: `role` and `year` are not recorded anywhere in
-// projects.json. They are left empty on purpose rather than guessed — an empty
-// row is honest, an invented one is not. Fill them in and the rows appear.
-export const featured = {
-  project: projects[0],
-  summary:
-    "A clothing store where the whole purchase happens on one screen: browse the catalogue, add to cart, check out with Stripe. Built with Next.js and TypeScript, cart state in Redux Toolkit, products in MongoDB.",
-  role: "",
-  year: "",
-};
+// Order in the JSON is the order on the page; the first is featured.
+export const built: BuiltProject[] = data.ai_built;
+export const featured = built[0];
+export const archive: ArchiveProject[] = data.hand_coded;

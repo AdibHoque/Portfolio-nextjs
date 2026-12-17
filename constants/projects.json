@@ -1,219 +1,92 @@
 {
-  "main_projects": [
+  "ai_built": [
     {
-      "title": "NextWear",
-      "description": "A modern e-commerce clothing store for browsing products, managing carts, and checking out securely.",
-      "image": "/ProjectImages/NextWear.png",
-      "imageWidth": 1616,
-      "imageHeight": 973,
-      "link": "https://nextwear.vercel.app/",
-      "clientcode": "https://github.com/AdibHoque/NextWear",
-      "servercode": "https://github.com/AdibHoque/NextWear",
-      "features": [
-        "Product Catalog",
-        "Cart",
-        "Stripe Checkout"
-      ],
-      "technologies": [
-        "TypeScript",
-        "TailwindCSS",
-        "React",
-        "Next.js",
-        "Redux Toolkit",
-        "MongoDB"
-      ]
-    },
-    {
-      "title": "EventVerse",
-      "description": "A full-stack event platform for discovering events, managing listings, and buying tickets online.",
-      "image": "/ProjectImages/EventVerse.png",
-      "imageWidth": 1662,
+      "title": "Cognition Ireland",
+      "description": "The website for a Dublin video-ad studio: industry pages, a gallery of its ads, pricing with a seasonal offer, and a start-a-project flow that opens WhatsApp or email.",
+      "image": "/ProjectImages/CognitionIreland.webp",
+      "imageWidth": 1660,
       "imageHeight": 946,
-      "link": "https://eventversely.vercel.app/",
-      "clientcode": "https://github.com/AdibHoque/EventVerse",
-      "servercode": "https://github.com/AdibHoque/EventVerse",
-      "features": [
-        "Event Management",
-        "Ticketing",
-        "Payments"
-      ],
-      "technologies": [
-        "TypeScript",
-        "TailwindCSS",
-        "React",
-        "Next.js",
-        "MongoDB"
-      ]
+      "link": "https://cognitionireland.com",
+      "code": false,
+      "builtWith": ["Claude Code"],
+      "technologies": ["Next.js", "Tailwind CSS", "Cloudflare"]
     },
-    {
-      "title": "Truebond Matrimony",
-      "description": "A matrimony platform for creating biodata, finding suitable partners, and unlocking premium features.",
-      "image": "/ProjectImages/TruebondMatrimony.png",
-      "imageWidth": 1662,
-      "imageHeight": 946,
-      "link": "https://truebond-matrimony.web.app/",
-      "clientcode": "https://github.com/AdibHoque/Truebond-Matrimony",
-      "servercode": "https://github.com/AdibHoque/Truebond-Matrimony-Backend",
-      "features": [
-        "Partner Search",
-        "Premium Plans",
-        "Payments"
-      ],
-      "technologies": [
-        "JavaScript",
-        "TailwindCSS",
-        "React",
-        "Node.js",
-        "Express",
-        "MongoDB",
-        "Firebase"
-      ]
-    }
-  ],
-  "vibe_coded_projects": [
     {
       "title": "Noakhailla Agro",
-      "description": "An e-commerce store for selling farm products with stock tracking and cash-on-delivery ordering.",
+      "description": "An online store for farm products, with stock tracking and cash-on-delivery ordering.",
       "image": "/ProjectImages/NoakhaillaAgro.png",
       "imageWidth": 1660,
       "imageHeight": 948,
       "link": "https://noakhailla-agro.vercel.app/",
-      "clientcode": false,
-      "servercode": false,
-      "features": [
-        "Product Management",
-        "Cart",
-        "Payments"
-      ],
-      "technologies": [
-        "TypeScript",
-        "React",
-        "Next.js",
-        "TailwindCSS",
-        "MongoDB",
-        "Vercel Analytics"
-      ],
-      "vibeCodingTools": [
-        "Claude Code",
-        "Codex",
-        "v0"
-      ]
+      "code": false,
+      "builtWith": ["Claude Code", "Codex", "v0"],
+      "technologies": ["Next.js", "TypeScript", "MongoDB"]
     },
     {
       "title": "Marvel Watch Codex",
-      "description": "A mobile-first Marvel watch guide with curated watch orders, character timelines, ratings and viewing tips.",
+      "description": "A phone-first Marvel guide with watch orders, character timelines, ratings and viewing tips.",
       "image": "/ProjectImages/MarvelWatchCodex.png",
       "imageWidth": 1661,
       "imageHeight": 947,
       "link": "https://marvel-watch-codex.lovable.app",
-      "clientcode": false,
-      "servercode": false,
-      "features": [
-        "Watch Orders",
-        "Timelines",
-        "Ratings"
-      ],
-      "technologies": [
-        "TypeScript",
-        "React",
-        "TailwindCSS"
-      ],
-      "vibeCodingTools": [
-        "Lovable"
-      ]
+      "code": false,
+      "builtWith": ["Lovable"],
+      "technologies": ["React", "TypeScript"]
     },
     {
       "title": "Game Review Genie",
-      "description": "A chess analysis tool powered by Stockfish that reviews games, grades moves, and scores accuracy.",
+      "description": "A chess reviewer: paste a game and Stockfish grades every move and scores each player’s accuracy.",
       "image": "/ProjectImages/ChessReviewer.png",
       "imageWidth": 1663,
       "imageHeight": 946,
       "link": "https://chess-reviewer.lovable.app",
-      "clientcode": false,
-      "servercode": false,
-      "features": [
-        "Analysis",
-        "Move Grading",
-        "Accuracy Score"
-      ],
-      "technologies": [
-        "TypeScript",
-        "React",
-        "TailwindCSS"
-      ],
-      "vibeCodingTools": [
-        "Lovable"
-      ]
+      "code": false,
+      "builtWith": ["Lovable"],
+      "technologies": ["React", "Stockfish"]
     }
   ],
-  "legacy_projects": [
+  "hand_coded": [
+    {
+      "title": "NextWear",
+      "description": "A clothing store with a product catalogue, cart and Stripe checkout.",
+      "link": "https://nextwear.vercel.app/",
+      "code": "https://github.com/AdibHoque/NextWear",
+      "technologies": ["Next.js", "TypeScript", "Redux Toolkit", "MongoDB"]
+    },
+    {
+      "title": "EventVerse",
+      "description": "An event platform for finding events, managing listings and buying tickets.",
+      "link": "https://eventversely.vercel.app/",
+      "code": "https://github.com/AdibHoque/EventVerse",
+      "technologies": ["Next.js", "TypeScript", "MongoDB"]
+    },
+    {
+      "title": "Truebond Matrimony",
+      "description": "A matrimony platform with biodata profiles, partner search and paid premium plans.",
+      "link": "https://truebond-matrimony.web.app/",
+      "code": "https://github.com/AdibHoque/Truebond-Matrimony",
+      "technologies": ["React", "Node.js", "Express", "MongoDB"]
+    },
     {
       "title": "JobSeekers BD",
-      "description": "An online job portal connecting seekers and employers through search, applications, and postings.",
-      "image": "/ProjectImages/JobSeekers.png",
-      "imageWidth": 1662,
-      "imageHeight": 946,
+      "description": "A job board connecting job seekers and employers through search, applications and postings.",
       "link": "https://jobseekers-bd.web.app/",
-      "clientcode": "https://github.com/AdibHoque/JobSeekers-BD",
-      "servercode": "https://github.com/AdibHoque/JobSeekers-BD-Backend",
-      "features": [
-        "Job Search",
-        "Applications",
-        "Job Posting"
-      ],
-      "technologies": [
-        "JavaScript",
-        "TailwindCSS",
-        "React",
-        "Node.js",
-        "Express",
-        "MongoDB",
-        "Firebase"
-      ]
+      "code": "https://github.com/AdibHoque/JobSeekers-BD",
+      "technologies": ["React", "Node.js", "Express", "MongoDB"]
     },
     {
       "title": "TrekTravels",
-      "description": "A travel platform for discovering destinations and exploring curated tour and travel experiences.",
-      "image": "/ProjectImages/TrekTravels.png",
-      "imageWidth": 1615,
-      "imageHeight": 974,
+      "description": "A travel site for browsing destinations and curated tour packages.",
       "link": "https://trek-travels.web.app/",
-      "clientcode": "https://github.com/AdibHoque/Trek-Travels",
-      "servercode": "https://github.com/AdibHoque/Trek-Travels-Backend",
-      "features": [
-        "Tour Packages",
-        "Destinations",
-        "Booking"
-      ],
-      "technologies": [
-        "JavaScript",
-        "React",
-        "Vite",
-        "TailwindCSS",
-        "Firebase"
-      ]
+      "code": "https://github.com/AdibHoque/Trek-Travels",
+      "technologies": ["React", "Firebase"]
     },
     {
       "title": "LuxeLife Estates",
-      "description": "A real estate platform for discovering property listings and exploring luxury estate opportunities.",
-      "image": "/ProjectImages/LuxelifeEstates.png",
-      "imageWidth": 1614,
-      "imageHeight": 974,
+      "description": "A real-estate site for browsing luxury property listings.",
       "link": "https://luxelife-estates.web.app/",
-      "clientcode": "https://github.com/AdibHoque/Luxelife-Estates",
-      "servercode": "https://github.com/AdibHoque/Luxelife-Estates",
-      "features": [
-        "Property Listings",
-        "Search",
-        "Details"
-      ],
-      "technologies": [
-        "JavaScript",
-        "React",
-        "Vite",
-        "TailwindCSS",
-        "Firebase"
-      ]
+      "code": "https://github.com/AdibHoque/Luxelife-Estates",
+      "technologies": ["React", "Firebase"]
     }
   ]
 }

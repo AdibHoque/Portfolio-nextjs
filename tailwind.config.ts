@@ -5,20 +5,30 @@ const config: Config = {
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./lib/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
       colors: {
-        paper: "var(--paper)",
+        // Two surfaces: velvet for watching, blush paper for reading.
+        velvet: "var(--velvet)",
+        "velvet-raised": "var(--velvet-raised)",
+        blush: "var(--blush)",
+        petal: "var(--petal)",
+        // Text and accents, named by the surface they sit on.
         ink: "var(--ink)",
-        muted: "var(--ink-muted)",
-        faint: "var(--ink-faint)",
+        muted: "var(--muted)",
+        "muted-dark": "var(--muted-dark)",
+        rose: "var(--rose)",
+        wine: "var(--wine)",
         line: "var(--line)",
         "line-strong": "var(--line-strong)",
-        accent: "var(--accent)",
+        "line-dark": "var(--line-dark)",
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        // Archivo carries display and interface text; Literata carries reading.
+        sans: ["var(--font-archivo)", "system-ui", "sans-serif"],
+        serif: ["var(--font-literata)", "Georgia", "serif"],
       },
     },
   },

@@ -1,15 +1,15 @@
 import type {MetadataRoute} from "next";
+import {SITE} from "@/constants/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Adib Hoque — Frontend Developer",
-    short_name: "Adib Hoque",
-    description:
-      "Portfolio of Adib Hoque, a frontend developer building web products with React, Next.js and TypeScript.",
+    name: SITE.title,
+    short_name: SITE.name,
+    description: SITE.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#EFF0EE",
-    theme_color: "#EFF0EE",
+    background_color: "#F4E9E6",
+    theme_color: "#2A0E1C",
     icons: [
       {
         src: "/favicon.ico",
