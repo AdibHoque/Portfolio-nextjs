@@ -6,7 +6,10 @@ import Intro from "@/components/fx/Intro";
 import Motion from "@/components/fx/Motion";
 import Footer from "@/components/main/Footer";
 import Header from "@/components/main/Header";
-import {SITE, SITE_KEYWORDS, ownedProfiles} from "@/constants/site";
+import JsonLd from "@/components/JsonLd";
+import {SITE, SITE_KEYWORDS, X_HANDLE} from "@/constants/site";
+import {rssAlternate, siteCard} from "@/lib/meta";
+import {siteGraph} from "@/lib/schema";
 
 // Two families with two jobs. Anybody sets display and interface type; its
 // width axis (50 to 150) is what the kinetic name and hover effects animate.
@@ -47,10 +50,9 @@ export const metadata: Metadata = {
   creator: SITE.name,
   publisher: SITE.name,
   keywords: SITE_KEYWORDS,
-  alternates: {
-    canonical: "/",
-    types: {"application/rss+xml": `${SITE.url}/journal/rss.xml`},
-  },
+  // No canonical here: it would be inherited by every page without its own,
+  // the 404 included. Each page sets one through lib/meta.ts.
+  alternates: {types: rssAlternate},
   robots: {
     index: true,
     follow: true,
@@ -65,60 +67,21 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: SITE.locale,
-    url: SITE.url,
     siteName: SITE.name,
     title: SITE.title,
     description: SITE.description,
+    images: [siteCard],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE.title,
     description: SITE.description,
-    creator: "@AdibHoque",
+    ...(X_HANDLE ? {creator: X_HANDLE, site: X_HANDLE} : {}),
   },
   icons: {
     icon: "/favicon.ico",
   },
 };
-
-// Person + WebSite structured data: who the site is about, which profiles
-// are the same person, and what they do.
-function StructuredData() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": `${SITE.url}/#person`,
-        name: SITE.name,
-        url: SITE.url,
-        image: `${SITE.url}/opengraph-image`,
-        jobTitle: SITE.jobTitle,
-        description: SITE.description,
-        email: `mailto:${SITE.email}`,
-        sameAs: ownedProfiles.map((p) => p.href),
-        knowsAbout: SITE.knowsAbout,
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${SITE.url}/#website`,
-        url: SITE.url,
-        name: SITE.name,
-        description: SITE.description,
-        inLanguage: "en",
-        publisher: {"@id": `${SITE.url}/#person`},
-        about: {"@id": `${SITE.url}/#person`},
-      },
-    ],
-  };
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd)}}
-    />
-  );
-}
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
@@ -131,7 +94,8 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
         <script dangerouslySetInnerHTML={{__html: bootScript}} />
       </head>
       <body className="overflow-x-hidden bg-void font-sans text-text antialiased">
-        <StructuredData />
+        {/* Who the site is about, his brand, and the site itself. */}
+        <JsonLd graph={siteGraph()} />
         <Intro />
         <a
           href="#main"

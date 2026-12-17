@@ -12,26 +12,41 @@ export const topics = [
     id: "beauty",
     label: "Beauty",
     blurb: "Vanity favorites and gift ideas for Velvet & Vanity readers.",
+    title: "Beauty gift ideas and vanity favorites",
+    description:
+      "Beauty gift ideas and vanity favorites from Velvet & Vanity: small, giftable picks with a note on who each one suits, and every affiliate link marked.",
   },
   {
     id: "home",
     label: "Home",
     blurb: "Cozy decor, shelf styling and small things that change a room.",
+    title: "Cozy home decor picks and gift ideas",
+    description:
+      "Cozy home decor picks from Velvet & Vanity: candlelight, table styling, shelf ideas and small gifts that make a room feel warmer.",
   },
   {
     id: "ai-tools",
     label: "AI tools",
     blurb: "The tools I build and film with, and what each one is good for.",
+    title: "AI tools for building apps and making videos",
+    description:
+      "The AI tools Adib Hoque uses to build apps and websites, make video ads and run a Pinterest brand, and what each one is good for.",
   },
   {
     id: "making-films",
     label: "Making films",
     blurb: "How I make videos and ads with AI, step by step.",
+    title: "How to make videos and ads with AI",
+    description:
+      "How Adib Hoque makes video ads and films with AI, step by step: from a short brief to a finished file for Reels, TikTok and YouTube.",
   },
   {
     id: "affiliate-notes",
     label: "Affiliate notes",
     blurb: "What I’ve learned running an affiliate brand on Pinterest.",
+    title: "Affiliate marketing on Pinterest",
+    description:
+      "What Adib Hoque has learned running Velvet & Vanity, an affiliate brand on Pinterest: the rules, the disclosures and what to check before the first pin.",
   },
 ] as const;
 
@@ -69,6 +84,7 @@ export interface Post {
   affiliate: boolean;
   products: Product[];
   body: string;
+  words: number;
   readingMinutes: number;
 }
 
@@ -99,6 +115,7 @@ function readPost(file: string): Post {
       note: smarten(p.note),
     })),
     body: content,
+    words,
     readingMinutes: Math.max(1, Math.round(words / 220)),
   };
 }

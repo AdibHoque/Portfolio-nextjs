@@ -33,12 +33,12 @@ The owner asked for a fancy, deliberately rich site that amazes on first look, s
 
 ## Architecture
 
-- **`app/layout.tsx`**: an inline boot script (sets `motion` on `<html>` when motion is allowed, `intro` on the first homepage visit of a session, and removes both after 4s if `motion-ready` never arrives), `Intro`, skip link, `Header`, `#main`, `Footer`, `Cursor`, `Motion`, Person/WebSite JSON-LD, fonts.
-- **`app/page.tsx`**: `Hero → Marquee → Abilities → ProcessStory → Work → Showreel → Toolkit → Picks → About → Contact`. Keep `Header.tsx`'s links in sync with the section ids `#work`, `#films`, `#picks`, `#about`, `#contact`.
+- **`app/layout.tsx`**: an inline boot script (sets `motion` on `<html>` when motion is allowed, `intro` on the first homepage visit of a session, and removes both after 4s if `motion-ready` never arrives), `Intro`, skip link, `Header`, `#main`, `Footer`, `Cursor`, `Motion`, the site-wide JSON-LD (`siteGraph()`), fonts. It sets no canonical: that would leak to the 404.
+- **`app/page.tsx`**: `Hero → Marquee → Abilities → ProcessStory → Work → Showreel → Toolkit → Picks → About → Faq → Contact`, plus the homepage JSON-LD (ProfilePage, the built work as an ItemList, FAQPage). Keep `Header.tsx`'s links in sync with the section ids `#work`, `#films`, `#picks`, `#about`, `#contact`.
 - **`components/fx/`**: `Intro` (once-per-session curtain, fires `intro:done`), `Motion` (the scroll engine, below), `Cursor` (mouse only; `data-cursor="Play"` on an element shows a label), `HoloCanvas`, `Holo` (tilt + foil sheen card), `Magnetic`, `ToolSphere`.
 - **`components/main/`**: homepage sections. `Hero`, `Header`, `ProcessStory`, `Work`, `Showreel` (native `<dialog>` lightbox) and `ContactUs` are client components; the rest are server components, keep them that way.
 - **`components/journal/`**: `PostCard`, `PostList`, `ProductCard`, `AffiliateNote`, `TopicNav`. `components/LegalPage.tsx` frames `/disclosure` and `/privacy`; `components/PageHalo.tsx` is the foil light at the top of every inner page.
-- **Journal routes**: `app/journal` (index), `app/journal/[slug]` (post + per-post OG image), `app/journal/topic/[topic]`, `app/journal/rss.xml`. All statically generated.
+- **Journal routes**: `app/journal` (index + OG image), `app/journal/[slug]` (post + OG image), `app/journal/topic/[topic]` (topic + OG image), `app/journal/rss.xml`. All statically generated.
 
 ### Motion engine
 
@@ -46,12 +46,24 @@ The owner asked for a fancy, deliberately rich site that amazes on first look, s
 
 ### Content layer
 
-- **`constants/site.ts`**: identity, profiles (`socials`; an empty string hides a profile everywhere), SEO keywords, the Amazon store ID and disclosure sentence, and all homepage copy (`hero`, `abilities`, `process`, `work`, `films`, `toolkit`, `picks`, `velvet`, `about`, `contact`). Copy edits belong here.
+- **`constants/site.ts`**: identity, profiles (`socials`; an empty string hides a profile everywhere), SEO keywords, the Amazon store ID and disclosure sentence, all homepage copy (`hero`, `abilities`, `process`, `work`, `films`, `toolkit`, `picks`, `velvet`, `about`, `contact`), and `FAQ`. Copy edits belong here.
 - **`constants/projects.json`**: `ai_built` (with screenshots, a plain-language `kind`, `builtWith` naming the AI tools) and `hand_coded` (the archive, text only). `constants/projects.ts` exports `built`, `featured` (`built[0]`, the subject of `ProcessStory`) and `archive`.
 - **Each built project requires `imageWidth`/`imageHeight`** (the screenshot's real pixel size) so `next/image` reserves the right box. Read them off the image header when adding one.
 - **`constants/films.ts`**: the ads (posters in `public/work/ads`, videos streamed from `media.cognitionireland.com` only when the lightbox opens).
 - **`content/journal/*.md`**: one post per file; the file name is the slug. Frontmatter: `title`, `description`, `date` (YYYY-MM-DD), `topic` (one of the ids in `lib/journal.ts`), `affiliate` (true if any link earns a commission), optional `updated` and `products`. A line that is exactly `[[product:<id>]]` renders that product's card.
 - **`lib/journal.ts`** reads and renders posts (gray-matter + marked), curls quotes, and tags Amazon store links. **`lib/affiliate.ts`** builds Amazon links. **`lib/og.tsx`** renders social cards with Anybody and Fraunces fetched from Google Fonts at build time.
+
+## Search and AI assistants (SEO and GEO)
+
+The site is built to be found by search engines and to be read, quoted and recommended by AI assistants. Everything below is generated from the same data as the pages, so it can't drift.
+
+- **Per-page metadata goes through `pageMetadata()` in `lib/meta.ts`.** Next replaces a parent's `openGraph`, `twitter` and `alternates` objects whole, so a page that sets its own drops the layout's. The helper sets all three: canonical, RSS alternate, share title and URL, X handle (`X_HANDLE`, read from `socials.x`) and the site card. A route with its own `opengraph-image` file must pass `ownImage: true`: an image set in metadata replaces the generated one.
+- **JSON-LD is one connected graph** (`lib/schema.ts`, rendered by `components/JsonLd.tsx`): Person, Brand (Velvet & Vanity) and WebSite on every page; ProfilePage, work ItemList and FAQPage on the homepage; Blog on the journal; CollectionPage on topics; BlogPosting on posts; BreadcrumbList on all journal pages. Nodes refer to each other by `@id` (`ids`); a reference must be defined on the same page or carry its own name. No VideoObject or Product nodes: they need upload dates, offers or ratings the site doesn't have.
+- **The FAQ** (`FAQ` in `constants/site.ts`, `components/main/Faq.tsx`) answers the questions people ask about Adib in plain, self-contained sentences. The same text feeds the FAQPage schema and `/llms.txt`, so answers stay plain text; `link` shows only on the page. Keep every answer true to the rest of the site.
+- **`/llms.txt` and `/llms-full.txt`** (`lib/llms.ts`, the llmstxt.org format): a Markdown map of who Adib is, his work, the journal, the FAQ and his profiles; the full file adds every post's text. Product cards become plain text there: shopping links and their disclosure stay on the post page.
+- **`robots.ts`** allows everyone and also names the AI crawlers, on purpose. Don't block them.
+- **Headings must read correctly as plain text.** Text-only readers (crawlers, AI scrapers) drop CSS, so split or stacked words need a real space between them (`{" "}`), as in the hero name and "Selected work".
+- **Topics** in `lib/journal.ts` carry a search `title` and `description` beside the short `label` and `blurb` shown on the page.
 
 ## Affiliate rules (Amazon Associates)
 

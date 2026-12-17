@@ -506,3 +506,15 @@
   padding: 0.1em 0.35em;
   border-radius: 4px;
 }
+
+/* A FAQ answer settles into place as its row opens (motion only). */
+.motion .faq[open] .faq-a {
+  animation: faq-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}

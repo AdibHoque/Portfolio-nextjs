@@ -87,7 +87,10 @@ export default function Motion() {
           });
 
           gsap.utils.toArray<HTMLElement>("[data-scrub-words]").forEach((el) => {
-            const split = SplitText.create(el, {type: "words"});
+            // No ARIA from SplitText here: its default puts aria-label on
+            // the element, which a plain <p> may not carry. The words stay
+            // ordinary text, so they read as one sentence anyway.
+            const split = SplitText.create(el, {type: "words", aria: "none"});
             gsap.fromTo(
               split.words,
               {opacity: 0.14},

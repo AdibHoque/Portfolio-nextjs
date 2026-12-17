@@ -1,13 +1,13 @@
-import type {Metadata} from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
 import {SITE} from "@/constants/site";
+import {pageMetadata} from "@/lib/meta";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Privacy",
   description: "What adibhoque.me collects, why, and who else sees it.",
-  alternates: {canonical: "/privacy"},
-};
+  path: "/privacy",
+});
 
 export default function Privacy() {
   return (

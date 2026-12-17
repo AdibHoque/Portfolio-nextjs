@@ -1,31 +1,49 @@
-import type {Metadata} from "next";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
 import PageHalo from "@/components/PageHalo";
 import PostList from "@/components/journal/PostList";
 import TopicNav from "@/components/journal/TopicNav";
 import {SITE} from "@/constants/site";
 import {getPosts} from "@/lib/journal";
+import {pageMetadata} from "@/lib/meta";
+import {abs, authorRef, breadcrumbs, ids, postRef} from "@/lib/schema";
 
 const description =
-  "Beauty and home picks for Velvet & Vanity readers, and notes on the AI tools Adib Hoque builds and films with.";
+  "Gift guides and product picks for Velvet & Vanity readers, and notes on the AI tools Adib Hoque builds and films with. Affiliate links are always marked.";
 
-export const metadata: Metadata = {
-  title: "Journal",
+export const metadata = pageMetadata({
+  title: "Journal: gift guides, product picks and AI notes",
   description,
-  alternates: {canonical: "/journal"},
-  openGraph: {
-    type: "website",
-    url: `${SITE.url}/journal`,
-    title: `Journal | ${SITE.name}`,
-    description,
-  },
-};
+  path: "/journal",
+  ownImage: true,
+  socialTitle: `Journal | ${SITE.name}`,
+});
 
 export default function JournalIndex() {
   const posts = getPosts();
 
+  const graph = [
+    {
+      "@type": "Blog",
+      "@id": ids.blog,
+      url: abs("/journal"),
+      name: `${SITE.name}: Journal`,
+      description,
+      inLanguage: "en",
+      isPartOf: {"@id": ids.website},
+      author: authorRef,
+      publisher: authorRef,
+      blogPost: posts.map(postRef),
+    },
+    breadcrumbs([
+      {name: SITE.name, path: "/"},
+      {name: "Journal", path: "/journal"},
+    ]),
+  ];
+
   return (
     <main className="relative isolate">
+      <JsonLd graph={graph} />
       <PageHalo />
       <div className="shell pb-24 pt-32 sm:pb-32 sm:pt-40">
         <header className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">

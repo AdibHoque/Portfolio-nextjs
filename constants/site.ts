@@ -167,6 +167,60 @@ export const SITE_KEYWORDS: string[] = [
   "beauty gift ideas",
 ];
 
+// "@handle" for X cards, read from the profile URL. Undefined if X is empty.
+export const X_HANDLE = SITE.socials.x
+  ? `@${SITE.socials.x.replace(/\/+$/, "").split("/").pop()}`
+  : undefined;
+
+// The questions people (and AI assistants) ask about Adib, answered in plain
+// sentences. They render as the homepage FAQ, feed its FAQPage schema and
+// appear in /llms.txt, so each answer is plain text that stands on its own;
+// `link` shows only on the page.
+const toolsByJob = SITE.toolkit.groups
+  .filter((g) => g.label !== "Learned by hand")
+  .map((g) => `${listOf(g.items)} to ${g.label.toLowerCase()}`)
+  .join("; ");
+
+export const FAQ: {q: string; a: string; link?: {label: string; href: string}}[] = [
+  {
+    q: `Who is ${SITE.name}?`,
+    a: `I’m ${SITE.name}, an AI builder, content creator and affiliate marketer. I build apps and websites by directing AI agents, make video ads and longer videos with AI, and run ${SITE.velvet.name}, a Pinterest brand for beauty and home finds.`,
+  },
+  {
+    q: "What does an AI builder do?",
+    a: "I plan the product, then direct AI agents to write the code and make the assets, one decision at a time. I test every screen and every word, send back anything that isn’t right, and launch it on a real domain. The tools do the heavy lifting; the ideas, the taste and the final call are mine.",
+    link: {label: "See the work", href: "/#work"},
+  },
+  {
+    q: "Which AI tools do you use?",
+    a: `Different tools for different jobs: ${toolsByJob}. The tools change every few months, so the skill is knowing which job to give to which one.`,
+    link: {label: "What each tool is for", href: "/journal/ai-tools-i-use"},
+  },
+  {
+    q: "How do you make a video ad without a camera?",
+    a: "A business sends a few photos and says what it wants to promote. I write the script and shot list, make a still for every shot, turn the stills into clips with AI video, add a voiceover and music, check every frame, and export the ad for Reels, TikTok and YouTube.",
+    link: {label: "The full process", href: "/journal/ai-video-ads-without-a-camera"},
+  },
+  {
+    q: `What is ${SITE.velvet.name}?`,
+    a: SITE.velvet.line,
+    ...(SITE.socials.pinterest ? {link: {label: "Follow on Pinterest", href: SITE.socials.pinterest}} : {}),
+  },
+  {
+    q: "Are your product picks sponsored?",
+    a: "No. Nobody pays to be featured, and no brand reviews a post before it goes up. Some links are affiliate links: if you buy through one, the store may pay me a commission and you pay the same price. Every post with affiliate links says so before the first link.",
+    link: {label: "Affiliate disclosure", href: "/disclosure"},
+  },
+  {
+    q: "How can I work with you?",
+    a: `Tell me about your app, ad or collaboration through the contact form, or email ${SITE.email}. I reply within a day.`,
+  },
+];
+
+function listOf(items: readonly string[]) {
+  return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+}
+
 // Only profiles with a URL, for `sameAs` and the footer.
 const profiles: {label: string; href: string}[] = [
   {label: "GitHub", href: SITE.socials.github},

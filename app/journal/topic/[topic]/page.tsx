@@ -1,11 +1,14 @@
 import type {Metadata} from "next";
 import Link from "next/link";
 import {notFound} from "next/navigation";
+import JsonLd from "@/components/JsonLd";
 import PageHalo from "@/components/PageHalo";
 import PostList from "@/components/journal/PostList";
 import TopicNav from "@/components/journal/TopicNav";
 import {SITE} from "@/constants/site";
 import {getPosts, topicById, topics} from "@/lib/journal";
+import {pageMetadata} from "@/lib/meta";
+import {abs, breadcrumbs, ids, postRef} from "@/lib/schema";
 
 export const dynamicParams = false;
 
@@ -16,18 +19,12 @@ export function generateStaticParams() {
 export function generateMetadata({params}: {params: {topic: string}}): Metadata {
   const topic = topicById(params.topic);
   if (!topic) return {};
-  const title = `${topic.label} in the journal`;
-  return {
-    title,
-    description: topic.blurb,
-    alternates: {canonical: `/journal/topic/${topic.id}`},
-    openGraph: {
-      type: "website",
-      url: `${SITE.url}/journal/topic/${topic.id}`,
-      title: `${title} | ${SITE.name}`,
-      description: topic.blurb,
-    },
-  };
+  return pageMetadata({
+    title: topic.title,
+    description: topic.description,
+    path: `/journal/topic/${topic.id}`,
+    ownImage: true,
+  });
 }
 
 export default function TopicPage({params}: {params: {topic: string}}) {
@@ -35,8 +32,32 @@ export default function TopicPage({params}: {params: {topic: string}}) {
   if (!topic) notFound();
   const posts = getPosts().filter((p) => p.topic === topic.id);
 
+  const url = abs(`/journal/topic/${topic.id}`);
+  const graph = [
+    {
+      "@type": "CollectionPage",
+      "@id": `${url}#page`,
+      url,
+      name: topic.title,
+      description: topic.description,
+      inLanguage: "en",
+      isPartOf: {"@id": ids.website},
+      about: topic.label,
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: posts.map((p, i) => ({"@type": "ListItem", position: i + 1, item: postRef(p)})),
+      },
+    },
+    breadcrumbs([
+      {name: SITE.name, path: "/"},
+      {name: "Journal", path: "/journal"},
+      {name: topic.label, path: `/journal/topic/${topic.id}`},
+    ]),
+  ];
+
   return (
     <main className="relative isolate">
+      <JsonLd graph={graph} />
       <PageHalo />
       <div className="shell pb-24 pt-32 sm:pb-32 sm:pt-40">
         <header className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">

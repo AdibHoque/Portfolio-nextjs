@@ -277,6 +277,8 @@ export default function Hero() {
               </span>
             ))}
           </span>
+          {/* A real space, so text-only readers (crawlers, AI scrapers) get
+              "Adib Hoque" and not "AdibHoque". */}{" "}
           <span aria-hidden className="block overflow-hidden pb-[0.06em] pl-[4vw] lg:pl-[10vw]">
             {LAST.split("").map((ch, k) => (
               <span

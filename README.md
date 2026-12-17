@@ -17,12 +17,14 @@ npm run lint
 
 | To change | Edit |
 | --- | --- |
-| Name, profiles, homepage copy, Amazon store ID | `constants/site.ts` |
+| Name, profiles, homepage copy, FAQ, Amazon store ID | `constants/site.ts` |
 | Projects | `constants/projects.json` (add `imageWidth`/`imageHeight` for each screenshot) |
 | Video ads | `constants/films.ts` |
 | Journal posts | `content/journal/*.md` |
 | Colors and type | `app/globals.css`, `tailwind.config.ts` |
 | Scroll animation | data attributes read by `components/fx/Motion.tsx` |
+| Page titles, share cards, canonical links | `lib/meta.ts` (`pageMetadata()` on each page) |
+| Structured data, `/llms.txt` | `lib/schema.ts`, `lib/llms.ts` (both built from the data above) |
 
 ## Writing a journal post
 

@@ -93,7 +93,7 @@ export default function Work() {
           {/* Opening panel. */}
           <div className="shell lg:moving:w-[50vw] lg:moving:max-w-none lg:moving:px-0">
             <h2 id="work-title" className="display text-[clamp(2.5rem,11vw,10rem)] lg:moving:text-[6.4vw]">
-              Selected
+              Selected{" "}
               <br />
               <span className="foil-text">work</span>
             </h2>
@@ -144,7 +144,10 @@ export default function Work() {
                       </div>
                       <Image
                         src={p.image}
-                        alt=""
+                        // The link around it is hidden from assistive tech (the
+                        // title beside it is the real link), so this alt is
+                        // for image search.
+                        alt={`Screenshot of ${p.title}, ${p.kind.toLowerCase()} built with ${p.builtWith.join(", ")}`}
                         width={p.imageWidth}
                         height={p.imageHeight}
                         sizes="(min-width: 1024px) 50vw, 100vw"
