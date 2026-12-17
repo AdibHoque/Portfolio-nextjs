@@ -1,19 +1,23 @@
 import Link from "next/link";
+import PageHalo from "@/components/PageHalo";
 
 export default function NotFound() {
   return (
-    <main className="on-blush">
-      <div className="shell pb-28 pt-16 sm:pb-36 sm:pt-24">
-        <h1 className="display text-[clamp(3.5rem,12vw,8rem)]">Not found</h1>
-        <p className="mt-8 max-w-[40ch] font-serif text-xl leading-[1.6]">
-          There’s no page at this address. It may have moved, or the link may
-          have a typo.
+    <main className="relative isolate">
+      <PageHalo />
+      <div className="shell pb-28 pt-36 sm:pb-36 sm:pt-44">
+        <p aria-hidden className="display outline-text text-[clamp(6rem,26vw,22rem)]">
+          404
+        </p>
+        <h1 className="title mt-6 text-[clamp(2.5rem,6vw,4.5rem)]">This page isn’t here</h1>
+        <p className="lead mt-6 max-w-[40ch] text-[1.4rem] leading-[1.45] text-dim">
+          It may have moved, or the link may have a typo.
         </p>
         <div className="mt-10 flex flex-wrap gap-3">
-          <Link href="/" className="btn-wine">
+          <Link href="/" className="btn-foil">
             Go to the homepage
           </Link>
-          <Link href="/journal" className="btn-ghost">
+          <Link href="/journal" className="btn-glass">
             Read the journal
           </Link>
         </div>

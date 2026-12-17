@@ -1,8 +1,8 @@
 import Link from "next/link";
 import {formatDate, topicById, type Post} from "@/lib/journal";
 
-// The journal's index rows: date, title and summary, topic. Used on the
-// homepage, the journal index and each topic page.
+// The journal's index rows: date, title and summary, topic. On hover the
+// title turns to foil. Used on the journal index and each topic page.
 export default function PostList({
   posts,
   showTopic = true,
@@ -17,27 +17,22 @@ export default function PostList({
         return (
           <li
             key={post.slug}
-            className="grid gap-x-8 gap-y-2 border-b border-line py-7 md:grid-cols-[9.5rem_1fr_9rem]"
+            className="group relative grid gap-x-8 gap-y-2 border-b border-line py-8 md:grid-cols-[10rem_1fr_9rem]"
           >
-            <p className="text-sm text-muted md:pt-1.5">
+            <p className="text-sm text-faint md:pt-2">
               <time dateTime={post.date}>{formatDate(post.date)}</time>
             </p>
             <div className="max-w-[46rem]">
-              <h3 className="title text-[1.625rem] leading-[1.12] sm:text-[1.875rem]">
-                <Link
-                  href={`/journal/${post.slug}`}
-                  className="decoration-1 underline-offset-4 hover:underline"
-                >
+              <h2 className="title text-[1.75rem] leading-[1.08] sm:text-[2.25rem]">
+                <Link href={`/journal/${post.slug}`} className="transition-colors group-hover:foil-text">
                   {post.title}
                 </Link>
-              </h3>
-              <p className="mt-2.5 font-serif text-[17px] leading-[1.6]">
-                {post.description}
-              </p>
+              </h2>
+              <p className="mt-3 font-serif text-[17px] leading-[1.6] text-dim">{post.description}</p>
             </div>
             {showTopic && topic && (
-              <p className="text-sm md:pt-1.5 md:text-right">
-                <Link href={`/journal/topic/${topic.id}`} className="link text-muted">
+              <p className="text-sm md:pt-2 md:text-right">
+                <Link href={`/journal/topic/${topic.id}`} className="chip transition-colors hover:border-line-strong hover:text-text">
                   {topic.label}
                 </Link>
               </p>

@@ -9,8 +9,8 @@ export const contentType = "image/png";
 
 export default function OpengraphImage() {
   return renderCard({
-    kicker: "Build. Film. Recommend.",
+    kicker: SITE.roles.join(", "),
     title: SITE.name,
-    line: SITE.tagline,
+    line: SITE.hero.lede,
   });
 }

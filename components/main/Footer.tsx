@@ -10,13 +10,15 @@ const site = [
 
 const Footer = () => {
   return (
-    <footer className="on-velvet">
-      <div className="shell grid gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:gap-10">
+    <footer className="relative overflow-hidden border-t border-line bg-night">
+      <div className="shell grid gap-12 pb-10 pt-20 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6">
-          <p className="display whitespace-nowrap text-[clamp(2.5rem,9vw,4.5rem)]">{SITE.name}</p>
-          <p className="mt-5 max-w-[40ch] text-[15px] leading-relaxed text-muted-dark">
-            {SITE.tagline} The fastest way to reach me is{" "}
-            <a href={`mailto:${SITE.email}`} className="link text-blush">
+          <p className="lead max-w-[26ch] text-[clamp(1.6rem,3vw,2.3rem)] leading-[1.25] text-text">
+            {SITE.tagline}
+          </p>
+          <p className="mt-6 text-[15px] text-dim">
+            The fastest way to reach me is{" "}
+            <a href={`mailto:${SITE.email}`} className="link font-bold text-text">
               {SITE.email}
             </a>
             .
@@ -24,16 +26,11 @@ const Footer = () => {
         </div>
 
         <nav aria-label="Profiles" className="lg:col-span-3">
-          <h2 className="text-sm font-semibold text-blush">Elsewhere</h2>
+          <h2 className="title text-[1.1rem]">Elsewhere</h2>
           <ul className="mt-4 space-y-2.5 text-[15px]">
             {ownedProfiles.map((p) => (
               <li key={p.label}>
-                <a
-                  href={p.href}
-                  target="_blank"
-                  rel="me noopener"
-                  className="text-muted-dark transition-colors hover:text-blush"
-                >
+                <a href={p.href} target="_blank" rel="me noopener" className="text-dim transition-colors hover:text-text">
                   {p.label}
                 </a>
               </li>
@@ -42,11 +39,11 @@ const Footer = () => {
         </nav>
 
         <nav aria-label="Site" className="lg:col-span-3">
-          <h2 className="text-sm font-semibold text-blush">This site</h2>
+          <h2 className="title text-[1.1rem]">This site</h2>
           <ul className="mt-4 space-y-2.5 text-[15px]">
             {site.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-muted-dark transition-colors hover:text-blush">
+                <Link href={l.href} className="text-dim transition-colors hover:text-text">
                   {l.label}
                 </Link>
               </li>
@@ -55,8 +52,16 @@ const Footer = () => {
         </nav>
       </div>
 
+      {/* The name, edge to edge. */}
+      <p
+        aria-hidden
+        className="display foil-text select-none whitespace-nowrap text-center text-[9.4vw] leading-[0.82]"
+      >
+        {SITE.name}
+      </p>
+
       <div className="shell">
-        <div className="flex flex-col gap-2 border-t border-line-dark py-6 text-sm text-muted-dark sm:flex-row sm:justify-between">
+        <div className="flex flex-col gap-2 border-t border-line py-6 text-[13px] text-faint sm:flex-row sm:justify-between">
           <p>{SITE.amazonDisclosure}</p>
           <p>
             © {new Date().getFullYear()} {SITE.name}

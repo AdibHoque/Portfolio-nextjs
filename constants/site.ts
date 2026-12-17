@@ -1,6 +1,9 @@
 // Central site data: identity, profiles, SEO, and every piece of homepage
 // copy. Copy edits belong here, not in components. Every SEO surface (layout
 // metadata, JSON-LD, sitemap, manifest, OG image, RSS) reads from this file.
+//
+// Keep the copy broad and easy to understand: what Adib does and for whom,
+// not niche labels.
 
 export const SITE = {
   name: "Adib Hoque",
@@ -9,8 +12,10 @@ export const SITE = {
   url: "https://adibhoque.me",
   title: "Adib Hoque: AI Builder, Content Creator & Affiliate Marketer",
   jobTitle: "AI builder, content creator and affiliate marketer",
+  // The three roles, in the order the page presents them.
+  roles: ["AI Builder", "Content Creator", "Affiliate Marketer"],
   description:
-    "Adib Hoque builds apps by directing AI, makes AI video ads and Bangla documentaries, and writes a journal of beauty, home and AI tool picks.",
+    "Adib Hoque builds apps and websites with AI, creates video content and ads, and runs an affiliate brand with honest product picks.",
   // Terse line for social cards and the footer.
   tagline: "AI builder, content creator and affiliate marketer.",
   email: "adibhoque04@gmail.com",
@@ -30,120 +35,137 @@ export const SITE = {
     linkedin: "https://www.linkedin.com/in/adibhoque",
     x: "https://x.com/AdibHoque",
     pinterest: "https://www.pinterest.com/Velvet_and_Vanity/",
-    // TODO: paste the documentary channel URLs. Links render only when set.
+    // TODO: paste the video channel URLs. Links render only when set.
     youtube: "",
     facebook: "",
   },
 
   knowsAbout: [
     "AI-assisted software development",
+    "Web development",
     "Claude Code",
     "Lovable",
     "AI video production",
     "Video advertising",
-    "Documentary filmmaking",
+    "Content creation",
     "Affiliate marketing",
     "Pinterest marketing",
-    "Content creation",
-    "Next.js",
-    "React",
   ],
 
   // ── Homepage copy ─────────────────────────────────────────────────────
   hero: {
-    lede: "I build apps by directing AI agents, make video ads and Bangla documentaries with AI, and write a journal of beauty, home and AI tool picks.",
-    primary: {label: "See the work", href: "/#build"},
-    secondary: {label: "Read the journal", href: "/journal"},
+    lede: "I build apps with AI, create videos that stop the scroll, and recommend products people are glad they bought.",
+    primary: {label: "See my work", href: "/#work"},
+    secondary: {label: "Start a project", href: "/#contact"},
   },
 
-  // The three practices, in the order the page shows them.
-  practices: [
+  abilities: [
     {
-      verb: "Build",
-      line: "Apps and websites I ship by directing Claude Code, Lovable, v0 and Codex.",
-      href: "/#build",
+      id: "build",
+      role: "AI Builder",
+      title: "Apps and websites, built with AI",
+      line: "I plan the product, direct AI agents to build it, and review every screen until it’s ready for real customers.",
+      tags: ["Websites", "Web apps", "Online stores", "Landing pages"],
+      href: "/#work",
     },
     {
-      verb: "Film",
-      line: "Video ads for Cognition Ireland and Bangla documentaries for my channel.",
+      id: "create",
+      role: "Content Creator",
+      title: "Videos and ads that get watched",
+      line: "Scripts, visuals, voiceover and edit, all made with AI and cut for Reels, TikTok and YouTube.",
+      tags: ["Video ads", "Short films", "Voiceovers", "Social content"],
       href: "/#films",
     },
     {
-      verb: "Recommend",
-      line: "Velvet & Vanity on Pinterest, and the journal its pins link to.",
-      href: "/#journal",
+      id: "curate",
+      role: "Affiliate Marketer",
+      title: "Product picks people trust",
+      line: "Gift guides and recommendations on my blog and Pinterest, with every affiliate link clearly marked.",
+      tags: ["Blog", "Pinterest", "Gift guides", "Amazon Associates"],
+      href: "/#picks",
     },
   ],
 
-  build: {
-    title: "Built by directing AI",
-    intro:
-      "I wrote code by hand for years, from Discord bots in 2019 to full-stack stores. Now the agents write it. I decide what to build, write the brief, review every screen they make, and ship.",
-    archiveTitle: "Before the agents",
-    archiveIntro:
-      "Apps I wrote line by line with React, Node and MongoDB. They’re why I know what to ask an agent for, and what to throw back.",
+  // Directing AI, shown as a real sequence. The prompt is the brief behind
+  // the featured project.
+  process: {
+    title: "Prompt to product",
+    intro: "I don’t just use AI. I direct it, the way a creative director runs a team.",
+    prompt:
+      "Build a website for a video-ad studio. Show the ads, explain the pricing, and let customers start a project on WhatsApp.",
+    steps: [
+      {name: "Brief", line: "Turn an idea into a clear plan: who it’s for, what it does, how it should feel."},
+      {name: "Direct", line: "AI agents write the code and make the assets, guided one decision at a time."},
+      {name: "Review", line: "Test every screen and every word, and send back anything that isn’t right."},
+      {name: "Launch", line: "Ship it on a real domain, ready for real customers."},
+    ],
+  },
+
+  work: {
+    title: "Selected work",
+    intro: "Products I planned, directed and shipped with AI agents.",
+    archiveTitle: "Before AI",
+    archiveIntro: "Apps I wrote line by line. They’re why I know what to ask an agent for, and what to send back.",
   },
 
   films: {
-    title: "Films and ads",
-    intro:
-      "I make video ads for Cognition Ireland, a Dublin studio for local businesses. There’s no shoot: I start from the photos a business already has, then write the script, generate the footage, voice it and cut it for where it will run.",
-    docsTitle: "Bangla documentaries",
-    docs: "On my channel I tell true-crime and recent-history stories from Bangladesh in Bangla. I research each one from news archives, narrate it with an ElevenLabs voice, and animate it in code with maps, documents and archive footage.",
-    // Subjects of films made so far. Add one when it's published.
-    docsSubjects: [
-      "The July 2024 uprising in Bangladesh, as an animated explainer",
-      "The 2016 Holey Artisan Bakery attack in Dhaka",
-    ],
+    title: "Ads and films",
+    intro: "Video ads for local businesses, made without a camera crew. Every frame is generated, voiced and edited with AI, starting from the photos a business already has.",
+    more: "I also write and produce longer, story-driven videos for YouTube and social media.",
   },
 
-  journal: {
-    title: "From the journal",
-    intro:
-      "Beauty and home picks for Velvet & Vanity readers, and notes on the AI tools I build and film with. Affiliate links are always marked.",
-  },
-
-  velvet: {
-    name: "Velvet & Vanity",
-    line: "My Pinterest brand for beauty and home: vanity favorites, cozy gift ideas and shelf styling. Its pins link here, to journal posts that say plainly which links earn me a commission.",
-  },
-
-  about: {
-    title: "About",
-    note: [
-      "I’m Adib. I started making things on the internet with Discord bots in 2019, taught myself React and Node, and spent years building full-stack apps one line at a time.",
-      "Then the tools changed, and so did my job. I now spend my time on the parts AI can’t decide for me: what to make, how it should feel, and whether it’s true. Agents write the code, generate the frames and voice the script. I direct, review and cut.",
-      "The journal works the same way. I say when a link earns me a commission, I don’t put prices on pins that could change tomorrow, and I name my sources.",
-    ],
-    toolkit: [
+  toolkit: {
+    title: "My AI toolkit",
+    intro: "The tools change every few months. The skill is knowing which job to give to which one.",
+    groups: [
       {label: "Build", items: ["Claude Code", "Lovable", "v0", "Codex"]},
-      {label: "Film", items: ["Higgsfield", "Seedance", "GPT Image", "ElevenLabs", "ffmpeg"]},
+      {label: "Create", items: ["Higgsfield", "Seedance", "GPT Image", "ElevenLabs", "ffmpeg"]},
       {label: "Publish", items: ["Pinterest", "InsightPins", "Buffer"]},
       {label: "Learned by hand", items: ["React", "Next.js", "TypeScript", "Node.js", "MongoDB"]},
     ],
   },
 
+  picks: {
+    title: "Curated picks",
+    intro: "Gift guides, product picks and notes on the tools I use. Affiliate links are always marked.",
+  },
+
+  velvet: {
+    name: "Velvet & Vanity",
+    line: "My Pinterest brand for beauty and home finds. Every pin leads to a guide here that says plainly which links earn me a commission.",
+  },
+
+  journal: {
+    title: "Journal",
+    intro: "Gift guides, product picks and notes on the AI tools I use. Affiliate links are always marked.",
+  },
+
+  about: {
+    title: "About",
+    statement:
+      "I’ve been making things on the internet since 2019, first by writing every line of code myself, now by directing AI. Today I run a build practice, a content studio and an affiliate brand at the same time. The tools do the heavy lifting. I bring the ideas, the taste and the final call.",
+  },
+
   contact: {
-    title: "Say hello",
-    line: "Want an app, an ad, or a collaboration? Send a note and I’ll reply within a day.",
+    title: "Let’s make something people remember",
+    line: "An app, an ad or a collaboration: tell me about it and I’ll reply within a day.",
   },
 } as const;
 
-// Name first: ranking for "Adib Hoque" is still the goal, now alongside the
-// new practices.
+// Name first: ranking for "Adib Hoque" is the goal, alongside the roles.
 export const SITE_KEYWORDS: string[] = [
   "Adib Hoque",
   "Adib Hoque AI",
   "Adib Hoque content creator",
   "Adib Hoque affiliate marketer",
-  "Adib Hoque journal",
   "AI builder",
+  "AI app developer",
   "AI video ads",
-  "Bangla documentary",
+  "content creator",
+  "affiliate marketing",
   "Velvet & Vanity",
+  "gift ideas",
   "beauty gift ideas",
-  "cozy home decor gifts",
-  "Amazon affiliate Pinterest",
 ];
 
 // Only profiles with a URL, for `sameAs` and the footer.

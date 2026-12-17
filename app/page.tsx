@@ -1,20 +1,27 @@
+import Abilities from "@/components/main/Abilities";
 import About from "@/components/main/About";
-import Build from "@/components/main/Build";
 import {Contact} from "@/components/main/ContactUs";
-import Films from "@/components/main/Films";
 import Hero from "@/components/main/Hero";
-import JournalTeaser from "@/components/main/JournalTeaser";
+import Marquee from "@/components/main/Marquee";
+import Picks from "@/components/main/Picks";
+import ProcessStory from "@/components/main/ProcessStory";
+import Showreel from "@/components/main/Showreel";
+import Toolkit from "@/components/main/Toolkit";
+import Work from "@/components/main/Work";
 
-// Velvet rooms are for watching (hero, films, footer); blush rooms are for
-// reading (build, journal, about, contact). Keep Header.tsx's links in step
-// with these section ids.
+// Keep Header.tsx's links in step with these section ids: #work, #films,
+// #picks, #about, #contact.
 export default function Home() {
   return (
     <main>
       <Hero />
-      <Build />
-      <Films />
-      <JournalTeaser />
+      <Marquee />
+      <Abilities />
+      <ProcessStory />
+      <Work />
+      <Showreel />
+      <Toolkit />
+      <Picks />
       <About />
       <Contact />
     </main>

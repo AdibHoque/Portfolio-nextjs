@@ -1,8 +1,8 @@
 # adibhoque.me
 
-The site of Adib Hoque: AI builder, content creator and affiliate marketer. It shows the apps he ships by directing AI agents, his video ads and Bangla documentaries, and a journal of beauty, home and AI tool posts that his Pinterest brand, Velvet & Vanity, links to.
+The site of Adib Hoque: AI builder, content creator and affiliate marketer. It shows the apps he builds by directing AI agents, his video ads and content, and a journal of gift guides, product picks and AI tool notes that his Pinterest brand, Velvet & Vanity, links to.
 
-Built with Next.js 13 (App Router), TypeScript and Tailwind CSS.
+Built with Next.js 13 (App Router), TypeScript, Tailwind CSS and GSAP, with a small WebGL shader for the hero.
 
 ## Run it
 
@@ -19,9 +19,10 @@ npm run lint
 | --- | --- |
 | Name, profiles, homepage copy, Amazon store ID | `constants/site.ts` |
 | Projects | `constants/projects.json` (add `imageWidth`/`imageHeight` for each screenshot) |
-| Video ads and the hero frames | `constants/films.ts` |
+| Video ads | `constants/films.ts` |
 | Journal posts | `content/journal/*.md` |
 | Colors and type | `app/globals.css`, `tailwind.config.ts` |
+| Scroll animation | data attributes read by `components/fx/Motion.tsx` |
 
 ## Writing a journal post
 
@@ -52,5 +53,5 @@ Affiliate posts get the disclosure note automatically. Amazon links get the stor
 
 ## Before publishing
 
-- Fill in `socials.youtube` and `socials.facebook` in `constants/site.ts` to show the documentary channel links.
+- Fill in `socials.youtube` and `socials.facebook` in `constants/site.ts` to show the video channel links.
 - Check each product's ASIN still points to the listing the post describes.

@@ -1,6 +1,6 @@
 ---
 title: "The AI tools I use, and what each one is for"
-description: "My working stack for building apps, making video ads and documentaries, and running a Pinterest brand, with what I actually use each tool for."
+description: "My working stack for building apps, making videos, and running a Pinterest brand, with what I actually use each tool for."
 date: 2026-12-17
 topic: ai-tools
 affiliate: false
@@ -12,7 +12,7 @@ There are no affiliate links in this post. If I join one of these tools' affilia
 
 ## Building apps and websites
 
-**Claude Code** is where most of my building happens. It works directly in a project's files, so I can describe a change in plain language, review what it did, and push it. This site and the [Cognition Ireland](https://cognitionireland.com) website were both built this way. I also use it for work that isn't web development at all, like rendering documentary scenes in code and running video edits.
+**Claude Code** is where most of my building happens. It works directly in a project's files, so I can describe a change in plain language, review what it did, and push it. This site and the [Cognition Ireland](https://cognitionireland.com) website were both built this way. I also use it for work that isn't web development at all, like animating video scenes in code and running video edits.
 
 **Lovable** is my pick for getting a small app from idea to a live link in one sitting. [Marvel Watch Codex](https://marvel-watch-codex.lovable.app) and [Game Review Genie](https://chess-reviewer.lovable.app) both started there.
 
@@ -22,7 +22,7 @@ There are no affiliate links in this post. If I join one of these tools' affilia
 
 **Higgsfield** is where I generate stills and video clips for ads. Having several image and video models in one place means I can try the same shot in different models and keep the best.
 
-**ElevenLabs** voices nearly everything I make: English voiceovers for ads, and Bangla narration for my documentaries. I also generate music beds there, so a film's score fits its length exactly.
+**ElevenLabs** voices nearly everything I make: voiceovers for ads and narration for longer videos. I also generate music beds there, so a film's score fits its length exactly.
 
 **ffmpeg** is the unglamorous one. It isn't an AI tool, but every final export, crop and loudness check goes through it, usually with Claude Code writing the command.
 

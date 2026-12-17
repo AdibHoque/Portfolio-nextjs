@@ -3,62 +3,78 @@
 @tailwind utilities;
 
 :root {
-  /* Velvet for watching, blush paper for reading. The work supplies the rest. */
-  --velvet: #2a0e1c;
-  --velvet-raised: #3b1629;
-  --blush: #f4e9e6;
-  --petal: #ebc9ce;
-  --ink: #2a0e1c;
-  --muted: #6e5360;
-  --muted-dark: #c8aeb8;
-  --rose: #e7a3ad;
-  --wine: #9b2c4a;
-  --line: rgba(42, 14, 28, 0.14);
-  --line-strong: rgba(42, 14, 28, 0.32);
-  --line-dark: rgba(244, 233, 230, 0.16);
+  /* Midnight, lit by holographic foil. */
+  --void: #07050d;
+  --night: #100b1d;
+  --night-2: #19122d;
+  --text: #f4f0ff;
+  --dim: #b4aacd;
+  --faint: #8a80a6;
+  --pink: #ff8bd1;
+  --lilac: #a99bff;
+  --cyan: #7de3f4;
+  --mint: #a6f5c8;
+  --gold: #ffd98a;
+  --line: rgba(244, 240, 255, 0.1);
+  --line-strong: rgba(244, 240, 255, 0.22);
+  --foil: linear-gradient(
+    100deg,
+    #ff8bd1 0%,
+    #a99bff 20%,
+    #7de3f4 40%,
+    #a6f5c8 58%,
+    #ffd98a 76%,
+    #ff8bd1 100%
+  );
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    /* keep anchor targets clear of the sticky masthead */
-    scroll-padding-top: 5rem;
+    background-color: var(--void);
+    color: var(--text);
+    scroll-padding-top: 6rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: var(--blush);
-    color: var(--ink);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--void);
+    color: var(--text);
     text-rendering: optimizeLegibility;
   }
 
+  /* Film grain over everything: keeps the gradients from looking digital. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    z-index: 80;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 1.2s steps(6) infinite;
+  }
+
   ::selection {
-    background-color: var(--wine);
-    color: var(--blush);
+    background-color: var(--pink);
+    color: var(--void);
   }
 
   :focus-visible {
-    outline: 2px solid var(--wine);
+    outline: 2px solid var(--cyan);
     outline-offset: 3px;
-    border-radius: 2px;
-  }
-
-  /* On velvet the wine outline disappears; rose reads on both. */
-  .on-velvet :focus-visible {
-    outline-color: var(--rose);
+    border-radius: 4px;
   }
 
   img,
   svg,
-  video {
+  video,
+  canvas {
     display: block;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
     *,
     *::before,
     *::after {
@@ -72,120 +88,369 @@
 @layer components {
   /* Page container: one width and one gutter rhythm for every section. */
   .shell {
-    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
   }
 
-  /* Surfaces. Each section declares which room it is in. */
-  .on-velvet {
-    @apply bg-velvet text-blush;
-  }
-  .on-blush {
-    @apply bg-blush text-ink;
-  }
-
-  /* Display type: Archivo at its widest, set tight. */
+  /* Display type: Anybody at its widest and heaviest. The width axis is
+     driven per letter by KineticText, so it's set as a variable here. */
   .display {
-    font-family: var(--font-archivo), system-ui, sans-serif;
-    font-variation-settings: "wdth" 125;
-    font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 0.92;
+    font-family: var(--font-anybody), system-ui, sans-serif;
+    font-variation-settings: "wdth" var(--wdth, 150);
+    font-weight: var(--wght, 800);
+    letter-spacing: -0.02em;
+    line-height: 0.84;
+    text-transform: uppercase;
   }
 
-  /* Section titles: wide but not the widest, so long titles still wrap well. */
+  /* Section titles: wide, heavy, set tight. */
   .title {
-    font-family: var(--font-archivo), system-ui, sans-serif;
-    font-variation-settings: "wdth" 112;
-    font-weight: 650;
+    font-family: var(--font-anybody), system-ui, sans-serif;
+    font-variation-settings: "wdth" 125;
+    font-weight: 750;
     letter-spacing: -0.025em;
-    line-height: 1.02;
+    line-height: 0.95;
   }
 
-  /* Inline text links: underlined at rest so they read as links without colour. */
-  .link {
-    @apply underline decoration-line-strong decoration-1 underline-offset-[3px] transition-colors hover:decoration-current;
+  /* Italic serif for leads and flourishes. */
+  .lead {
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-style: italic;
+    font-variation-settings: "SOFT" 100, "opsz" 72;
+    font-weight: 380;
   }
-  .on-velvet .link {
-    @apply decoration-line-dark hover:decoration-current;
+
+  /* Holographic text: foil swept across a gradient twice the element's size. */
+  .foil-text {
+    background-image: var(--foil);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: foil-shift 8s linear infinite;
+  }
+
+  /* White text with a foil highlight that sweeps across it. */
+  .sheen-text {
+    background-image: linear-gradient(
+      100deg,
+      var(--text) 0%,
+      var(--text) 38%,
+      var(--pink) 44%,
+      var(--lilac) 48%,
+      var(--cyan) 52%,
+      var(--gold) 56%,
+      var(--text) 62%,
+      var(--text) 100%
+    );
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: sheen 6s var(--ease-out) infinite;
+  }
+
+  .outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--line-strong);
+  }
+
+  /* A 1px foil border on any rounded box, via a masked pseudo-element. */
+  .foil-border {
+    position: relative;
+  }
+  .foil-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--foil);
+    background-size: 200% 100%;
+    animation: foil-shift 8s linear infinite;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .glass {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  /* Holographic card: TiltCard sets --mx/--my (pointer position) and
+     --rx/--ry (tilt). The sheen is a conic foil blended over the card. */
+  .holo {
+    --mx: 50%;
+    --my: 50%;
+    --rx: 0deg;
+    --ry: 0deg;
+    position: relative;
+    transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.5s var(--ease-out);
+    will-change: transform;
+  }
+  .holo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 3;
+    background: radial-gradient(
+        420px circle at var(--mx) var(--my),
+        rgba(255, 255, 255, 0.16),
+        transparent 45%
+      ),
+      conic-gradient(
+        from 200deg at var(--mx) var(--my),
+        #ff8bd1,
+        #a99bff,
+        #7de3f4,
+        #a6f5c8,
+        #ffd98a,
+        #ff8bd1
+      );
+    mix-blend-mode: soft-light;
+    opacity: 0.18;
+    transition: opacity 0.4s var(--ease-out);
+  }
+  .holo:hover::after,
+  .holo:focus-within::after {
+    opacity: 0.55;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+    @apply relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full px-7 py-4 text-[15px] font-bold tracking-[0.01em] transition-[transform,background-color,color,border-color] duration-300 disabled:cursor-not-allowed disabled:opacity-50;
+    font-variation-settings: "wdth" 115;
   }
-  .btn-rose {
-    @apply btn bg-rose text-velvet hover:bg-blush;
+  .btn-foil {
+    @apply btn text-void;
+    background-image: var(--foil);
+    background-size: 200% 100%;
+    animation: foil-shift 6s linear infinite;
+    box-shadow: 0 10px 40px -12px rgba(255, 139, 209, 0.55);
   }
-  .btn-wine {
-    @apply btn bg-wine text-blush hover:bg-velvet;
-  }
-  .btn-ghost-dark {
-    @apply btn border border-line-dark text-blush hover:border-blush;
-  }
-  .btn-ghost {
-    @apply btn border border-line-strong text-ink hover:border-ink;
+  .btn-glass {
+    @apply btn glass text-text hover:border-[color:var(--line-strong)];
   }
 
-  /* Underlined form field: no box, no fill. */
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line px-3.5 py-1.5 text-[13px] font-semibold text-dim;
+    font-variation-settings: "wdth" 110;
+  }
+
+  .link {
+    @apply underline decoration-[color:var(--line-strong)] decoration-1 underline-offset-[4px] transition-colors hover:decoration-current;
+  }
+
+  /* Underlined form field on midnight. */
   .field {
-    @apply w-full rounded-none border-0 border-b border-line-strong bg-transparent px-0 py-3 font-serif text-lg text-ink placeholder:text-muted focus:border-ink focus:outline-none focus:ring-0;
+    @apply w-full rounded-none border-0 border-b border-line-strong bg-transparent px-0 py-3 font-serif text-xl text-text placeholder:text-faint focus:border-[color:var(--cyan)] focus:outline-none focus:ring-0;
   }
 
-  /* The page's one entrance: hero type rises, then the frame opens. */
-  .rise {
-    animation: rise 800ms cubic-bezier(0.22, 0.7, 0.2, 1) both;
-    animation-delay: var(--d, 0ms);
-  }
-  .shutter {
-    animation: shutter 900ms cubic-bezier(0.7, 0, 0.2, 1) both;
-    animation-delay: var(--d, 0ms);
+  /* Small text label: sentence case, never all caps. */
+  .label {
+    @apply text-[13px] font-semibold text-faint;
+    font-variation-settings: "wdth" 110;
   }
 }
 
-@keyframes rise {
-  from {
+/* ── Motion states ────────────────────────────────────────────────────
+   The `motion` class is set before first paint by an inline script when
+   the visitor allows motion. Elements wait hidden until Motion.tsx
+   animates them in; if it never runs, the script removes the class. */
+.motion [data-reveal],
+.motion [data-split],
+.motion [data-own-motion] [data-l],
+.motion [data-own-motion] [data-in],
+.motion [data-own-motion] [data-card] {
+  opacity: 0;
+}
+
+/* Kinetic letters carry their own width and weight, so the pointer can bend
+   each one (a variable set on a parent would be resolved there). */
+.display [data-l] {
+  font-variation-settings: "wdth" var(--wdth, 150);
+  font-weight: var(--wght, 800);
+}
+
+/* The custom cursor replaces the system one for mouse users, except in
+   text fields. */
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+.has-cursor input,
+.has-cursor textarea {
+  cursor: text !important;
+}
+
+/* The intro curtain, shown once per session. */
+#intro {
+  display: none;
+}
+.intro #intro {
+  display: flex;
+}
+.intro body {
+  overflow: hidden;
+}
+
+/* Marquee rows. Speed is per row via --speed. */
+.marquee-track {
+  animation: marquee var(--speed, 38s) linear infinite;
+}
+.marquee-track[data-reverse] {
+  animation-direction: reverse;
+}
+
+.float-a {
+  animation: float-a 9s ease-in-out infinite;
+}
+.float-b {
+  animation: float-b 11s ease-in-out infinite;
+}
+.float-c {
+  animation: float-a 13s ease-in-out infinite reverse;
+}
+
+/* Ability cards: the agent's lines arrive one by one, then start over. */
+.ability-line {
+  animation: agent-line 6.6s var(--ease-out) infinite both;
+}
+.pin-card {
+  animation: float-a 7s ease-in-out infinite;
+}
+
+@keyframes agent-line {
+  0% {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(6px);
   }
-  to {
+  6%,
+  100% {
     opacity: 1;
     transform: none;
   }
 }
-
-/* A frame opening from a slit, like a projector gate. */
-@keyframes shutter {
-  from {
-    clip-path: inset(49.5% 0 49.5% 0);
-  }
+@keyframes foil-shift {
   to {
-    clip-path: inset(0 0 0 0);
+    background-position: 200% 0;
+  }
+}
+@keyframes sheen {
+  0%,
+  35% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -50% 0;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes float-a {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -18px;
+  }
+}
+@keyframes float-b {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 14px;
+  }
+}
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3%, 2%);
+  }
+  40% {
+    transform: translate(2%, -3%);
+  }
+  60% {
+    transform: translate(-2%, -1%);
+  }
+  80% {
+    transform: translate(3%, 3%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(300%);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes rec {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes film {
+  to {
+    transform: translateY(-50%);
   }
 }
 
 /* ── Long-form reading (journal, legal pages) ───────────────────────── */
 .prose-journal {
-  font-family: var(--font-literata), Georgia, serif;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-variation-settings: "opsz" 18;
   font-size: 1.1875rem;
-  line-height: 1.72;
-  color: var(--ink);
+  line-height: 1.75;
+  color: #e7e1f5;
 }
 .prose-journal > * + * {
   margin-top: 1.15em;
 }
 .prose-journal h2 {
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-variation-settings: "wdth" 112;
-  font-weight: 650;
+  font-family: var(--font-anybody), system-ui, sans-serif;
+  font-variation-settings: "wdth" 125;
+  font-weight: 750;
   letter-spacing: -0.02em;
-  font-size: 1.75rem;
-  line-height: 1.15;
+  font-size: 1.85rem;
+  line-height: 1.1;
+  color: var(--text);
   margin-top: 2.2em;
 }
 .prose-journal h3 {
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-weight: 650;
-  font-size: 1.25rem;
+  font-family: var(--font-anybody), system-ui, sans-serif;
+  font-variation-settings: "wdth" 115;
+  font-weight: 700;
+  font-size: 1.3rem;
   line-height: 1.3;
+  color: var(--text);
   margin-top: 1.8em;
 }
 .prose-journal h2 + *,
@@ -193,16 +458,17 @@
   margin-top: 0.6em;
 }
 .prose-journal a {
-  color: var(--wine);
+  color: var(--cyan);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 .prose-journal a:hover {
-  color: var(--ink);
+  color: var(--pink);
 }
 .prose-journal strong {
   font-weight: 650;
+  color: var(--text);
 }
 .prose-journal ul,
 .prose-journal ol {
@@ -218,13 +484,13 @@
   margin-top: 0.45em;
 }
 .prose-journal li::marker {
-  color: var(--wine);
+  color: var(--pink);
 }
 .prose-journal blockquote {
-  border-left: 3px solid var(--rose);
+  border-left: 3px solid var(--lilac);
   padding-left: 1.1em;
   font-style: italic;
-  color: var(--muted);
+  color: var(--dim);
 }
 .prose-journal hr {
   border: 0;
@@ -233,7 +499,7 @@
 }
 .prose-journal code {
   font-size: 0.85em;
-  background: rgba(42, 14, 28, 0.06);
+  background: rgba(255, 255, 255, 0.07);
   padding: 0.1em 0.35em;
   border-radius: 4px;
 }

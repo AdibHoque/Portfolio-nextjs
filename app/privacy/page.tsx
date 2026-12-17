@@ -17,6 +17,12 @@ export default function Privacy() {
         no advertising trackers and no cookies of its own. Here is everything
         that does involve your data.
       </p>
+      <p>
+        The only thing this site stores in your browser is a note that you have
+        already seen the opening animation, so it doesn’t play again on the
+        same visit. It is kept in session storage, holds nothing about you,
+        and is cleared when you close the tab.
+      </p>
 
       <h2>The contact form</h2>
       <p>

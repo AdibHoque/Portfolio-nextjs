@@ -2,7 +2,8 @@ import type {Metadata} from "next";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import AffiliateNote from "@/components/journal/AffiliateNote";
-import PostList from "@/components/journal/PostList";
+import PostCard from "@/components/journal/PostCard";
+import PageHalo from "@/components/PageHalo";
 import ProductCard from "@/components/journal/ProductCard";
 import {SITE} from "@/constants/site";
 import {formatDate, getPost, getPosts, renderBody, topicById} from "@/lib/journal";
@@ -68,31 +69,32 @@ export default function PostPage({params}: {params: {slug: string}}) {
   };
 
   return (
-    <main className="on-blush">
+    <main className="relative isolate">
+      <PageHalo />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd)}}
       />
 
-      <article className="shell pb-20 pt-12 sm:pt-16">
-        <div className="mx-auto max-w-[44rem]">
-          <p className="text-[15px]">
-            <Link href="/journal" className="link text-muted">
+      <article className="shell pb-20 pt-32 sm:pt-40">
+        <div className="mx-auto max-w-[46rem]">
+          <p className="flex flex-wrap items-center gap-3 text-[15px]">
+            <Link href="/journal" className="link text-dim">
               Journal
             </Link>
-          </p>
-
-          <h1 className="title mt-6 text-[clamp(2.5rem,6.5vw,4.25rem)]">{post.title}</h1>
-          <p className="mt-6 font-serif text-[1.3125rem] leading-[1.55] text-muted">
-            {post.description}
-          </p>
-
-          <p className="mt-8 border-t border-line pt-5 text-[15px] text-muted">
-            <time dateTime={post.date}>{formatDate(post.date)}</time>, in{" "}
-            <Link href={`/journal/topic/${topic.id}`} className="link text-ink">
+            <Link href={`/journal/topic/${topic.id}`} className="chip hover:text-text">
               {topic.label}
             </Link>
-            . A {post.readingMinutes} minute read.
+          </p>
+
+          <h1 className="title mt-8 text-[clamp(2.5rem,6.5vw,4.75rem)]">{post.title}</h1>
+          <p className="lead mt-7 text-[1.45rem] leading-[1.45] text-dim">{post.description}</p>
+
+          <p className="mt-8 flex flex-wrap justify-between gap-2 border-t border-line pt-5 text-[14px] text-faint">
+            <span>
+              By {SITE.name}, <time dateTime={post.date}>{formatDate(post.date)}</time>
+            </span>
+            <span>{post.readingMinutes} minute read</span>
           </p>
 
           {post.affiliate && (
@@ -115,13 +117,13 @@ export default function PostPage({params}: {params: {slug: string}}) {
             )}
           </div>
 
-          <p className="mt-14 border-t border-line pt-6 text-[15px] text-muted">
+          <p className="mt-14 border-t border-line pt-6 text-[15px] text-dim">
             Written by{" "}
-            <Link href="/#about" className="link text-ink">
+            <Link href="/#about" className="link font-bold text-text">
               {SITE.name}
             </Link>
             . Questions or corrections?{" "}
-            <a href={`mailto:${SITE.email}`} className="link text-ink">
+            <a href={`mailto:${SITE.email}`} className="link font-bold text-text">
               Email me
             </a>
             .
@@ -131,12 +133,16 @@ export default function PostPage({params}: {params: {slug: string}}) {
 
       {related.length > 0 && (
         <section aria-labelledby="more-title" className="shell pb-24 sm:pb-32">
-          <h2 id="more-title" className="title text-[2rem] sm:text-[2.5rem]">
+          <h2 id="more-title" data-split className="display text-[clamp(2.5rem,6vw,5rem)]">
             Keep reading
           </h2>
-          <div className="mt-8">
-            <PostList posts={related} />
-          </div>
+          <ul className="mt-10 grid gap-6 md:grid-cols-3">
+            {related.map((p) => (
+              <li key={p.slug}>
+                <PostCard post={p} />
+              </li>
+            ))}
+          </ul>
         </section>
       )}
     </main>

@@ -1,4 +1,5 @@
 import type {Config} from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 const config: Config = {
   content: [
@@ -10,28 +11,37 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Two surfaces: velvet for watching, blush paper for reading.
-        velvet: "var(--velvet)",
-        "velvet-raised": "var(--velvet-raised)",
-        blush: "var(--blush)",
-        petal: "var(--petal)",
-        // Text and accents, named by the surface they sit on.
-        ink: "var(--ink)",
-        muted: "var(--muted)",
-        "muted-dark": "var(--muted-dark)",
-        rose: "var(--rose)",
-        wine: "var(--wine)",
+        // Midnight surfaces, from deepest to most raised.
+        void: "var(--void)",
+        night: "var(--night)",
+        "night-2": "var(--night-2)",
+        // Text, from strongest to quietest. All pass AA on every surface.
+        text: "var(--text)",
+        dim: "var(--dim)",
+        faint: "var(--faint)",
+        // The holographic foil, as single stops.
+        pink: "var(--pink)",
+        lilac: "var(--lilac)",
+        cyan: "var(--cyan)",
+        mint: "var(--mint)",
+        gold: "var(--gold)",
         line: "var(--line)",
         "line-strong": "var(--line-strong)",
-        "line-dark": "var(--line-dark)",
       },
       fontFamily: {
-        // Archivo carries display and interface text; Literata carries reading.
-        sans: ["var(--font-archivo)", "system-ui", "sans-serif"],
-        serif: ["var(--font-literata)", "Georgia", "serif"],
+        // Anybody carries display and interface type; its width axis is
+        // animated. Fraunces carries reading text and italic flourishes.
+        sans: ["var(--font-anybody)", "system-ui", "sans-serif"],
+        serif: ["var(--font-fraunces)", "Georgia", "serif"],
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // `moving:` applies only while the page runs its motion (the `motion`
+    // class set by the boot script in app/layout.tsx). Scroll-driven layouts
+    // such as the sideways gallery use it, so they fall back to a plain
+    // column for reduced motion or when scripts don't run.
+    plugin(({addVariant}) => addVariant("moving", ".motion &")),
+  ],
 };
 export default config;

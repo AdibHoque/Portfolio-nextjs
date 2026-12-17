@@ -26,7 +26,7 @@ export const topics = [
   {
     id: "making-films",
     label: "Making films",
-    blurb: "How I make ads and documentaries with AI, step by step.",
+    blurb: "How I make videos and ads with AI, step by step.",
   },
   {
     id: "affiliate-notes",

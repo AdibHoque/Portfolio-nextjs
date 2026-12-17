@@ -15,33 +15,43 @@ There is no test setup in this project.
 
 ## What this is
 
-The personal site of Adib Hoque, built with **Next.js 13 App Router** + TypeScript + Tailwind. It presents him as an **AI builder, content creator and affiliate marketer**: apps he ships by directing AI agents, video ads and Bangla documentaries, and a **journal** of affiliate posts that his Pinterest brand, Velvet & Vanity, links to. Do not reposition him as a "frontend developer"; the hand-coded apps are an archive.
+The personal site of Adib Hoque, built with **Next.js 13 App Router** + TypeScript + Tailwind + GSAP. It presents him as an **AI builder, content creator and affiliate marketer**: apps he builds by directing AI agents, video ads and content, and a **journal** of affiliate posts that his Pinterest brand, Velvet & Vanity, links to. Do not reposition him as a "frontend developer"; the hand-coded apps are an archive.
+
+**Keep the copy broad and widely understandable.** Describe what he does and for whom ("video ads", "longer story-driven videos"), not niche labels such as a language, a genre or specific subjects. The owner asked for this explicitly.
 
 The npm package name is `spaceportfolio` for legacy reasons.
 
-## Design concept: every frame
+## Design concept: holo noir
 
-- **Two rooms.** Velvet (`#2A0E1C`) is for watching: hero, films, footer, header. Blush paper (`#F4E9E6`) is for reading: build, journal, about, contact, every journal and legal page. Petal (`#EBC9CE`) is the Velvet & Vanity band and the affiliate note.
-- **Work keeps its real shape.** Screenshots and videos are never cropped to a uniform card. In the hero, `FrameDeck` morphs one frame between a browser screenshot, a 9:16 reel and a 16:9 film inside a square matte. In Films, each row's items get `flex-grow` equal to their aspect ratio so they share a height.
-- **One orchestrated motion.** Hero type `.rise`s, then the hero frame opens with `.shutter` (a clip-path "projector gate"). Nothing else animates on load. No scroll reveals, no hover lifts. All motion is off under `prefers-reduced-motion`.
-- **No template tells:** no all-caps eyebrows, no middle-dot meta strings, no "→" on links, no monospace labels, no numbered markers unless the content is a sequence.
+The owner asked for a fancy, deliberately rich site that amazes on first look, so this design spends motion freely. Keep it that way, and keep the quality floor: reduced motion respected, keyboard focus visible, no horizontal overflow at 390px.
+
+- **Midnight lit by holographic foil.** Surfaces are `void`/`night`/`night-2`; accents are the five foil stops (`pink`, `lilac`, `cyan`, `mint`, `gold`), usually together as the `--foil` gradient. Film grain sits over everything (`body::after`).
+- **The hero is a live scene.** `HoloCanvas` is a WebGL domain-warp shader (paused off screen, a still frame for reduced motion). The name's letters bend their width axis toward the pointer; the roles scramble in turn; real work floats in depth and scatters on scroll.
+- **Work keeps its real shape.** Screenshots and posters are never cropped to a uniform card.
+- **Scroll stories:** `ProcessStory` (sticky; the brief types out, the browser goes wireframe, site, live) and `Work` (sticky sideways gallery, height set from the track). Both fall back to a plain column for reduced motion and on phones.
+- **No template tells:** no all-caps eyebrows, no middle-dot meta strings, no "→" on links, no monospace labels, no numbered markers unless the content is a sequence (the process steps are).
 
 ## Architecture
 
-- **`app/layout.tsx`**: skip link, `Header`, `#main`, `Footer`, Person/WebSite JSON-LD, fonts.
-- **`app/page.tsx`**: the homepage, `Hero → Build → Films → JournalTeaser (+ Velvet & Vanity band) → About → Contact`. Keep `Header.tsx`'s links in sync with the section ids `#build`, `#films`, `#journal`, `#about`, `#contact`.
-- **`components/main/`**: homepage sections. `FrameDeck`, `VideoTile`, `Header` and `ContactUs` are client components; everything else is a server component, keep it that way.
-- **`components/journal/`**: `PostList`, `ProductCard`, `AffiliateNote`, `TopicNav`. `components/LegalPage.tsx` frames `/disclosure` and `/privacy`.
+- **`app/layout.tsx`**: an inline boot script (sets `motion` on `<html>` when motion is allowed, `intro` on the first homepage visit of a session, and removes both after 4s if `motion-ready` never arrives), `Intro`, skip link, `Header`, `#main`, `Footer`, `Cursor`, `Motion`, Person/WebSite JSON-LD, fonts.
+- **`app/page.tsx`**: `Hero → Marquee → Abilities → ProcessStory → Work → Showreel → Toolkit → Picks → About → Contact`. Keep `Header.tsx`'s links in sync with the section ids `#work`, `#films`, `#picks`, `#about`, `#contact`.
+- **`components/fx/`**: `Intro` (once-per-session curtain, fires `intro:done`), `Motion` (the scroll engine, below), `Cursor` (mouse only; `data-cursor="Play"` on an element shows a label), `HoloCanvas`, `Holo` (tilt + foil sheen card), `Magnetic`, `ToolSphere`.
+- **`components/main/`**: homepage sections. `Hero`, `Header`, `ProcessStory`, `Work`, `Showreel` (native `<dialog>` lightbox) and `ContactUs` are client components; the rest are server components, keep them that way.
+- **`components/journal/`**: `PostCard`, `PostList`, `ProductCard`, `AffiliateNote`, `TopicNav`. `components/LegalPage.tsx` frames `/disclosure` and `/privacy`; `components/PageHalo.tsx` is the foil light at the top of every inner page.
 - **Journal routes**: `app/journal` (index), `app/journal/[slug]` (post + per-post OG image), `app/journal/topic/[topic]`, `app/journal/rss.xml`. All statically generated.
+
+### Motion engine
+
+`components/fx/Motion.tsx` reads data attributes, so sections can stay server components: `data-split` (heading words rise from masked lines), `data-reveal` (+ `data-delay`), `data-parallax="n"`, `data-scrub-words`, `data-skew` (marquee leans with scroll speed). It skips `data-split`/`data-reveal` inside `[data-own-motion]` (sections with their own GSAP timelines). Elements to be animated are hidden by CSS only under `.motion`, so they show when scripts don't run. Use the Tailwind variant `moving:` (= `.motion &`) for layouts that exist only while motion runs, such as the sticky scroll scenes.
 
 ### Content layer
 
-- **`constants/site.ts`**: identity, profiles (`socials`; an empty string hides a profile everywhere), SEO keywords, the Amazon store ID and disclosure sentence, and all homepage copy. Copy edits belong here.
-- **`constants/projects.json`**: `ai_built` (with screenshots, `builtWith` naming the AI tools) and `hand_coded` (the archive, text only). `constants/projects.ts` exports `built`, `featured` (`built[0]`) and `archive`.
+- **`constants/site.ts`**: identity, profiles (`socials`; an empty string hides a profile everywhere), SEO keywords, the Amazon store ID and disclosure sentence, and all homepage copy (`hero`, `abilities`, `process`, `work`, `films`, `toolkit`, `picks`, `velvet`, `about`, `contact`). Copy edits belong here.
+- **`constants/projects.json`**: `ai_built` (with screenshots, a plain-language `kind`, `builtWith` naming the AI tools) and `hand_coded` (the archive, text only). `constants/projects.ts` exports `built`, `featured` (`built[0]`, the subject of `ProcessStory`) and `archive`.
 - **Each built project requires `imageWidth`/`imageHeight`** (the screenshot's real pixel size) so `next/image` reserves the right box. Read them off the image header when adding one.
-- **`constants/films.ts`**: the ads (posters in `public/work/ads`, videos streamed from `media.cognitionireland.com` only on click) and the hero `frames`.
+- **`constants/films.ts`**: the ads (posters in `public/work/ads`, videos streamed from `media.cognitionireland.com` only when the lightbox opens).
 - **`content/journal/*.md`**: one post per file; the file name is the slug. Frontmatter: `title`, `description`, `date` (YYYY-MM-DD), `topic` (one of the ids in `lib/journal.ts`), `affiliate` (true if any link earns a commission), optional `updated` and `products`. A line that is exactly `[[product:<id>]]` renders that product's card.
-- **`lib/journal.ts`** reads and renders posts (gray-matter + marked), curls quotes, and tags Amazon store links. **`lib/affiliate.ts`** builds Amazon links. **`lib/og.tsx`** renders social cards with Archivo and Literata fetched from Google Fonts at build time.
+- **`lib/journal.ts`** reads and renders posts (gray-matter + marked), curls quotes, and tags Amazon store links. **`lib/affiliate.ts`** builds Amazon links. **`lib/og.tsx`** renders social cards with Anybody and Fraunces fetched from Google Fonts at build time.
 
 ## Affiliate rules (Amazon Associates)
 
@@ -53,16 +63,18 @@ The npm package name is `spaceportfolio` for legacy reasons.
 
 ## Design system
 
-- **Tokens** are CSS variables in `app/globals.css` `:root`, mapped in `tailwind.config.ts`: `velvet`, `velvet-raised`, `blush`, `petal`, `ink`, `muted`, `muted-dark`, `rose`, `wine`, `line`, `line-strong`, `line-dark`. They are plain `var()` colors, so Tailwind opacity modifiers (`bg-velvet/80`) do not work; use an arbitrary `rgba()` value instead.
-- **Contrast:** use `muted` and `wine` on blush, `muted-dark` and `rose` on velvet. Avoid small `muted` text on petal (4.49:1).
-- **Component classes** in `globals.css`: `.shell` (page container), `.on-velvet`/`.on-blush`, `.display` (Archivo at width 125, the name and page titles), `.title` (width 112, section and post titles), `.link`, `.btn-rose`/`.btn-wine`/`.btn-ghost`/`.btn-ghost-dark`, `.field`, `.rise`, `.shutter`, and `.prose-journal` for long-form text.
-- **Type: two families, two jobs.** Archivo (variable, `wdth` axis) for display and interface; Literata (with italic) for reading text, the hero lede, and the Velvet & Vanity wordmark. Both come with fallback metrics on Next 13.5. Do **not** switch to Bricolage Grotesque, Newsreader, Instrument Serif/Sans, Schibsted Grotesk or other faces missing from `next/dist/server/capsize-font-metrics.json`: they build but ship no fallback metrics, so text shifts on load.
+- **Tokens** are CSS variables in `app/globals.css` `:root`, mapped in `tailwind.config.ts`: `void`, `night`, `night-2`, `text`, `dim`, `faint`, `pink`, `lilac`, `cyan`, `mint`, `gold`, `line`, `line-strong`, plus `--foil`. They are plain `var()` colors, so Tailwind opacity modifiers (`bg-night/80`) do not work; use an arbitrary `rgba()` value instead.
+- **Contrast:** `text`, `dim` (9.2:1) and `faint` (5.5:1) all pass on every surface. Text on a foil fill is `void`.
+- **Component classes** in `globals.css`: `.shell` (page container), `.display` (Anybody, width from `--wdth`, uppercase: names and big section titles), `.title` (width 125, card and post titles), `.lead` (Fraunces italic), `.foil-text`, `.sheen-text`, `.outline-text`, `.foil-border`, `.glass`, `.holo`, `.btn-foil`/`.btn-glass`, `.chip`, `.link`, `.field`, `.label`, and `.prose-journal` for long-form text.
+- **Display sizes are vw-based.** When a title must fit a column, check its longest word at 390px and 1440px; `data-split` masks lines, so a word wider than its box gets cut off.
+- **Type: two families, two jobs.** Anybody (variable `wdth` 50–150 and `wght`; the hero animates both per letter, so `.display [data-l]` sets them on the letter itself) for display and interface; Fraunces (opsz, SOFT, italic) for reading text, leads and the Velvet & Vanity wordmark. Both come with fallback metrics on Next 13.5. Do **not** switch to Bricolage Grotesque, Newsreader, Instrument Serif/Sans, Schibsted Grotesk or other faces missing from `next/dist/server/capsize-font-metrics.json`: they build but ship no fallback metrics, so text shifts on load.
 
 ## Conventions & gotchas
 
 - **Path alias:** `@/*` maps to the repo root.
-- **One navigation:** `Header.tsx` is sticky, collapses to a text toggle below `sm`, closes on Escape, and returns focus to the toggle **in an effect, not inside the keydown handler**: focusing in the same tick as `setOpen` races the `hidden` attribute and focus lands on `<body>`. Its links are absolute (`/#build`) so they work from the journal.
-- **`ProjectShot`** (in `Build.tsx`) has `min-w-0`; it is load-bearing, because a grid item defaults to `min-width: auto` and would widen the page to the image's intrinsic width.
+- **One navigation:** `Header.tsx` is fixed, hides while scrolling down, collapses to a text toggle below `md`, closes on Escape, and returns focus to the toggle **in an effect, not inside the keydown handler**: focusing in the same tick as `setOpen` races the `hidden` attribute and focus lands on `<body>`. Keep the header untransformed at rest: a transform would trap the fixed mobile panel inside it. Its links are absolute (`/#work`) so they work from the journal.
+- **Sticky scenes need unclipped ancestors.** Use `overflow-x-clip`, never `overflow-hidden`, on sections that hold or precede a sticky child. `Work` measures its travel to the last panel, not `scrollWidth`, because the outlined ghost titles overhang.
+- **Inner pages start below the fixed header** (`pt-32` or more).
 - **EmailJS** powers the contact form with the service/template/public keys inlined. Keep the keys and the submit logic intact. The form has four states (`idle`/`sending`/`sent`/`error`) shown inline with `aria-live`; the failure state must stay visible and must offer the email address.
 - **Copy honesty:** no location, no availability status, no invented dates or results. Channel URLs (`socials.youtube`, `socials.facebook`) render only once filled in. Don't add private details (phone number, family or banking information).
 - **Footer links:** profiles, email, journal, RSS, disclosure, privacy. The resume is not linked: `public/resume.pdf` still describes a junior frontend role and includes a phone number.

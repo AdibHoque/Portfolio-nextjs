@@ -1,31 +1,23 @@
 import {SITE} from "@/constants/site";
 
+// One statement, set large, lighting up word by word as it scrolls past.
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="on-blush">
-      <div className="shell grid gap-10 py-20 sm:py-28 lg:grid-cols-12">
-        <h2 id="about-title" className="title text-[clamp(2.75rem,7vw,5.25rem)] lg:col-span-4">
-          {SITE.about.title}
-        </h2>
-
-        <div className="lg:col-span-8">
-          <div className="max-w-[60ch] space-y-6 font-serif text-[1.25rem] leading-[1.7]">
-            {SITE.about.note.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-
-          <dl className="mt-14 grid gap-x-10 gap-y-7 border-t border-line pt-8 sm:grid-cols-2">
-            {SITE.about.toolkit.map((g) => (
-              <div key={g.label}>
-                <dt className="text-[15px] font-semibold">{g.label}</dt>
-                <dd className="mt-1.5 text-[15px] leading-relaxed text-muted">
-                  {g.items.join(", ")}
-                </dd>
-              </div>
-            ))}
-          </dl>
+    <section id="about" aria-labelledby="about-title" className="relative py-28 sm:py-40">
+      <div className="shell grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-3">
+          <h2 id="about-title" className="title text-[1.6rem]">
+            {SITE.about.title}
+          </h2>
+          <div aria-hidden className="mt-4 h-[2px] w-24 rounded-full" style={{background: "var(--foil)"}} />
         </div>
+        <p
+          data-scrub-words
+          className="font-serif text-[clamp(1.9rem,4.2vw,3.6rem)] leading-[1.18] tracking-[-0.01em] text-text lg:col-span-9"
+          style={{fontVariationSettings: '"opsz" 72'}}
+        >
+          {SITE.about.statement}
+        </p>
       </div>
     </section>
   );
