@@ -1,4 +1,5 @@
 import {ImageResponse} from "next/server";
+import {LOGO_FOIL, LOGO_PATH} from "@/components/Logo";
 import {SITE} from "@/constants/site";
 
 // Shared renderer for social cards (the site card and one per journal post).
@@ -95,7 +96,20 @@ export async function renderCard({
             <div style={{display: "flex", fontSize: 30, color: dim, maxWidth: 800, lineHeight: 1.3, fontFamily: "Fraunces", fontStyle: "italic"}}>
               {line}
             </div>
-            <div style={{display: "flex", fontSize: 26, fontWeight: 800, color: text}}>
+            <div style={{display: "flex", alignItems: "center", gap: 16, fontSize: 26, fontWeight: 800, color: text}}>
+              <div
+                style={{
+                  display: "flex",
+                  width: 48,
+                  height: 48,
+                  borderRadius: 48 * (14 / 64),
+                  backgroundImage: LOGO_FOIL,
+                }}
+              >
+                <svg width="48" height="48" viewBox="0 0 64 64">
+                  <path d={LOGO_PATH} fill={voidC} />
+                </svg>
+              </div>
               {new URL(SITE.url).host}
             </div>
           </div>

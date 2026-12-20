@@ -22,6 +22,7 @@ npm run lint
 | Video ads | `constants/films.ts` |
 | Journal posts | `content/journal/*.md` |
 | Colors and type | `app/globals.css`, `tailwind.config.ts` |
+| Logo | `components/Logo.tsx` (the icon files in `app/` and `public/icons/` are drawn from it) |
 | Scroll animation | data attributes read by `components/fx/Motion.tsx` |
 | Page titles, share cards, canonical links | `lib/meta.ts` (`pageMetadata()` on each page) |
 | Structured data, `/llms.txt` | `lib/schema.ts`, `lib/llms.ts` (both built from the data above) |

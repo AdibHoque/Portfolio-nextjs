@@ -37,6 +37,7 @@ The owner asked for a fancy, deliberately rich site that amazes on first look, s
 - **`app/page.tsx`**: `Hero → Marquee → Abilities → ProcessStory → Work → Showreel → Toolkit → Picks → About → Faq → Contact`, plus the homepage JSON-LD (ProfilePage, the built work as an ItemList, FAQPage). Keep `Header.tsx`'s links in sync with the section ids `#work`, `#films`, `#picks`, `#about`, `#contact`.
 - **`components/fx/`**: `Intro` (once-per-session curtain, fires `intro:done`), `Motion` (the scroll engine, below), `Cursor` (mouse only; `data-cursor="Play"` on an element shows a label), `HoloCanvas`, `Holo` (tilt + foil sheen card), `Magnetic`, `ToolSphere`.
 - **`components/main/`**: homepage sections. `Hero`, `Header`, `ProcessStory`, `Work`, `Showreel` (native `<dialog>` lightbox) and `ContactUs` are client components; the rest are server components, keep them that way.
+- **`components/Logo.tsx`**: the site mark, an A and H joined by one crossbar, in `void` on a foil tile. `LOGO_PATH` (a 64-unit grid) is the single drawing: the header and the social cards render it directly, and the static icons (`app/icon.svg`, `app/favicon.ico` with 48/32/16 px frames, `app/apple-icon.png`, `public/icons/*.png` for the manifest) are drawn from it. If the mark changes, redraw those files from `LOGO_PATH` too. Icons come from these files, not from `metadata.icons`.
 - **`components/journal/`**: `PostCard`, `PostList`, `ProductCard`, `AffiliateNote`, `TopicNav`. `components/LegalPage.tsx` frames `/disclosure` and `/privacy`; `components/PageHalo.tsx` is the foil light at the top of every inner page.
 - **Journal routes**: `app/journal` (index + OG image), `app/journal/[slug]` (post + OG image), `app/journal/topic/[topic]` (topic + OG image), `app/journal/rss.xml`. All statically generated.
 
@@ -90,5 +91,5 @@ The site is built to be found by search engines and to be read, quoted and recom
 - **EmailJS** powers the contact form with the service/template/public keys inlined. Keep the keys and the submit logic intact. The form has four states (`idle`/`sending`/`sent`/`error`) shown inline with `aria-live`; the failure state must stay visible and must offer the email address.
 - **Copy honesty:** no location, no availability status, no invented dates or results. Channel URLs (`socials.youtube`, `socials.facebook`) render only once filled in. Don't add private details (phone number, family or banking information).
 - **Footer links:** profiles, email, journal, RSS, disclosure, privacy. The resume is not linked: `public/resume.pdf` still describes a junior frontend role and includes a phone number.
-- **`public/`** holds `ProjectImages/`, `work/ads/` and `resume.pdf`.
+- **`public/`** holds `ProjectImages/`, `work/ads/`, `icons/` (manifest icons) and `resume.pdf`.
 - **`out/`** is a stale static export from an older build; it is gitignored and not produced by `next build`.

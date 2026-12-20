@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {useEffect, useRef, useState} from "react";
 import Magnetic from "@/components/fx/Magnetic";
+import Logo from "@/components/Logo";
 import {SITE} from "@/constants/site";
 
 // Absolute hash links so they work from the journal and legal pages too.
@@ -73,13 +74,7 @@ export default function Header() {
           className="group flex items-center gap-3"
           aria-label={`${SITE.name}, home`}
         >
-          <span
-            aria-hidden
-            className="foil-border grid h-10 w-10 place-items-center rounded-full bg-night text-[13px] font-black"
-            style={{fontVariationSettings: '"wdth" 150'}}
-          >
-            <span className="foil-text">AH</span>
-          </span>
+          <Logo size={40} className="shadow-[0_10px_30px_-12px_rgba(79,224,240,0.6)]" />
           <span
             className="hidden text-[15px] font-bold sm:block"
             style={{fontVariationSettings: '"wdth" 125'}}

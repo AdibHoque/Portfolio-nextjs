@@ -78,9 +78,8 @@ export const metadata: Metadata = {
     description: SITE.description,
     ...(X_HANDLE ? {creator: X_HANDLE, site: X_HANDLE} : {}),
   },
-  icons: {
-    icon: "/favicon.ico",
-  },
+  // Icons come from files beside this layout: favicon.ico, icon.svg and
+  // apple-icon.png, all drawn from the mark in components/Logo.tsx.
 };
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
