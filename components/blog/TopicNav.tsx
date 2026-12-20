@@ -1,15 +1,15 @@
 import Link from "next/link";
-import {topics} from "@/lib/journal";
+import {topics} from "@/lib/blog";
 
-// Topic filter for the journal index and topic pages. `current` is a topic
+// Topic filter for the blog index and topic pages. `current` is a topic
 // id, or "all" on the index. The current topic wears the foil.
 export default function TopicNav({current}: {current: string}) {
-  const items = [{id: "all", label: "All posts", href: "/journal"}].concat(
-    topics.map((t) => ({id: t.id, label: t.label, href: `/journal/topic/${t.id}`}))
+  const items = [{id: "all", label: "All posts", href: "/blog"}].concat(
+    topics.map((t) => ({id: t.id, label: t.label, href: `/blog/topic/${t.id}`}))
   );
 
   return (
-    <nav aria-label="Journal topics">
+    <nav aria-label="Blog topics">
       <ul className="flex flex-wrap gap-2">
         {items.map((t) => {
           const active = t.id === current;

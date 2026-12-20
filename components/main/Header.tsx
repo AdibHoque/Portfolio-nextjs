@@ -6,12 +6,12 @@ import Magnetic from "@/components/fx/Magnetic";
 import Logo from "@/components/Logo";
 import {SITE} from "@/constants/site";
 
-// Absolute hash links so they work from the journal and legal pages too.
+// Absolute hash links so they work from the blog and legal pages too.
 const links = [
   {label: "Work", href: "/#work"},
   {label: "Films", href: "/#films"},
   {label: "Picks", href: "/#picks"},
-  {label: "Journal", href: "/journal"},
+  {label: "Blog", href: "/blog"},
   {label: "About", href: "/#about"},
 ];
 

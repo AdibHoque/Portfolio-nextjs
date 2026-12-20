@@ -1,6 +1,6 @@
 import type {MetadataRoute} from "next";
 import {SITE} from "@/constants/site";
-import {getPosts, topics} from "@/lib/journal";
+import {getPosts, topics} from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getPosts();
@@ -9,13 +9,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {url: `${SITE.url}/`, lastModified: new Date(), changeFrequency: "monthly", priority: 1},
     {
-      url: `${SITE.url}/journal`,
+      url: `${SITE.url}/blog`,
       lastModified: latest ? new Date(latest) : new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
     },
     ...posts.map((p) => ({
-      url: `${SITE.url}/journal/${p.slug}`,
+      url: `${SITE.url}/blog/${p.slug}`,
       lastModified: new Date(p.updated ?? p.date),
       changeFrequency: "monthly" as const,
       priority: 0.8,
@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...topics.map((t) => {
       const newest = posts.find((p) => p.topic === t.id);
       return {
-        url: `${SITE.url}/journal/topic/${t.id}`,
+        url: `${SITE.url}/blog/topic/${t.id}`,
         ...(newest ? {lastModified: new Date(newest.updated ?? newest.date)} : {}),
         changeFrequency: "weekly" as const,
         priority: 0.5,

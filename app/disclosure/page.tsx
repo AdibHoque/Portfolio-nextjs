@@ -13,7 +13,7 @@ export default function Disclosure() {
   return (
     <LegalPage title="Affiliate disclosure" updated="December 17, 2026">
       <p>
-        Some links in the journal and in my Velvet &amp; Vanity pins on Pinterest
+        Some links in the blog and in my Velvet &amp; Vanity pins on Pinterest
         are affiliate links. If you click one and buy something, the store may
         pay me a commission. You pay the same price either way.
       </p>

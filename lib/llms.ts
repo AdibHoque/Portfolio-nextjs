@@ -1,11 +1,11 @@
 import {ads} from "@/constants/films";
 import {archive, built} from "@/constants/projects";
 import {FAQ, SITE, ownedProfiles} from "@/constants/site";
-import {getPosts, topicById, type Post} from "@/lib/journal";
+import {getPosts, topicById, type Post} from "@/lib/blog";
 
 // Plain-Markdown guides for AI assistants, following the llms.txt proposal
 // (https://llmstxt.org): /llms.txt is the short map of who Adib is and where
-// everything lives; /llms-full.txt adds the full text of every journal post.
+// everything lives; /llms-full.txt adds the full text of every blog post.
 // Both are built from the same data as the pages, so they never drift.
 
 // "0:30" -> 30
@@ -19,7 +19,7 @@ function intro() {
     "",
     `> ${SITE.description}`,
     "",
-    `${SITE.name} is an ${SITE.jobTitle}. The site ${new URL(SITE.url).host} is his portfolio and journal. Most of the text below comes from the site, in his own words.`,
+    `${SITE.name} is an ${SITE.jobTitle}. The site ${new URL(SITE.url).host} is his portfolio and blog. Most of the text below comes from the site, in his own words.`,
     "",
     `- Roles: ${SITE.roles.join(", ")}`,
     `- Contact: ${SITE.email}, or the form at ${abs("/#contact")}`,
@@ -66,11 +66,11 @@ function work() {
 
 function journalIndex(posts: Post[]) {
   return [
-    "## Journal",
+    "## Blog",
     "",
-    `${SITE.journal.intro} RSS: ${abs("/journal/rss.xml")}`,
+    `${SITE.journal.intro} RSS: ${abs("/blog/rss.xml")}`,
     "",
-    ...posts.map((p) => `- [${p.title}](${abs(`/journal/${p.slug}`)}): ${p.description}`),
+    ...posts.map((p) => `- [${p.title}](${abs(`/blog/${p.slug}`)}): ${p.description}`),
   ];
 }
 
@@ -86,7 +86,7 @@ function optional() {
   return [
     "## Optional",
     "",
-    `- [Full text of every journal post](${abs("/llms-full.txt")})`,
+    `- [Full text of every blog post](${abs("/llms-full.txt")})`,
     ...archive.map((p) => `- [${p.title}](${p.link}): ${p.description} An earlier app, written by hand.`),
     `- [Affiliate disclosure](${abs("/disclosure")})`,
     `- [Privacy](${abs("/privacy")})`,
@@ -130,7 +130,7 @@ function postText(p: Post) {
   return [
     `# ${p.title}`,
     "",
-    `URL: ${abs(`/journal/${p.slug}`)}`,
+    `URL: ${abs(`/blog/${p.slug}`)}`,
     `By ${SITE.name}. Published ${p.date}${p.updated ? `, updated ${p.updated}` : ""}. Topic: ${topicById(p.topic)?.label}.`,
     ...(p.affiliate
       ? ["", `Disclosure: this post has affiliate links on the page. ${SITE.amazonDisclosure}`]
@@ -139,7 +139,10 @@ function postText(p: Post) {
     `> ${p.description}`,
     "",
     body,
-  ].join("\n");
+    ...(p.faq.length ? ["", "## Quick answers", "", ...p.faq.flatMap((f) => [`### ${f.q}`, "", f.a, ""])] : []),
+  ]
+    .join("\n")
+    .trim();
 }
 
 export function llmsFullTxt() {

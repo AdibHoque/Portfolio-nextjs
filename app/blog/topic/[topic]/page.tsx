@@ -3,10 +3,10 @@ import Link from "next/link";
 import {notFound} from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import PageHalo from "@/components/PageHalo";
-import PostList from "@/components/journal/PostList";
-import TopicNav from "@/components/journal/TopicNav";
+import PostList from "@/components/blog/PostList";
+import TopicNav from "@/components/blog/TopicNav";
 import {SITE} from "@/constants/site";
-import {getPosts, topicById, topics} from "@/lib/journal";
+import {getPosts, topicById, topics} from "@/lib/blog";
 import {pageMetadata} from "@/lib/meta";
 import {abs, breadcrumbs, ids, postRef} from "@/lib/schema";
 
@@ -22,7 +22,7 @@ export function generateMetadata({params}: {params: {topic: string}}): Metadata 
   return pageMetadata({
     title: topic.title,
     description: topic.description,
-    path: `/journal/topic/${topic.id}`,
+    path: `/blog/topic/${topic.id}`,
     ownImage: true,
   });
 }
@@ -32,7 +32,7 @@ export default function TopicPage({params}: {params: {topic: string}}) {
   if (!topic) notFound();
   const posts = getPosts().filter((p) => p.topic === topic.id);
 
-  const url = abs(`/journal/topic/${topic.id}`);
+  const url = abs(`/blog/topic/${topic.id}`);
   const graph = [
     {
       "@type": "CollectionPage",
@@ -50,8 +50,8 @@ export default function TopicPage({params}: {params: {topic: string}}) {
     },
     breadcrumbs([
       {name: SITE.name, path: "/"},
-      {name: "Journal", path: "/journal"},
-      {name: topic.label, path: `/journal/topic/${topic.id}`},
+      {name: "Blog", path: "/blog"},
+      {name: topic.label, path: `/blog/topic/${topic.id}`},
     ]),
   ];
 
@@ -63,8 +63,8 @@ export default function TopicPage({params}: {params: {topic: string}}) {
         <header className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
           <div className="lg:col-span-12">
             <p className="text-[15px]">
-              <Link href="/journal" className="link text-dim">
-                Journal
+              <Link href="/blog" className="link text-dim">
+                Blog
               </Link>
             </p>
             <h1 data-split className="display mt-4 text-[clamp(2.5rem,8vw,7rem)]">

@@ -426,7 +426,7 @@
   }
 }
 
-/* ── Long-form reading (journal, legal pages) ───────────────────────── */
+/* ── Long-form reading (blog, legal pages) ───────────────────────── */
 .prose-journal {
   font-family: var(--font-fraunces), Georgia, serif;
   font-variation-settings: "opsz" 18;
@@ -499,6 +499,32 @@
   border: 0;
   border-top: 1px solid var(--line);
   margin: 2.4em 0;
+}
+.prose-journal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-anybody), system-ui, sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.prose-journal th,
+.prose-journal td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.75em 0.9em 0.75em 0;
+  border-bottom: 1px solid var(--line);
+}
+.prose-journal th {
+  font-weight: 700;
+  color: var(--text);
+  border-bottom-color: var(--line-strong);
+}
+.prose-journal td {
+  color: var(--dim);
+}
+.prose-journal td:first-child {
+  font-weight: 650;
+  color: var(--text);
 }
 .prose-journal code {
   font-size: 0.85em;

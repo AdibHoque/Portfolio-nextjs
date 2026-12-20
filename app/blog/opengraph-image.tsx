@@ -3,12 +3,12 @@ import {ogSize, renderCard} from "@/lib/og";
 
 export const size = ogSize;
 export const contentType = "image/png";
-export const alt = `The journal of ${SITE.name}: gift guides, product picks and notes on AI tools`;
+export const alt = `The blog of ${SITE.name}: gift guides, product picks and notes on AI tools`;
 
 export default function JournalImage() {
   return renderCard({
     kicker: `From ${SITE.name}`,
-    title: "Journal",
+    title: "Blog",
     line: SITE.journal.intro,
   });
 }

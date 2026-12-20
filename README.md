@@ -1,6 +1,6 @@
 # adibhoque.me
 
-The site of Adib Hoque: AI builder, content creator and affiliate marketer. It shows the apps he builds by directing AI agents, his video ads and content, and a journal of gift guides, product picks and AI tool notes that his Pinterest brand, Velvet & Vanity, links to.
+The site of Adib Hoque: AI builder, content creator and affiliate marketer. It shows the apps he builds by directing AI agents, his video ads and content, and a blog (at `/blog`) of gift guides, product picks and AI tool notes that his Pinterest brand, Velvet & Vanity, links to.
 
 Built with Next.js 13 (App Router), TypeScript, Tailwind CSS and GSAP, with a small WebGL shader for the hero.
 
@@ -20,16 +20,16 @@ npm run lint
 | Name, profiles, homepage copy, FAQ, Amazon store ID | `constants/site.ts` |
 | Projects | `constants/projects.json` (add `imageWidth`/`imageHeight` for each screenshot) |
 | Video ads | `constants/films.ts` |
-| Journal posts | `content/journal/*.md` |
+| Blog posts | `content/blog/*.md` (pin images in `public/blog/<slug>/`) |
 | Colors and type | `app/globals.css`, `tailwind.config.ts` |
 | Logo | `components/Logo.tsx` (the icon files in `app/` and `public/icons/` are drawn from it) |
 | Scroll animation | data attributes read by `components/fx/Motion.tsx` |
 | Page titles, share cards, canonical links | `lib/meta.ts` (`pageMetadata()` on each page) |
 | Structured data, `/llms.txt` | `lib/schema.ts`, `lib/llms.ts` (both built from the data above) |
 
-## Writing a journal post
+## Writing a blog post
 
-Create `content/journal/<slug>.md`:
+Create `content/blog/<slug>.md`:
 
 ```markdown
 ---
@@ -45,6 +45,15 @@ products:
     asin: "B0XXXXXXXX"
     merchant: "Amazon"
     note: "One line on what it is and who it suits."
+    pin:                # optional: our own Velvet & Vanity pin for it
+      image: "/blog/<slug>/candle-warmer-pin.jpg"
+      width: 1024       # the image's real pixel size
+      height: 1536
+      alt: "What the pin shows."
+      url: "https://www.pinterest.com/pin/<id>/"
+faq:                    # optional: shown as Quick answers, sent as FAQPage data
+  - q: "A question people search for?"
+    a: "A plain, self-contained answer."
 ---
 
 Write the post in Markdown. Put a product card on its own line:
@@ -52,7 +61,9 @@ Write the post in Markdown. Put a product card on its own line:
 [[product:candle-warmer]]
 ```
 
-Affiliate posts get the disclosure note automatically. Amazon links get the store ID and `rel="sponsored"` automatically. Don't add Amazon product photos or prices.
+Affiliate posts get the disclosure note automatically. Amazon links get the store ID and `rel="sponsored"` automatically. Don't add Amazon product photos or prices; a pin image must be our own pin graphic.
+
+Old `/journal/...` links redirect to `/blog/...` (see `next.config.js`).
 
 ## Before publishing
 

@@ -1,11 +1,11 @@
 import Link from "next/link";
 import Magnetic from "@/components/fx/Magnetic";
 import {SITE} from "@/constants/site";
-import PostCard from "@/components/journal/PostCard";
-import {getPosts} from "@/lib/journal";
+import PostCard from "@/components/blog/PostCard";
+import {getPosts} from "@/lib/blog";
 
 // The affiliate side: the Velvet & Vanity wordmark at full size, then the
-// latest guides from the journal.
+// latest guides from the blog.
 export default function Picks() {
   const posts = getPosts().slice(0, 3);
 
@@ -48,8 +48,8 @@ export default function Picks() {
               </Magnetic>
             )}
             <Magnetic>
-              <Link href="/journal" className="btn-glass">
-                Read the journal
+              <Link href="/blog" className="btn-glass">
+                Read the blog
               </Link>
             </Magnetic>
           </div>

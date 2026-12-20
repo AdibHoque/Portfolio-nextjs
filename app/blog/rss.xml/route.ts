@@ -1,7 +1,7 @@
 import {SITE} from "@/constants/site";
-import {getPosts, topicById} from "@/lib/journal";
+import {getPosts, topicById} from "@/lib/blog";
 
-// Static RSS 2.0 feed of the journal, built at build time.
+// Static RSS 2.0 feed of the blog, built at build time.
 export const dynamic = "force-static";
 
 const escape = (s: string) =>
@@ -11,7 +11,7 @@ export function GET() {
   const posts = getPosts();
   const items = posts
     .map((p) => {
-      const url = `${SITE.url}/journal/${p.slug}`;
+      const url = `${SITE.url}/blog/${p.slug}`;
       return `    <item>
       <title>${escape(p.title)}</title>
       <link>${url}</link>
@@ -26,9 +26,9 @@ export function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escape(`${SITE.name}: Journal`)}</title>
-    <link>${SITE.url}/journal</link>
-    <atom:link href="${SITE.url}/journal/rss.xml" rel="self" type="application/rss+xml" />
+    <title>${escape(`${SITE.name}: Blog`)}</title>
+    <link>${SITE.url}/blog</link>
+    <atom:link href="${SITE.url}/blog/rss.xml" rel="self" type="application/rss+xml" />
     <description>${escape(SITE.journal.intro)}</description>
     <language>en</language>
 ${posts[0] ? `    <lastBuildDate>${new Date(`${posts[0].date}T12:00:00Z`).toUTCString()}</lastBuildDate>\n` : ""}${items}

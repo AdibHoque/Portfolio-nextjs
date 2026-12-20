@@ -17,8 +17,8 @@ export default function NotFound() {
           <Link href="/" className="btn-foil">
             Go to the homepage
           </Link>
-          <Link href="/journal" className="btn-glass">
-            Read the journal
+          <Link href="/blog" className="btn-glass">
+            Read the blog
           </Link>
         </div>
       </div>

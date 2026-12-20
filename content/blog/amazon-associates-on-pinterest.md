@@ -40,4 +40,4 @@ My Associates welcome email spelled this out: the account must drive at least th
 
 ## Why a blog post beats a direct pin
 
-A direct pin to Amazon has no room to explain anything. A post like [this beauty gift guide](/journal/cozy-winter-beauty-gifts) can say why each product is on the list, group items into gift sets, and show the disclosure properly. That's why this journal exists: a pin can point to a post that explains the picks.
+A direct pin to Amazon has no room to explain anything. A post like [this beauty gift guide](/blog/cozy-winter-beauty-gifts) can say why each product is on the list, group items into gift sets, and show the disclosure properly. That's why this journal exists: a pin can point to a post that explains the picks.

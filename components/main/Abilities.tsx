@@ -3,7 +3,7 @@ import Link from "next/link";
 import Holo from "@/components/fx/Holo";
 import {SITE} from "@/constants/site";
 import {ads} from "@/constants/films";
-import {getPosts} from "@/lib/journal";
+import {getPosts} from "@/lib/blog";
 
 // What Adib does, as three holographic cards. Each one carries a small,
 // live picture of the work itself: an agent building, a reel playing, pins
@@ -123,7 +123,7 @@ function PinFan({titles}: {titles: string[]}) {
 }
 
 export default function Abilities() {
-  // Real guides from the journal, gift guides first.
+  // Real guides from the blog, gift guides first.
   const pinTitles = [...getPosts()]
     .sort((a, b) => Number(b.affiliate) - Number(a.affiliate))
     .map((p) => p.title);

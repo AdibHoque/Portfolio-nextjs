@@ -1,10 +1,10 @@
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import PageHalo from "@/components/PageHalo";
-import PostList from "@/components/journal/PostList";
-import TopicNav from "@/components/journal/TopicNav";
+import PostList from "@/components/blog/PostList";
+import TopicNav from "@/components/blog/TopicNav";
 import {SITE} from "@/constants/site";
-import {getPosts} from "@/lib/journal";
+import {getPosts} from "@/lib/blog";
 import {pageMetadata} from "@/lib/meta";
 import {abs, authorRef, breadcrumbs, ids, postRef} from "@/lib/schema";
 
@@ -12,11 +12,11 @@ const description =
   "Gift guides and product picks for Velvet & Vanity readers, and notes on the AI tools Adib Hoque builds and films with. Affiliate links are always marked.";
 
 export const metadata = pageMetadata({
-  title: "Journal: gift guides, product picks and AI notes",
+  title: "Blog: gift guides, product picks and AI notes",
   description,
-  path: "/journal",
+  path: "/blog",
   ownImage: true,
-  socialTitle: `Journal | ${SITE.name}`,
+  socialTitle: `Blog | ${SITE.name}`,
 });
 
 export default function JournalIndex() {
@@ -26,8 +26,8 @@ export default function JournalIndex() {
     {
       "@type": "Blog",
       "@id": ids.blog,
-      url: abs("/journal"),
-      name: `${SITE.name}: Journal`,
+      url: abs("/blog"),
+      name: `${SITE.name}: Blog`,
       description,
       inLanguage: "en",
       isPartOf: {"@id": ids.website},
@@ -37,7 +37,7 @@ export default function JournalIndex() {
     },
     breadcrumbs([
       {name: SITE.name, path: "/"},
-      {name: "Journal", path: "/journal"},
+      {name: "Blog", path: "/blog"},
     ]),
   ];
 
@@ -48,7 +48,7 @@ export default function JournalIndex() {
       <div className="shell pb-24 pt-32 sm:pb-32 sm:pt-40">
         <header className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
           <h1 data-split className="display sheen-text text-[clamp(2.75rem,12vw,10rem)] lg:col-span-12">
-            Journal
+            Blog
           </h1>
           <div className="lg:col-span-6 lg:col-start-7">
             <p className="lead max-w-[36ch] text-[1.4rem] leading-[1.45] text-text">{SITE.journal.intro}</p>

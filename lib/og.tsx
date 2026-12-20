@@ -2,7 +2,7 @@ import {ImageResponse} from "next/server";
 import {LOGO_FOIL, LOGO_PATH} from "@/components/Logo";
 import {SITE} from "@/constants/site";
 
-// Shared renderer for social cards (the site card and one per journal post).
+// Shared renderer for social cards (the site card and one per blog post).
 // Satori needs static TTF files, so the two faces are fetched from Google
 // Fonts at build time as fixed instances: Anybody at its widest and
 // heaviest, Fraunces italic. If the fetch fails the card still renders in

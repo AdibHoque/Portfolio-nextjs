@@ -2,8 +2,8 @@ import Link from "next/link";
 import {SITE, ownedProfiles} from "@/constants/site";
 
 const site = [
-  {label: "Journal", href: "/journal"},
-  {label: "RSS feed", href: "/journal/rss.xml"},
+  {label: "Blog", href: "/blog"},
+  {label: "RSS feed", href: "/blog/rss.xml"},
   {label: "Affiliate disclosure", href: "/disclosure"},
   {label: "Privacy", href: "/privacy"},
 ];

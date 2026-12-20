@@ -83,4 +83,4 @@ Not decor, strictly, but no cozy list is complete without them. Pair the socks w
 4. Add light: the candle warmer lamp or a pair of tapers.
 5. Step back and take one thing away.
 
-For the beauty lover on your list, see [six beauty gifts for a slow winter night in](/journal/cozy-winter-beauty-gifts).
+For the beauty lover on your list, see [six beauty gifts for a slow winter night in](/blog/cozy-winter-beauty-gifts).

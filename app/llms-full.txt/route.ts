@@ -1,6 +1,6 @@
 import {llmsFullTxt} from "@/lib/llms";
 
-// The guide for AI assistants plus the full text of every journal post (see
+// The guide for AI assistants plus the full text of every blog post (see
 // lib/llms.ts). Built at build time.
 export const dynamic = "force-static";
 

@@ -1,10 +1,10 @@
 import {SITE} from "@/constants/site";
-import {topicById, topics} from "@/lib/journal";
+import {topicById, topics} from "@/lib/blog";
 import {ogSize, renderCard} from "@/lib/og";
 
 export const size = ogSize;
 export const contentType = "image/png";
-export const alt = `A topic in the journal of ${SITE.name}`;
+export const alt = `A topic in the blog of ${SITE.name}`;
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
@@ -15,8 +15,8 @@ export function generateStaticParams() {
 export default function TopicImage({params}: {params: {topic: string}}) {
   const topic = topicById(params.topic);
   return renderCard({
-    kicker: "From the journal",
-    title: topic?.label ?? "Journal",
+    kicker: "From the blog",
+    title: topic?.label ?? "Blog",
     line: topic?.blurb ?? SITE.journal.intro,
   });
 }

@@ -87,4 +87,4 @@ Any two of these make a set. My favorite pairings:
 - **Hair-day set:** the Kitsch pillowcase with Moroccanoil.
 - **Pocket set:** the Summer Fridays balm with the Sol de Janeiro mist.
 
-Looking for something for the home instead? I put together [six small decor gifts that make a room feel warmer](/journal/cozy-winter-home-decor-gifts).
+Looking for something for the home instead? I put together [six small decor gifts that make a room feel warmer](/blog/cozy-winter-home-decor-gifts).

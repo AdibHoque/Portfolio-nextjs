@@ -22,7 +22,7 @@ export const SITE = {
   locale: "en_US",
 
   // Amazon Associates store ID, appended to every Amazon product link in the
-  // journal (see lib/affiliate.ts). It is public by nature: it appears in
+  // blog (see lib/affiliate.ts). It is public by nature: it appears in
   // every affiliate link.
   amazonTag: "adibhoque04-20",
   // Amazon's Operating Agreement requires this exact sentence.
@@ -135,7 +135,7 @@ export const SITE = {
   },
 
   journal: {
-    title: "Journal",
+    title: "Blog",
     intro: "Gift guides, product picks and notes on the AI tools I use. Affiliate links are always marked.",
   },
 
@@ -194,12 +194,12 @@ export const FAQ: {q: string; a: string; link?: {label: string; href: string}}[]
   {
     q: "Which AI tools do you use?",
     a: `Different tools for different jobs: ${toolsByJob}. The tools change every few months, so the skill is knowing which job to give to which one.`,
-    link: {label: "What each tool is for", href: "/journal/ai-tools-i-use"},
+    link: {label: "What each tool is for", href: "/blog/ai-tools-i-use"},
   },
   {
     q: "How do you make a video ad without a camera?",
     a: "A business sends a few photos and says what it wants to promote. I write the script and shot list, make a still for every shot, turn the stills into clips with AI video, add a voiceover and music, check every frame, and export the ad for Reels, TikTok and YouTube.",
-    link: {label: "The full process", href: "/journal/ai-video-ads-without-a-camera"},
+    link: {label: "The full process", href: "/blog/ai-video-ads-without-a-camera"},
   },
   {
     q: `What is ${SITE.velvet.name}?`,

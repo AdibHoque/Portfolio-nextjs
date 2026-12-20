@@ -2,12 +2,12 @@ import type {Metadata} from "next";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import JsonLd from "@/components/JsonLd";
-import AffiliateNote from "@/components/journal/AffiliateNote";
-import PostCard from "@/components/journal/PostCard";
+import AffiliateNote from "@/components/blog/AffiliateNote";
+import PostCard from "@/components/blog/PostCard";
 import PageHalo from "@/components/PageHalo";
-import ProductCard from "@/components/journal/ProductCard";
+import ProductCard from "@/components/blog/ProductCard";
 import {SITE} from "@/constants/site";
-import {formatDate, getPost, getPosts, renderBody, topicById} from "@/lib/journal";
+import {formatDate, getPost, getPosts, renderBody, topicById} from "@/lib/blog";
 import {pageMetadata} from "@/lib/meta";
 import {abs, authorRef, breadcrumbs, ids} from "@/lib/schema";
 
@@ -23,7 +23,7 @@ export function generateMetadata({params}: {params: {slug: string}}): Metadata {
   return pageMetadata({
     title: post.title,
     description: post.description,
-    path: `/journal/${post.slug}`,
+    path: `/blog/${post.slug}`,
     ownImage: true,
     socialTitle: post.title,
     article: {
@@ -46,7 +46,7 @@ export default function PostPage({params}: {params: {slug: string}}) {
     ...others.filter((p) => p.topic !== post.topic),
   ].slice(0, 3);
 
-  const url = abs(`/journal/${post.slug}`);
+  const url = abs(`/blog/${post.slug}`);
   const graph = [
     {
       "@type": "BlogPosting",
@@ -57,19 +57,41 @@ export default function PostPage({params}: {params: {slug: string}}) {
       dateModified: post.updated ?? post.date,
       url,
       mainEntityOfPage: url,
-      image: {"@type": "ImageObject", url: `${url}/opengraph-image`, width: 1200, height: 630},
+      image: [
+        {"@type": "ImageObject", url: `${url}/opengraph-image`, width: 1200, height: 630},
+        ...post.products.flatMap((p) =>
+          p.pin
+            ? [{"@type": "ImageObject", url: abs(p.pin.image), width: p.pin.width, height: p.pin.height, caption: p.pin.alt}]
+            : []
+        ),
+      ],
       articleSection: topic.label,
       wordCount: post.words,
       inLanguage: "en",
       author: authorRef,
       publisher: authorRef,
-      isPartOf: {"@type": "Blog", "@id": ids.blog, name: `${SITE.name}: Journal`, url: abs("/journal")},
+      isPartOf: {"@type": "Blog", "@id": ids.blog, name: `${SITE.name}: Blog`, url: abs("/blog")},
     },
+    ...(post.faq.length
+      ? [
+          {
+            "@type": "FAQPage",
+            "@id": `${url}#faq`,
+            url,
+            isPartOf: {"@id": `${url}#article`},
+            mainEntity: post.faq.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: {"@type": "Answer", text: f.a},
+            })),
+          },
+        ]
+      : []),
     breadcrumbs([
       {name: SITE.name, path: "/"},
-      {name: "Journal", path: "/journal"},
-      {name: topic.label, path: `/journal/topic/${topic.id}`},
-      {name: post.title, path: `/journal/${post.slug}`},
+      {name: "Blog", path: "/blog"},
+      {name: topic.label, path: `/blog/topic/${topic.id}`},
+      {name: post.title, path: `/blog/${post.slug}`},
     ]),
   ];
 
@@ -81,10 +103,10 @@ export default function PostPage({params}: {params: {slug: string}}) {
       <article className="shell pb-20 pt-32 sm:pt-40">
         <div className="mx-auto max-w-[46rem]">
           <p className="flex flex-wrap items-center gap-3 text-[15px]">
-            <Link href="/journal" className="link text-dim">
-              Journal
+            <Link href="/blog" className="link text-dim">
+              Blog
             </Link>
-            <Link href={`/journal/topic/${topic.id}`} className="chip hover:text-text">
+            <Link href={`/blog/topic/${topic.id}`} className="chip hover:text-text">
               {topic.label}
             </Link>
           </p>
@@ -123,6 +145,22 @@ export default function PostPage({params}: {params: {slug: string}}) {
               )
             )}
           </div>
+
+          {post.faq.length > 0 && (
+            <section aria-labelledby="faq-title" className="mt-16">
+              <h2 id="faq-title" className="title text-[clamp(1.9rem,4vw,2.6rem)]">
+                Quick answers
+              </h2>
+              <dl className="mt-6 divide-y divide-line border-y border-line">
+                {post.faq.map((f) => (
+                  <div key={f.q} className="py-5">
+                    <dt className="font-sans text-[1.1rem] font-bold leading-snug text-text">{f.q}</dt>
+                    <dd className="mt-2 font-serif text-[17px] leading-[1.65] text-dim">{f.a}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
 
           <p className="mt-14 border-t border-line pt-6 text-[15px] text-dim">
             Written by{" "}

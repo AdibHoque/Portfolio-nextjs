@@ -1,7 +1,7 @@
 import PageHalo from "@/components/PageHalo";
 
 // Frame for the disclosure and privacy pages: a title, an effective date, and
-// long-form text in the journal's reading style.
+// long-form text in the blog's reading style.
 export default function LegalPage({
   title,
   updated,

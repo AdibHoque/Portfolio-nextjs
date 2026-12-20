@@ -1,5 +1,5 @@
 import {SITE, ownedProfiles} from "@/constants/site";
-import type {Post} from "@/lib/journal";
+import type {Post} from "@/lib/blog";
 
 // Schema.org building blocks. Every page's JSON-LD points at the same Person,
 // WebSite, Brand and Blog by @id, so search engines and AI assistants read
@@ -10,7 +10,7 @@ export const ids = {
   website: `${SITE.url}/#website`,
   brand: `${SITE.url}/#velvet-and-vanity`,
   profile: `${SITE.url}/#profile`,
-  blog: `${SITE.url}/journal#blog`,
+  blog: `${SITE.url}/blog#blog`,
 };
 
 // The author by @id, with the name and URL repeated so a parser that reads
@@ -41,7 +41,7 @@ export function siteGraph() {
       "@id": ids.brand,
       name: SITE.velvet.name,
       description: SITE.velvet.line,
-      url: SITE.socials.pinterest || abs("/journal"),
+      url: SITE.socials.pinterest || abs("/blog"),
       ...(SITE.socials.pinterest ? {sameAs: [SITE.socials.pinterest]} : {}),
     },
     {
@@ -71,7 +71,7 @@ export function breadcrumbs(trail: {name: string; path: string}[]) {
 
 // A post as a reference inside a list (the blog, a topic page).
 export function postRef(p: Post) {
-  const url = abs(`/journal/${p.slug}`);
+  const url = abs(`/blog/${p.slug}`);
   return {
     "@type": "BlogPosting",
     "@id": `${url}#article`,

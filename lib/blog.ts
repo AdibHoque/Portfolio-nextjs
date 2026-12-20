@@ -6,7 +6,7 @@ import {amazonLink, isAmazon, withAmazonTag} from "@/lib/affiliate";
 
 // ── Topics ─────────────────────────────────────────────────────────────
 // A post belongs to exactly one topic. The id is the URL segment under
-// /journal/topic/.
+// /blog/topic/.
 export const topics = [
   {
     id: "beauty",
@@ -57,10 +57,10 @@ export function topicById(id: string) {
 }
 
 // ── Posts ──────────────────────────────────────────────────────────────
-// One Markdown file per post in content/journal. The file name is the slug.
+// One Markdown file per post in content/blog. The file name is the slug.
 // Frontmatter: title, description, date (YYYY-MM-DD), topic, affiliate
-// (true if any link earns a commission), and optional products. A line that
-// is exactly [[product:<id>]] renders that product's card.
+// (true if any link earns a commission), and optional updated, products and
+// faq. A line that is exactly [[product:<id>]] renders that product's card.
 
 export interface Product {
   id: string;
@@ -72,6 +72,24 @@ export interface Product {
   url?: string;
   merchant: string;
   note: string;
+  // The Velvet & Vanity pin for this product: the pin graphic (saved under
+  // public/blog/<slug>/ at its real pixel size) and the pin's Pinterest page.
+  pin?: Pin;
+}
+
+export interface Pin {
+  image: string;
+  width: number;
+  height: number;
+  alt: string;
+  url: string;
+}
+
+// Short questions and plain-text answers shown at the end of a post and
+// sent to search engines and AI assistants as FAQPage data.
+export interface Faq {
+  q: string;
+  a: string;
 }
 
 export interface Post {
@@ -83,12 +101,13 @@ export interface Post {
   topic: TopicId;
   affiliate: boolean;
   products: Product[];
+  faq: Faq[];
   body: string;
   words: number;
   readingMinutes: number;
 }
 
-const DIR = path.join(process.cwd(), "content", "journal");
+const DIR = path.join(process.cwd(), "content", "blog");
 
 function readPost(file: string): Post {
   const slug = file.replace(/\.md$/, "");
@@ -96,7 +115,7 @@ function readPost(file: string): Post {
   const {data, content} = matter(raw);
 
   if (!topicById(data.topic)) {
-    throw new Error(`content/journal/${file}: unknown topic "${data.topic}"`);
+    throw new Error(`content/blog/${file}: unknown topic "${data.topic}"`);
   }
 
   const words = content.split(/\s+/).filter(Boolean).length;
@@ -113,7 +132,9 @@ function readPost(file: string): Post {
       ...p,
       name: smarten(p.name),
       note: smarten(p.note),
+      pin: p.pin ? {...p.pin, alt: smarten(p.pin.alt)} : undefined,
     })),
+    faq: ((data.faq ?? []) as Faq[]).map((f) => ({q: smarten(f.q), a: smarten(f.a)})),
     body: content,
     words,
     readingMinutes: Math.max(1, Math.round(words / 220)),

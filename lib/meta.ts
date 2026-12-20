@@ -8,7 +8,7 @@ import {SITE, X_HANDLE} from "@/constants/site";
 // card; pages with one must pass `ownImage`, because an image set here would
 // replace the generated one.
 
-export const rssAlternate = {"application/rss+xml": `${SITE.url}/journal/rss.xml`};
+export const rssAlternate = {"application/rss+xml": `${SITE.url}/blog/rss.xml`};
 
 export const siteCard = {
   url: "/opengraph-image",

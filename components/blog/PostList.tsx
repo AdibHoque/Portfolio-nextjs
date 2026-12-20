@@ -1,8 +1,8 @@
 import Link from "next/link";
-import {formatDate, topicById, type Post} from "@/lib/journal";
+import {formatDate, topicById, type Post} from "@/lib/blog";
 
-// The journal's index rows: date, title and summary, topic. On hover the
-// title turns to foil. Used on the journal index and each topic page.
+// The blog's index rows: date, title and summary, topic. On hover the
+// title turns to foil. Used on the blog index and each topic page.
 export default function PostList({
   posts,
   showTopic = true,
@@ -24,7 +24,7 @@ export default function PostList({
             </p>
             <div className="max-w-[46rem]">
               <h2 className="title text-[1.75rem] leading-[1.08] sm:text-[2.25rem]">
-                <Link href={`/journal/${post.slug}`} className="transition-colors group-hover:foil-text">
+                <Link href={`/blog/${post.slug}`} className="transition-colors group-hover:foil-text">
                   {post.title}
                 </Link>
               </h2>
@@ -32,7 +32,7 @@ export default function PostList({
             </div>
             {showTopic && topic && (
               <p className="text-sm md:pt-2 md:text-right">
-                <Link href={`/journal/topic/${topic.id}`} className="chip transition-colors hover:border-line-strong hover:text-text">
+                <Link href={`/blog/topic/${topic.id}`} className="chip transition-colors hover:border-line-strong hover:text-text">
                   {topic.label}
                 </Link>
               </p>
