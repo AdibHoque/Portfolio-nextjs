@@ -71,7 +71,7 @@ The site is built to be found by search engines and to be read, quoted and recom
 ## Affiliate rules (Amazon Associates)
 
 - The exact sentence `SITE.amazonDisclosure` must stay in the footer and in every affiliate post's `AffiliateNote`, shown before the first link.
-- Product links are full `amazon.com/dp/<ASIN>?tag=<store ID>` links, never shorteners or cloaked redirects, with `rel="sponsored nofollow noopener"`. Use `asin` in frontmatter; `lib/affiliate.ts` adds the tag.
+- Product links are full amazon.com links carrying the store ID, never shorteners (`amzn.to`, `link.amazon`) or cloaked redirects, with `rel="sponsored nofollow noopener"`. Use `asin` in frontmatter (`lib/affiliate.ts` builds `amazon.com/dp/<ASIN>?tag=<store ID>`), or, when the product has a pin, `url` set to the exact full affiliate link the pin points to: resolve the pin's short link to the amazon.com URL Amazon generated (with `tag`, `linkCode`, `linkId`, `th`) and paste it unchanged. A `url` is used as is.
 - No Amazon product images (cards are text only) and no prices (they go stale).
 - `isAmazon` matches store hosts only, so citations of Amazon's help pages are not tagged.
 - Posts must say honestly whether a product was used or only researched.

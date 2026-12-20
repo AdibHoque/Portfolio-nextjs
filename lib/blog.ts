@@ -66,8 +66,10 @@ export interface Product {
   id: string;
   name: string;
   brand?: string;
-  // Amazon ASIN; the link is built with the store ID. Use `url` instead for
-  // any other merchant.
+  // Amazon ASIN; the link is built with the store ID. Or `url`: the exact
+  // link to use, such as the full amazon.com affiliate link Amazon generated
+  // for a pin (it is kept as is; the store ID is added only if missing), or a
+  // link to any other merchant.
   asin?: string;
   url?: string;
   merchant: string;
@@ -163,8 +165,8 @@ export function getPost(slug: string): Post | undefined {
 }
 
 export function productHref(p: Product): string {
-  if (p.asin) return amazonLink(p.asin);
   if (p.url) return withAmazonTag(p.url);
+  if (p.asin) return amazonLink(p.asin);
   throw new Error(`Product "${p.id}" needs an asin or a url`);
 }
 

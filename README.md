@@ -42,7 +42,7 @@ products:
   - id: candle-warmer
     name: "Candle Warmer Lamp"
     brand: "Brand"
-    asin: "B0XXXXXXXX"
+    asin: "B0XXXXXXXX"  # or url: the exact full amazon.com affiliate link from the pin
     merchant: "Amazon"
     note: "One line on what it is and who it suits."
     pin:                # optional: our own Velvet & Vanity pin for it

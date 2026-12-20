@@ -8,7 +8,8 @@ products:
   - id: black-honey-collection
     name: "The Black Honey Collection Makeup Gift Set"
     brand: "Clinique"
-    asin: "B0H8WHGSJ9"
+    # The exact affiliate link from this product's Velvet & Vanity pin.
+    url: "https://www.amazon.com/Clinique-Collection-Makeup-Full-Size-Essentials/dp/B0H8WHGSJ9?th=1&linkCode=sl2&tag=adibhoque04-20&linkId=88decf13f7b928d9c952053235bd4aff&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-44d694e86408a07c&btn_type=ss&btn_ref=srctok-44d694e86408a07c"
     merchant: "Amazon"
     note: "Six full-size makeup pieces built around one famous berry shade: mascara, lip oil, Almost Lipstick, lip liner, gel eyeliner and an eight-shade eyeshadow palette."
     pin:
@@ -20,7 +21,8 @@ products:
   - id: almost-lipstick-trio
     name: "Almost Lipstick Tinted Lip Balm in Black Honey, Pink and Nude Honey"
     brand: "Clinique"
-    asin: "B0FLQP3R72"
+    # The exact affiliate link from this product's Velvet & Vanity pin.
+    url: "https://www.amazon.com/Clinique-Almost-Lipstick-Tinted-Lightweight/dp/B0FLQP3R72?th=1&linkCode=sl2&tag=adibhoque04-20&linkId=70ba9105eda859528f869a628c6fe775&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-2268b70ef67ebf84&btn_type=ss&btn_ref=srctok-2268b70ef67ebf84"
     merchant: "Amazon"
     note: "Three sheer tinted lip balms in one gift: a soft berry, a sheer pink and a warm nude. Fragrance free."
     pin:
@@ -32,7 +34,8 @@ products:
   - id: invisible-oil
     name: "Hairdresser's Invisible Oil"
     brand: "Bumble and bumble"
-    asin: "B008ORT4NU"
+    # The exact affiliate link from this product's Velvet & Vanity pin.
+    url: "https://www.amazon.com/Bumble-Hairdressers-Invisible-Unisex-Ounce/dp/B008ORT4NU?th=1&linkCode=sl2&tag=adibhoque04-20&linkId=d0e682d85f4ba9fdb6631a5bba479ba6&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-099c241bfc95e234&btn_type=ss&btn_ref=srctok-099c241bfc95e234"
     merchant: "Amazon"
     note: "A lightweight hair oil that tames frizz, adds shine and protects from heat styling. Made for curly, wavy and straight hair."
     pin:

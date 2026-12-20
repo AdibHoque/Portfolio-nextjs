@@ -20,9 +20,11 @@ export function isAmazon(href: string): boolean {
 }
 
 // Adds the store ID to an Amazon link that was pasted without one.
+// A link that already has one is returned exactly as given.
 export function withAmazonTag(href: string): string {
   if (!isAmazon(href)) return href;
   const url = new URL(href);
-  if (!url.searchParams.has("tag")) url.searchParams.set("tag", SITE.amazonTag);
+  if (url.searchParams.has("tag")) return href;
+  url.searchParams.set("tag", SITE.amazonTag);
   return url.toString();
 }
