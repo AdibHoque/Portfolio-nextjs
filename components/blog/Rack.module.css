@@ -1,0 +1,115 @@
+/* The section around a rack needs `overflow-x: clip`: the shelf runs past
+   both sides of the window. */
+
+.rack {
+  --gap: 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.75rem var(--gap);
+}
+@media (min-width: 640px) {
+  .rack {
+    --gap: 1.75rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 3.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .rack {
+    --gap: clamp(1.75rem, 2.6vw, 2.5rem);
+  }
+  .five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.item {
+  position: relative;
+}
+.slot {
+  position: relative;
+}
+.cover {
+  transition: translate 0.45s var(--settle), rotate 0.45s var(--settle);
+}
+.item:hover .cover,
+.item:focus-within .cover {
+  translate: 0 -1.1rem;
+  rotate: -1.2deg;
+}
+
+/* The shelf's front edge, drawn once per row by its first cover. The covers
+   stand just behind it. */
+.slot::after {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% - 0.6rem);
+  left: -100vw;
+  width: 300vw;
+  height: 1.15rem;
+  background: linear-gradient(var(--shelf-top), var(--shelf) 22%, var(--shelf) 70%, var(--shelf-low));
+  box-shadow: 0 1px 1px rgb(var(--shade) / 0.3), 0 16px 18px -4px rgb(var(--shade) / 0.36);
+}
+.rack {
+  --shelf: #f3ce7c;
+  --shelf-top: #ffe9b8;
+  --shelf-low: #d9a94a;
+}
+/* In the yellow shop the shelf is white, like the window's frame. */
+:global(.room-shop) .rack {
+  --shelf: #fff8e8;
+  --shelf-top: #ffffff;
+  --shelf-low: #e2d3a6;
+}
+:global(:root[data-light="night"]) .rack {
+  --shelf: #a47c33;
+  --shelf-top: #d0a451;
+  --shelf-low: #7c5b20;
+}
+@media (max-width: 639px) {
+  .item:nth-child(2n + 1) .slot::after { content: ""; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .item:nth-child(3n + 1) .slot::after { content: ""; }
+  /* Four is a taste of the blog, not the whole of it: here one full shelf. */
+  .four .item:nth-child(n + 4) { display: none; }
+}
+@media (min-width: 1024px) {
+  .five .item:nth-child(5n + 1) .slot::after { content: ""; }
+  .four .item:nth-child(4n + 1) .slot::after { content: ""; }
+}
+
+.title {
+  margin-top: 1.9rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.24;
+  text-wrap: balance;
+}
+.meta {
+  margin-top: 0.35rem;
+  color: var(--soft);
+  font-size: 0.9688rem;
+}
+/* The whole item is the link. */
+.title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+.title a:focus-visible {
+  outline: none;
+}
+.title a:focus-visible::after {
+  outline: 3px solid var(--ink);
+  outline-offset: 6px;
+}
+.item:hover .title a {
+  text-decoration: underline;
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+@media (min-width: 640px) {
+  .title { font-size: 1.1875rem; }
+}

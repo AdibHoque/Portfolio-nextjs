@@ -1,7 +1,5 @@
-import PageHalo from "@/components/PageHalo";
-
 // Frame for the disclosure and privacy pages: a title, an effective date, and
-// long-form text in the blog's reading style.
+// long-form text set like a blog post.
 export default function LegalPage({
   title,
   updated,
@@ -12,14 +10,11 @@ export default function LegalPage({
   children: React.ReactNode;
 }) {
   return (
-    <main className="relative isolate">
-      <PageHalo />
-      <article className="shell pb-24 pt-32 sm:pb-32 sm:pt-40">
-        <div className="mx-auto max-w-[44rem]">
-          <h1 className="title text-[clamp(2.75rem,7vw,4.75rem)]">{title}</h1>
-          <p className="mt-6 border-t border-line pt-5 text-[15px] text-faint">Last updated {updated}</p>
-          <div className="prose-journal mt-10">{children}</div>
-        </div>
+    <main className="room room-paper pb-24 pt-28 sm:pb-32 sm:pt-40">
+      <article className="shell">
+        <h1 className="cut cut-xl">{title}</h1>
+        <p className="mt-7 text-soft">Last updated {updated}</p>
+        <div className="prose-post mt-12 max-w-[43rem]">{children}</div>
       </article>
     </main>
   );

@@ -4,16 +4,20 @@ import {SITE, X_HANDLE} from "@/constants/site";
 // Per-page metadata. Next replaces a parent's `openGraph`, `twitter` and
 // `alternates` objects whole when a page sets its own, so every page builds
 // all three here: its own canonical and share URL, the RSS link, and a share
-// image. Pages without an opengraph-image file of their own get the site
-// card; pages with one must pass `ownImage`, because an image set here would
-// replace the generated one.
+// image. A page with a share card of its own (an `opengraph-image/route.tsx`
+// beside it) names it in `imageAlt`; every other page gets the site card.
 
 export const rssAlternate = {"application/rss+xml": `${SITE.url}/blog/rss.xml`};
 
+// Apps that have shown a link remember its picture by address. Raise this
+// when the share cards change, and they fetch the new ones.
+const CARDS = "?v=2";
+
 export const siteCard = {
-  url: "/opengraph-image",
+  url: `/opengraph-image${CARDS}`,
   width: 1200,
   height: 630,
+  type: "image/jpeg",
   alt: `${SITE.name}, ${SITE.jobTitle}`,
 };
 
@@ -27,13 +31,16 @@ type PageMeta = {
   path: string;
   // Share title, if it should differ from `title` plus the site name.
   socialTitle?: string;
-  // The route has its own opengraph-image file.
-  ownImage?: boolean;
+  // Alt text for the page's own share card, at `<path>/opengraph-image`.
+  imageAlt?: string;
   article?: {published: string; modified: string; section?: string};
 };
 
-export function pageMetadata({title, absolute, description, path, socialTitle, ownImage, article}: PageMeta): Metadata {
+export function pageMetadata({title, absolute, description, path, socialTitle, imageAlt, article}: PageMeta): Metadata {
   const url = path === "/" ? `${SITE.url}/` : `${SITE.url}${path}`;
+  const image = imageAlt
+    ? {...siteCard, url: `${path}/opengraph-image${CARDS}`, type: "image/png", alt: imageAlt}
+    : siteCard;
   const shareTitle = socialTitle ?? (absolute ? title : `${title} | ${SITE.name}`);
 
   return {
@@ -46,7 +53,7 @@ export function pageMetadata({title, absolute, description, path, socialTitle, o
       url,
       title: shareTitle,
       description,
-      ...(ownImage ? {} : {images: [siteCard]}),
+      images: [image],
       ...(article
         ? {
             type: "article" as const,
@@ -61,6 +68,7 @@ export function pageMetadata({title, absolute, description, path, socialTitle, o
       card: "summary_large_image",
       title: shareTitle,
       description,
+      images: [image],
       ...(X_HANDLE ? {creator: X_HANDLE, site: X_HANDLE} : {}),
     },
   };

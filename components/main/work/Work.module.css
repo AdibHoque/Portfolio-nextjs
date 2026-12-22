@@ -1,0 +1,292 @@
+/* Project folders. Their tabs stand in a row that peeks over the bottom of
+   the hero; each folder is a full sheet of colour that slides over the last
+   one and stops under the tabs. All of it is `position: sticky`, so the page
+   scrolls as any page does. */
+
+.stack {
+  --row: 3.5rem;
+  /* --header is set by the site header while it is showing. */
+  --stop: calc(var(--header, 0px) + var(--row));
+  /* What the window can show of a folder, and the least a folder takes. */
+  --view: calc(var(--screen) - var(--row) - var(--tabs-h));
+  --sheet: min(var(--view), 60rem);
+  /* --last and --tall are the folders' real heights, from FolderTabs. */
+  --hold: min(var(--last, var(--sheet)), var(--view));
+  /* Its own wall shows behind the row once the hero has scrolled away, in the
+     tone the hero's has at its foot, so there is no seam. */
+  --foot: #84abc1;
+  display: flow-root;
+  background-color: var(--foot);
+  background-image: url("/paper.webp");
+  scroll-margin-top: calc(-1 * var(--clear));
+}
+
+:global(:root[data-light="night"]) .stack {
+  --foot: #0a1e29;
+}
+
+/* The row lets go of the top at the same moment the last folder does: its
+   margin holds the place of one folder, and the first folder takes it back. */
+.row {
+  position: relative;
+  z-index: 3;
+  height: var(--row);
+  margin-top: calc(-1 * var(--row));
+  transition: top 0.45s var(--settle);
+}
+.rowIn {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  height: 100%;
+}
+.title {
+  flex: none;
+  padding-bottom: 0.85rem;
+  font-size: clamp(1.3rem, 1.95vw, 1.6rem);
+}
+.tabs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  gap: 0.35rem;
+  height: 100%;
+  align-items: end;
+}
+.tab {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  height: 2.85rem;
+  padding: 0 clamp(0.95rem, 1.6vw, 1.4rem);
+  font-weight: 660;
+  font-size: clamp(0.9rem, 1.25vw, 1.0313rem);
+  color: var(--ink);
+  translate: 0 8px;
+  transition: translate 0.4s var(--settle);
+}
+.tab span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tab::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -10px;
+  z-index: -1;
+  background: var(--paper);
+  clip-path: polygon(0.7rem 2px, calc(100% - 0.8rem) 0, 100% 100%, 0 100%);
+}
+.tab {
+  filter: drop-shadow(0 -1px 2px rgb(var(--shade) / 0.28));
+}
+.tab:hover {
+  translate: 0 2px;
+}
+.tab[aria-current] {
+  translate: 0 0;
+}
+
+/* ── One folder ───────────────────────────────────────────────────── */
+
+.sheet {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  align-items: center;
+  padding-block: 2rem;
+  background-color: var(--paper);
+  background-image: url("/paper.webp");
+  color: var(--ink);
+  box-shadow: 0 -10px 22px -10px rgb(var(--shade) / 0.42);
+}
+/* Stands in the page where a folder starts, so its tab has a place to jump
+   to: the folder itself is stuck and has none. */
+.mark {
+  scroll-margin-top: calc(var(--row) - var(--clear));
+}
+
+.in {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 19.5rem) minmax(0, 1fr);
+  column-gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+/* The name runs the width of the folder and tucks behind the screenshot. */
+.name {
+  grid-column: 1 / -1;
+  font-size: clamp(3.5rem, min(9.7vw, calc(var(--screen) * 0.17)), 9.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  margin: -0.12em 0 0 -0.035em;
+}
+.words {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: clamp(1.25rem, calc(var(--screen) * 0.03), 2.25rem);
+}
+.shot {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+  z-index: 1;
+  margin-top: -0.4rem;
+}
+.shot > :global(.print) {
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  /* Never taller than the folder has room for. */
+  width: min(100%, calc((var(--sheet) - 4rem - clamp(3.5rem, min(9.7vw, calc(var(--screen) * 0.17)), 9.25rem)) * 1.755));
+  margin-left: auto;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  scale: 1.012;
+}
+.kind {
+  font-weight: 700;
+  font-size: 1.1875rem;
+}
+.about {
+  margin-top: 0.7rem;
+  font-size: clamp(1.1875rem, 1.45vw, 1.3125rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.made {
+  margin-top: 0.9rem;
+}
+.visit {
+  margin-top: 1.5rem;
+  white-space: normal;
+}
+
+/* A window too short for this gets the folders one after another. */
+@media (min-height: 600px), (max-width: 819px) and (min-height: 480px) {
+  .row {
+    position: sticky;
+    top: var(--header, 0px);
+    margin-bottom: var(--hold);
+  }
+  /* A folder comes to rest under the tabs. One with more in it than the
+     window can show slides on up until its foot is in view. */
+  .sheet {
+    position: sticky;
+    top: calc(var(--stop) - max(0px, var(--tall, 0px) - var(--view)));
+    min-height: var(--sheet);
+    transition: top 0.45s var(--settle);
+  }
+  .row + .mark {
+    margin-top: calc(-1 * var(--hold));
+  }
+}
+
+@media (max-width: 819px) {
+  .stack {
+    --row: 2.9rem;
+    --sheet: min(var(--view), 42rem);
+  }
+  .row {
+    margin-top: 0;
+  }
+  .rowIn {
+    padding-inline: 0.5rem;
+  }
+  .title {
+    position: absolute;
+    bottom: 100%;
+    left: 1.25rem;
+  }
+  .tabs {
+    gap: 0;
+  }
+  .tab {
+    justify-content: center;
+    height: 2.5rem;
+    padding: 0 0.4rem;
+    font-size: clamp(0.8rem, 3.6vw, 1rem);
+  }
+  .sheet {
+    align-items: start;
+    padding-block: 1.6rem 1rem;
+  }
+  .in {
+    display: block;
+  }
+  .name {
+    margin-top: 0;
+    font-size: clamp(2.6rem, 14.4vw, 5rem);
+    line-height: 0.88;
+    white-space: normal;
+  }
+  .shot {
+    margin-top: 1rem;
+  }
+  .shot > :global(.print) {
+    width: 100%;
+    border-radius: 6px;
+  }
+  .words {
+    padding-top: 1.25rem;
+  }
+  .about {
+    margin-top: 0.3rem;
+    font-size: 1.125rem;
+  }
+  .made {
+    margin-top: 0.6rem;
+  }
+  .visit {
+    margin-top: 1.1rem;
+  }
+}
+
+/* Folders on a phone are often taller than its window, so here the row stands
+   in front, with its own piece of wall, and they slide on up behind it. */
+@media (max-width: 819px) and (min-height: 480px) {
+  .row {
+    z-index: 5;
+    background: url("/paper.webp") var(--foot);
+    clip-path: inset(-6rem 0 0);
+  }
+  /* The shade the folder throws on the tabs behind it. */
+  .row::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    height: 13px;
+    background: linear-gradient(transparent, rgb(var(--shade) / 0.3));
+    pointer-events: none;
+  }
+  .tab[aria-current] {
+    z-index: 2;
+  }
+}
+
+/* Without script nobody measures the folders, so nothing may cover them. */
+@media (scripting: none) {
+  .row,
+  .sheet {
+    position: relative;
+    top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .sheet,
+  .tab {
+    transition: none;
+  }
+}

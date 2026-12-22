@@ -11,17 +11,18 @@ export const metadata = pageMetadata({
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy" updated="December 17, 2026">
+    <LegalPage title="Privacy" updated="December 22, 2026">
       <p>
         This site is run by me, {SITE.name}. It has no accounts, no analytics,
         no advertising trackers and no cookies of its own. Here is everything
         that does involve your data.
       </p>
       <p>
-        The only thing this site stores in your browser is a note that you have
-        already seen the opening animation, so it doesn’t play again on the
-        same visit. It is kept in session storage, holds nothing about you,
-        and is cleared when you close the tab.
+        The only thing this site stores in your browser is whether you left
+        the light on or off, so its pages open the same way next time. It is
+        kept in local storage, holds nothing about you, and stays until you
+        clear your browser’s data for this site. Nothing is stored until you
+        use the switch.
       </p>
 
       <h2>The contact form</h2>

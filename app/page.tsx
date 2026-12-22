@@ -1,14 +1,10 @@
 import JsonLd from "@/components/JsonLd";
-import Abilities from "@/components/main/Abilities";
 import About from "@/components/main/About";
-import {Contact} from "@/components/main/ContactUs";
-import Faq from "@/components/main/Faq";
+import Contact from "@/components/main/Contact";
+import Films from "@/components/main/Films";
 import Hero from "@/components/main/Hero";
-import Marquee from "@/components/main/Marquee";
-import Picks from "@/components/main/Picks";
-import ProcessStory from "@/components/main/ProcessStory";
-import Showreel from "@/components/main/Showreel";
-import Toolkit from "@/components/main/Toolkit";
+import Process from "@/components/main/Process";
+import Shop from "@/components/main/Shop";
 import Work from "@/components/main/Work";
 import {FAQ, SITE} from "@/constants/site";
 import {built} from "@/constants/projects";
@@ -20,7 +16,6 @@ export const metadata = pageMetadata({
   absolute: true,
   description: SITE.description,
   path: "/",
-  ownImage: true,
 });
 
 // The homepage is Adib's profile: the person, the work he has shipped, and
@@ -75,15 +70,11 @@ export default function Home() {
     <main>
       <JsonLd graph={graph} />
       <Hero />
-      <Marquee />
-      <Abilities />
-      <ProcessStory />
       <Work />
-      <Showreel />
-      <Toolkit />
-      <Picks />
+      <Process />
+      <Films />
+      <Shop />
       <About />
-      <Faq />
       <Contact />
     </main>
   );

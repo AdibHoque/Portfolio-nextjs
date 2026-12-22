@@ -1,0 +1,168 @@
+/* A letter in an open envelope. The form is written on the letter; when it
+   is sent, the letter slides in, the flap comes down and the lamp's yellow
+   disc seals it. */
+
+/* The section's top edge is perforated like a stamp. */
+.stamp {
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: 0.75rem;
+  background-color: var(--bg);
+  -webkit-mask: radial-gradient(circle at 50% 0, transparent 0.42rem, #000 0.45rem) 50% 0 / 1.5rem 100% repeat-x;
+  mask: radial-gradient(circle at 50% 0, transparent 0.42rem, #000 0.45rem) 50% 0 / 1.5rem 100% repeat-x;
+}
+
+.scene {
+  --env: clamp(11rem, 19vw, 15.5rem);
+  --flap: calc(var(--env) * 0.66);
+  position: relative;
+  max-width: 40rem;
+  margin-inline: auto;
+  filter: drop-shadow(0 18px 18px rgb(var(--shade) / 0.32));
+}
+.inside,
+.flap,
+.pocket {
+  position: absolute;
+  inset-inline: 0;
+}
+.inside {
+  bottom: 0;
+  height: var(--env);
+  background: var(--env-in);
+}
+.flap {
+  bottom: calc(var(--env) - 1px);
+  height: var(--flap);
+  transform-origin: 50% 100%;
+  background: var(--env-in);
+  clip-path: polygon(0 100%, 48% 3%, 50% 0, 52% 3%, 100% 100%);
+}
+/* Only what is above the envelope's bottom edge can be seen of the letter. */
+.slot {
+  position: relative;
+  z-index: 1;
+  padding-inline: clamp(0.75rem, 3vw, 1.75rem);
+  clip-path: inset(-3rem -3rem 0);
+}
+.letter {
+  padding: clamp(1.5rem, 3.4vw, 2.5rem) clamp(1.25rem, 3.4vw, 2.5rem) calc(var(--env) + 1.25rem);
+  background-color: var(--sheet);
+  background-image: url("/paper.webp");
+  background-size: 180px;
+  box-shadow: 0 0 0 0.5px rgb(var(--shade) / 0.3), 0 6px 14px rgb(var(--shade) / 0.28);
+}
+.pocket {
+  z-index: 2;
+  bottom: 0;
+  height: var(--env);
+  pointer-events: none;
+}
+.pocket::before,
+.pocket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.pocket::before {
+  background: linear-gradient(90deg, var(--env-side), var(--env-front) 46%, var(--env-front) 54%, var(--env-side));
+  clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+}
+.pocket::after {
+  background: var(--env-low);
+  clip-path: polygon(0 100%, 47.5% 47%, 50% 45.5%, 52.5% 47%, 100% 100%);
+}
+.scene {
+  --sheet: #fdfdf8;
+  --env-in: #ffc94f;
+  --env-front: #f6f1e0;
+  --env-side: #ece4cc;
+  --env-low: #fffaf0;
+}
+/* At night the letter is the lit thing on the wall, so it keeps the colours
+   of paper under a lamp. */
+:global(:root[data-light="night"]) .scene {
+  --sheet: #f4e6bf;
+  --env-in: #d9a437;
+  --env-front: #2f6478;
+  --env-side: #245163;
+  --env-low: #38728a;
+}
+:global(:root[data-light="night"]) .letter {
+  color-scheme: light;
+  --ink: #12302a;
+  --soft: #4b4a26;
+  --rule: rgba(18, 48, 42, 0.28);
+  --btn: #12302a;
+  --on-btn: #fbfbf6;
+  --mark: #12302a;
+  color: var(--ink);
+}
+.seal {
+  position: absolute;
+  z-index: 4;
+  left: calc(50% - 2rem);
+  bottom: calc(var(--env) - var(--flap) - 1.25rem);
+  scale: 0;
+}
+
+/* What the empty air above the envelope says once the letter is in it. */
+.thanks {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 calc(var(--env) + 1.5rem);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.scene[data-sent] .letter {
+  translate: 0 calc(100% - var(--env) + 1.5rem);
+}
+.scene[data-sent] .flap {
+  z-index: 3;
+  rotate: x 180deg;
+  background: var(--env-front);
+}
+.scene[data-sent] .seal {
+  scale: 1;
+}
+.scene[data-sent] .thanks {
+  opacity: 1;
+  visibility: visible;
+  z-index: 5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letter {
+    transition: translate 0.8s cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  .flap {
+    transition: rotate 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.7s, z-index 0s 0.7s, background-color 0s 0.95s;
+  }
+  .seal {
+    transition: scale 0.45s cubic-bezier(0.3, 1.7, 0.5, 1) 1.15s;
+  }
+  .thanks {
+    transition: opacity 0.4s 1.2s, visibility 0s 1.2s;
+  }
+  /* Opening it again runs without the waits. */
+  .scene:not([data-sent]) .letter { transition-delay: 0.2s; }
+  .scene:not([data-sent]) .flap,
+  .scene:not([data-sent]) .seal,
+  .scene:not([data-sent]) .thanks { transition-delay: 0s; transition-duration: 0.25s; }
+}
+
+/* A note on coral paper, the same by day and by night. */
+.failed {
+  display: block;
+  max-width: 19rem;
+  padding: 0.7rem 1.1rem 0.8rem;
+  background: #f2977a;
+  color: #12302a;
+  clip-path: polygon(0 4px, 100% 0, calc(100% - 4px) 100%, 4px calc(100% - 3px));
+}

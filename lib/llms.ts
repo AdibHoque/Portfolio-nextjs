@@ -19,7 +19,7 @@ function intro() {
     "",
     `> ${SITE.description}`,
     "",
-    `${SITE.name} is an ${SITE.jobTitle}. The site ${new URL(SITE.url).host} is his portfolio and blog. Most of the text below comes from the site, in his own words.`,
+    `${SITE.name} is an ${SITE.jobTitle}. The site ${new URL(SITE.url).host} is the portfolio and blog. Most of the text below comes from the site, in the first person.`,
     "",
     `- Roles: ${SITE.roles.join(", ")}`,
     `- Contact: ${SITE.email}, or the form at ${abs("/#contact")}`,
@@ -58,9 +58,10 @@ function work() {
     "",
     "## Tools",
     "",
-    SITE.toolkit.intro,
+    SITE.hats.intro,
     "",
-    ...SITE.toolkit.groups.map((g) => `- ${g.label}: ${g.items.join(", ")}`),
+    ...SITE.abilities.map((a) => `- ${a.role}: ${a.makes}. Tools: ${a.tools.join(", ")}.`),
+    `- ${SITE.work.archiveTitle}: ${SITE.work.archiveIntro}`,
   ];
 }
 

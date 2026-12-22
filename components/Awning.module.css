@@ -1,0 +1,31 @@
+/* The shop's awning: stripes, each with a round end, and the shadow they
+   throw on whatever hangs below. */
+
+.awning {
+  --stripe: clamp(2.6rem, 6.25vw, 5.625rem);
+  position: relative;
+  height: calc(5.5rem + var(--stripe) / 2);
+  filter: drop-shadow(0 3px 1px rgb(var(--shade) / 0.35)) drop-shadow(0 22px 16px rgb(var(--shade) / 0.42));
+}
+/* Stripes with a round end on each: cut from one repeating tile. */
+.awning::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(6 20 16 / 0.34), transparent 55%, rgb(6 20 16 / 0.1) calc(100% - var(--stripe) / 2), rgb(255 255 255 / 0.14) calc(100% - var(--stripe) / 2), transparent),
+    repeating-linear-gradient(90deg, var(--stripe-1) 0 var(--stripe), var(--stripe-2) var(--stripe) calc(2 * var(--stripe))) calc(50% + var(--stripe) / 2) 0 / calc(2 * var(--stripe)) 100%;
+  -webkit-mask:
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--stripe) / 2) no-repeat,
+    radial-gradient(circle at 50% 0, #000 calc(var(--stripe) / 2 - 0.5px), transparent calc(var(--stripe) / 2)) calc(50% + var(--stripe) / 2) 100% / var(--stripe) calc(var(--stripe) / 2 + 0.5px) repeat-x;
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--stripe) / 2) no-repeat,
+    radial-gradient(circle at 50% 0, #000 calc(var(--stripe) / 2 - 0.5px), transparent calc(var(--stripe) / 2)) calc(50% + var(--stripe) / 2) 100% / var(--stripe) calc(var(--stripe) / 2 + 0.5px) repeat-x;
+  --stripe-1: #f7f7f0;
+  --stripe-2: #1d5a48;
+}
+
+:global(:root[data-light="night"]) .awning::before {
+  --stripe-1: #b9c6bd;
+  --stripe-2: #164537;
+}

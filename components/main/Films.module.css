@@ -1,0 +1,174 @@
+/* Lights down. The posters are the only lamps in this room: each throws its
+   own colours onto the wall behind it, and pointing at one dims the rest. */
+
+.room {
+  position: relative;
+  z-index: 6;
+}
+/* The edge of a strip of film, laid over the white paper above. */
+.perf {
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: 2.75rem;
+  background-color: var(--bg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='44'%3E%3Cpath fill-rule='evenodd' d='M0 0h56v44H0zM18 11a5 5 0 0 0-5 5v10a5 5 0 0 0 5 5h20a5 5 0 0 0 5-5V16a5 5 0 0 0-5-5z'/%3E%3C/svg%3E") 50% 0 / 56px 44px repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='44'%3E%3Cpath fill-rule='evenodd' d='M0 0h56v44H0zM18 11a5 5 0 0 0-5 5v10a5 5 0 0 0 5 5h20a5 5 0 0 0 5-5V16a5 5 0 0 0-5-5z'/%3E%3C/svg%3E") 50% 0 / 56px 44px repeat-x;
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1rem;
+}
+.wide {
+  grid-column: span 2;
+}
+@media (min-width: 900px) {
+  .wall {
+    grid-template-columns: 373fr 518fr 373fr;
+    gap: 1.5rem;
+  }
+  .wide {
+    grid-column: 2;
+  }
+  .wall > :nth-child(1) { grid-area: 1 / 1 / span 2; }
+  .wall > :nth-child(2) { grid-area: 1 / 3 / span 2; }
+  .wall > :nth-child(3) { grid-area: 1 / 2; }
+  .wall > :nth-child(4) { grid-area: 2 / 2; align-self: end; }
+}
+
+.film {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  transition: opacity 0.4s;
+}
+.frame {
+  position: relative;
+  display: block;
+}
+.poster {
+  position: relative;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+}
+.poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: scale 0.9s var(--settle);
+}
+.spill {
+  position: absolute;
+  inset: 4%;
+  opacity: 0.5;
+  filter: blur(44px) saturate(1.5);
+  transition: opacity 0.5s;
+}
+.spill img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.play {
+  position: absolute;
+  z-index: 2;
+  left: 1.1rem;
+  bottom: 1.1rem;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--lamp);
+  color: var(--lamp-ink);
+  transition: scale 0.4s var(--settle), box-shadow 0.4s;
+}
+.play svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-left: 0.2rem;
+}
+.caption {
+  display: block;
+  padding-top: 0.85rem;
+  line-height: 1.3;
+}
+.caption b {
+  display: block;
+  font-size: 1.1875rem;
+}
+.caption span {
+  color: var(--soft);
+  font-size: 1rem;
+}
+.film:hover .poster img { scale: 1.035; }
+.film:hover .spill,
+.film:focus-visible .spill { opacity: 0.95; }
+.film:hover .play,
+.film:focus-visible .play {
+  scale: 1.14;
+  box-shadow: 0 0 0 0.5rem rgb(255 201 79 / 0.22), 0 0 3.5rem rgb(255 201 79 / 0.75);
+}
+@media (hover: hover) {
+  .wall:has(.film:hover) .film:not(:hover) { opacity: 0.38; }
+}
+@media (max-width: 899px) {
+  .play { width: 3.25rem; height: 3.25rem; left: 0.8rem; bottom: 0.8rem; }
+  .play svg { width: 1.3rem; height: 1.3rem; }
+  .caption b { font-size: 1.0625rem; }
+  .caption span { font-size: 0.9375rem; }
+}
+
+/* ── The player ───────────────────────────────────────────────────── */
+
+.player {
+  margin: auto;
+  padding: 0;
+  width: min(94vw, 68rem);
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  background: transparent;
+  color: var(--ink);
+}
+.player::backdrop {
+  background: rgb(4 12 10 / 0.93);
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+}
+.screen {
+  margin-inline: auto;
+  background: #000;
+  box-shadow: 0 0 9rem rgb(255 201 79 / 0.16);
+}
+.screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.screen[data-tall] {
+  aspect-ratio: 9 / 16;
+  height: min(calc(var(--screen) * 0.78), calc(94vw * 16 / 9));
+}
+.screen:not([data-tall]) {
+  aspect-ratio: 16 / 9;
+  width: min(100%, calc(calc(var(--screen) * 0.76) * 16 / 9));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .player[open] { animation: lights-up 0.45s var(--settle); }
+  .player[open]::backdrop { animation: lights-down 0.4s ease-out; }
+}
+@keyframes lights-up {
+  from { opacity: 0; scale: 0.94; }
+}
+@keyframes lights-down {
+  from { opacity: 0; }
+}

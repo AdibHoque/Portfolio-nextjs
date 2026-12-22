@@ -55,33 +55,62 @@ export const SITE = {
   hero: {
     lede: "I build apps with AI, create videos that stop the scroll, and recommend products people are glad they bought.",
     primary: {label: "See my work", href: "/#work"},
-    secondary: {label: "Start a project", href: "/#contact"},
+    secondary: {label: "Read the blog", href: "/blog"},
+    // One real piece of work for each thing he does, pinned up in the hero.
+    prints: {
+      app: {
+        label: "Apps",
+        href: "/#work",
+        image: "/ProjectImages/CognitionIreland.webp",
+        alt: "The Cognition Ireland website, one of the sites I built",
+      },
+      film: {
+        label: "Films",
+        href: "/#films",
+        image: "/work/ads/salon-ad.webp",
+        alt: "A frame from a salon ad: a woman smiling into a mirror ringed with bulbs",
+      },
+      pin: {
+        label: "Picks",
+        href: "/#picks",
+        image: "/blog/beauty-gift-ideas-clinique-bumble-and-bumble/bumble-and-bumble-invisible-oil-pin.jpg",
+        alt: "A Velvet & Vanity pin for a hair oil",
+      },
+    },
   },
 
+  // The three roles, each with what it makes and the AI tools it uses.
+  hats: {
+    title: "I wear three hats",
+    intro: "Each job has its own set of AI tools. They change every few months, so the real skill is knowing which one to reach for.",
+  },
   abilities: [
     {
       id: "build",
       role: "AI Builder",
       title: "Apps and websites, built with AI",
       line: "I plan the product, direct AI agents to build it, and review every screen until it’s ready for real customers.",
-      tags: ["Websites", "Web apps", "Online stores", "Landing pages"],
-      href: "/#work",
+      makes: "Websites, web apps, online stores, landing pages",
+      tools: ["Claude Code", "Lovable", "v0", "Codex"],
+      link: {label: "See the apps", href: "/#work"},
     },
     {
       id: "create",
       role: "Content Creator",
       title: "Videos and ads that get watched",
       line: "Scripts, visuals, voiceover and edit, all made with AI and cut for Reels, TikTok and YouTube.",
-      tags: ["Video ads", "Short films", "Voiceovers", "Social content"],
-      href: "/#films",
+      makes: "Video ads, short films, voiceovers, social content",
+      tools: ["Higgsfield", "Seedance", "GPT Image", "ElevenLabs", "ffmpeg"],
+      link: {label: "Watch the films", href: "/#films"},
     },
     {
-      id: "curate",
+      id: "publish",
       role: "Affiliate Marketer",
       title: "Product picks people trust",
       line: "Gift guides and recommendations on my blog and Pinterest, with every affiliate link clearly marked.",
-      tags: ["Blog", "Pinterest", "Gift guides", "Amazon Associates"],
-      href: "/#picks",
+      makes: "Gift guides, product picks, Pinterest pins, blog posts",
+      tools: ["Pinterest", "InsightPins", "Buffer"],
+      link: {label: "Browse the picks", href: "/#picks"},
     },
   ],
 
@@ -104,29 +133,13 @@ export const SITE = {
     title: "Selected work",
     intro: "Products I planned, directed and shipped with AI agents.",
     archiveTitle: "Before AI",
-    archiveIntro: "Apps I wrote line by line. They’re why I know what to ask an agent for, and what to send back.",
+    archiveIntro: "Apps I wrote line by line in React, Next.js, TypeScript, Node.js and MongoDB. They’re why I know what to ask an agent for, and what to send back.",
   },
 
   films: {
     title: "Ads and films",
     intro: "Video ads for local businesses, made without a camera crew. Every frame is generated, voiced and edited with AI, starting from the photos a business already has.",
     more: "I also write and produce longer, story-driven videos for YouTube and social media.",
-  },
-
-  toolkit: {
-    title: "My AI toolkit",
-    intro: "The tools change every few months. The skill is knowing which job to give to which one.",
-    groups: [
-      {label: "Build", items: ["Claude Code", "Lovable", "v0", "Codex"]},
-      {label: "Create", items: ["Higgsfield", "Seedance", "GPT Image", "ElevenLabs", "ffmpeg"]},
-      {label: "Publish", items: ["Pinterest", "InsightPins", "Buffer"]},
-      {label: "Learned by hand", items: ["React", "Next.js", "TypeScript", "Node.js", "MongoDB"]},
-    ],
-  },
-
-  picks: {
-    title: "Curated picks",
-    intro: "Gift guides, product picks and notes on the tools I use. Affiliate links are always marked.",
   },
 
   velvet: {
@@ -176,10 +189,7 @@ export const X_HANDLE = SITE.socials.x
 // sentences. They render as the homepage FAQ, feed its FAQPage schema and
 // appear in /llms.txt, so each answer is plain text that stands on its own;
 // `link` shows only on the page.
-const toolsByJob = SITE.toolkit.groups
-  .filter((g) => g.label !== "Learned by hand")
-  .map((g) => `${listOf(g.items)} to ${g.label.toLowerCase()}`)
-  .join("; ");
+const toolsByJob = SITE.abilities.map((a) => `${listOf(a.tools)} to ${a.id}`).join("; ");
 
 export const FAQ: {q: string; a: string; link?: {label: string; href: string}}[] = [
   {

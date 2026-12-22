@@ -1,41 +1,36 @@
 import type {Metadata} from "next";
-import {Anybody, Fraunces} from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-import Cursor from "@/components/fx/Cursor";
-import Intro from "@/components/fx/Intro";
-import Motion from "@/components/fx/Motion";
 import Footer from "@/components/main/Footer";
 import Header from "@/components/main/Header";
 import JsonLd from "@/components/JsonLd";
 import {SITE, SITE_KEYWORDS, X_HANDLE} from "@/constants/site";
+import {LIGHT_KEY} from "@/lib/light";
 import {rssAlternate, siteCard} from "@/lib/meta";
 import {siteGraph} from "@/lib/schema";
 
-// Two families with two jobs. Anybody sets display and interface type; its
-// width axis (50 to 150) is what the kinetic name and hover effects animate.
-// Fraunces sets reading text and the italic flourishes. Both ship fallback
-// metrics in Next 13.5, so neither shifts the layout as it loads.
-const anybody = Anybody({
-  subsets: ["latin"],
+// One family, two cuts. Commissioner has a flare axis: at zero it is a plain,
+// very readable sans (all text and controls), and turned all the way up its
+// strokes widen toward the ends, like letters cut with scissors (names and
+// titles, class `cut`). Both files are trimmed to the axes and characters the
+// site uses; the licence is beside them.
+const text = localFont({
+  src: "./fonts/commissioner-text.woff2",
+  weight: "400 700",
   display: "swap",
-  axes: ["wdth"],
-  style: ["normal", "italic"],
-  variable: "--font-anybody",
+  variable: "--font-text",
 });
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
+const cut = localFont({
+  src: "./fonts/commissioner-cut.woff2",
+  weight: "600 900",
   display: "swap",
-  axes: ["opsz", "SOFT"],
-  style: ["normal", "italic"],
-  variable: "--font-fraunces",
+  variable: "--font-cut",
 });
 
-// Runs before first paint. Marks the page for motion (so animated elements
-// start hidden instead of flashing), and for the intro curtain on the first
-// homepage visit of a session. If the motion code never reports in, the
-// classes come off after four seconds and the page shows as it is.
-const bootScript = `(function(){var d=document.documentElement;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('motion');if(location.pathname==='/'&&!sessionStorage.getItem('intro-seen'))d.classList.add('intro');setTimeout(function(){if(!d.classList.contains('motion-ready'))d.classList.remove('motion','intro')},4000)}catch(e){}})();`;
+// Runs before first paint, so a visitor who chose night never sees a flash
+// of day.
+const bootScript = `try{if(localStorage.getItem("${LIGHT_KEY}")==="night")document.documentElement.dataset.light="night"}catch(e){}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -45,7 +40,7 @@ export const metadata: Metadata = {
   },
   description: SITE.description,
   applicationName: SITE.name,
-  themeColor: "#05070e",
+  themeColor: "#a9c8da",
   authors: [{name: SITE.name, url: SITE.url}],
   creator: SITE.name,
   publisher: SITE.name,
@@ -84,21 +79,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
-    <html
-      lang="en"
-      className={`${anybody.variable} ${fraunces.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`${text.variable} ${cut.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{__html: bootScript}} />
       </head>
-      <body className="overflow-x-hidden bg-void font-sans text-text antialiased">
+      <body className="room room-paper">
         {/* Who the site is about, his brand, and the site itself. */}
         <JsonLd graph={siteGraph()} />
-        <Intro />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[95] focus:rounded-full focus:bg-text focus:px-5 focus:py-2 focus:font-semibold focus:text-void"
+          className="btn sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[95] focus:inline-flex focus:px-6 focus:py-3"
         >
           Skip to content
         </a>
@@ -107,8 +97,6 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
           {children}
         </div>
         <Footer />
-        <Cursor />
-        <Motion />
       </body>
     </html>
   );

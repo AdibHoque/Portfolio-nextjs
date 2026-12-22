@@ -1,0 +1,37 @@
+.fan {
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+}
+.fan li {
+  position: relative;
+  flex: 0 0 43%;
+  margin-inline: -5%;
+  rotate: calc(var(--i) * 7deg);
+  /* The outer cards sit a little lower, as they do in a hand. */
+  translate: 0 calc(var(--i) * var(--i) * 7%);
+  transform-origin: 50% 120%;
+}
+.fan li:nth-child(2) {
+  z-index: 1;
+}
+.pin {
+  display: block;
+  transition: translate 0.45s var(--settle);
+}
+.pin img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 0 0 0.5px rgb(var(--shade) / 0.35), 0 2px 3px rgb(var(--shade) / 0.3),
+    0 18px 22px -8px rgb(var(--shade) / 0.42), 0 40px 46px -18px rgb(var(--shade) / 0.5);
+}
+.fan li:has(a:hover),
+.fan li:has(a:focus-visible) {
+  z-index: 2;
+}
+a.pin:hover,
+a.pin:focus-visible,
+a:hover .pin {
+  translate: 0 -5%;
+}

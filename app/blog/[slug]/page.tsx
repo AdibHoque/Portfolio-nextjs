@@ -1,13 +1,17 @@
 import type {Metadata} from "next";
 import Link from "next/link";
 import {notFound} from "next/navigation";
+import Awning from "@/components/Awning";
 import JsonLd from "@/components/JsonLd";
 import AffiliateNote from "@/components/blog/AffiliateNote";
-import PostCard from "@/components/blog/PostCard";
-import PageHalo from "@/components/PageHalo";
+import Contents from "@/components/blog/Contents";
+import Cover from "@/components/blog/Cover";
+import css from "@/components/blog/Post.module.css";
+import PinFan from "@/components/blog/PinFan";
 import ProductCard from "@/components/blog/ProductCard";
+import Rack from "@/components/blog/Rack";
 import {SITE} from "@/constants/site";
-import {formatDate, getPost, getPosts, renderBody, topicById} from "@/lib/blog";
+import {formatDate, getPost, getPosts, outline, pinned, productAnchor, renderBody, topicById} from "@/lib/blog";
 import {pageMetadata} from "@/lib/meta";
 import {abs, authorRef, breadcrumbs, ids} from "@/lib/schema";
 
@@ -24,7 +28,7 @@ export function generateMetadata({params}: {params: {slug: string}}): Metadata {
     title: post.title,
     description: post.description,
     path: `/blog/${post.slug}`,
-    ownImage: true,
+    imageAlt: `${post.title}, on the blog of ${SITE.name}`,
     socialTitle: post.title,
     article: {
       published: post.date,
@@ -44,7 +48,7 @@ export default function PostPage({params}: {params: {slug: string}}) {
   const related = [
     ...others.filter((p) => p.topic === post.topic),
     ...others.filter((p) => p.topic !== post.topic),
-  ].slice(0, 3);
+  ].slice(0, 4);
 
   const url = abs(`/blog/${post.slug}`);
   const graph = [
@@ -95,99 +99,127 @@ export default function PostPage({params}: {params: {slug: string}}) {
     ]),
   ];
 
+  const products = pinned(post);
+  const contents = [...outline(post), ...(post.faq.length ? [{id: "faq", text: "Quick answers"}] : [])];
+
   return (
-    <main className="relative isolate">
-      <PageHalo />
+    <main>
       <JsonLd graph={graph} />
 
-      <article className="shell pb-20 pt-32 sm:pt-40">
-        <div className="mx-auto max-w-[46rem]">
-          <p className="flex flex-wrap items-center gap-3 text-[15px]">
-            <Link href="/blog" className="link text-dim">
-              Blog
-            </Link>
-            <Link href={`/blog/topic/${topic.id}`} className="chip hover:text-text">
-              {topic.label}
-            </Link>
-          </p>
-
-          <h1 className="title mt-8 text-[clamp(2.5rem,6.5vw,4.75rem)]">{post.title}</h1>
-          <p className="lead mt-7 text-[1.45rem] leading-[1.45] text-dim">{post.description}</p>
-
-          <p className="mt-8 flex flex-wrap justify-between gap-2 border-t border-line pt-5 text-[14px] text-faint">
-            <span>
-              By {SITE.name}, <time dateTime={post.date}>{formatDate(post.date)}</time>
-              {post.updated && post.updated !== post.date && (
-                <>
-                  , updated <time dateTime={post.updated}>{formatDate(post.updated)}</time>
-                </>
-              )}
-            </span>
-            <span>{post.readingMinutes} minute read</span>
-          </p>
-
-          {post.affiliate && (
-            <div className="mt-8">
-              <AffiliateNote />
+      <article>
+        <header
+          data-yellow-top={topic.paper === "butter" ? "" : undefined}
+          className="room room-stock relative z-[2] overflow-x-clip pt-24 sm:pt-32"
+          style={{"--paper": `var(--${topic.paper})`} as React.CSSProperties}
+        >
+          <div className="shell grid gap-x-14 gap-y-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7 lg:pb-16">
+              <nav aria-label="Breadcrumb">
+                <ol className="flex gap-2.5 font-semibold">
+                  <li>
+                    <Link href="/blog" className="link">
+                      Blog
+                    </Link>
+                  </li>
+                  <li aria-hidden>/</li>
+                  <li>
+                    <Link href={`/blog/topic/${topic.id}`} className="link">
+                      {topic.label}
+                    </Link>
+                  </li>
+                </ol>
+              </nav>
+              <h1 className="cut mt-7 text-[clamp(2.35rem,4.6vw,4.1rem)] !leading-[0.98] tracking-[-0.016em]">{post.title}</h1>
+              <p className="lead mt-6 max-w-[46ch]">{post.description}</p>
+              <p className="mt-6 text-[1.0313rem] text-soft">
+                By {SITE.name}, <time dateTime={post.date}>{formatDate(post.date)}</time>
+                {post.updated && post.updated !== post.date && (
+                  <>
+                    , updated <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+                  </>
+                )}
+                . {post.readingMinutes} minute read.
+              </p>
             </div>
-          )}
 
-          <div className="mt-10">
-            {segments.map((s, i) =>
-              s.kind === "html" ? (
-                <div
-                  key={i}
-                  className="prose-journal"
-                  dangerouslySetInnerHTML={{__html: s.html}}
+            <div className={`-mb-16 lg:col-span-5 lg:-mb-14 ${css.picture}`}>
+              {products.length > 0 ? (
+                <PinFan
+                  pins={products.map((p) => p.pin)}
+                  hrefs={products.map((p) => `#${productAnchor(p)}`)}
+                  sizes="(min-width: 1024px) 16vw, 38vw"
+                  className="mx-auto w-[92%] max-w-[32rem] lg:w-full lg:max-w-none"
+                  priority
                 />
               ) : (
-                <ProductCard key={i} product={s.product} />
-              )
-            )}
+                <Cover post={post} sizes="17.5rem" className={css.cover} priority />
+              )}
+            </div>
           </div>
+        </header>
 
-          {post.faq.length > 0 && (
-            <section aria-labelledby="faq-title" className="mt-16">
-              <h2 id="faq-title" className="title text-[clamp(1.9rem,4vw,2.6rem)]">
-                Quick answers
-              </h2>
-              <dl className="mt-6 divide-y divide-line border-y border-line">
-                {post.faq.map((f) => (
-                  <div key={f.q} className="py-5">
-                    <dt className="font-sans text-[1.1rem] font-bold leading-snug text-text">{f.q}</dt>
-                    <dd className="mt-2 font-serif text-[17px] leading-[1.65] text-dim">{f.a}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          )}
+        <div className="room room-paper relative pb-24 pt-28 sm:pb-32 lg:pt-32">
+          <div className={`shell ${css.layout}`}>
+            <Contents items={contents} />
 
-          <p className="mt-14 border-t border-line pt-6 text-[15px] text-dim">
-            Written by{" "}
-            <Link href="/#about" className="link font-bold text-text">
-              {SITE.name}
-            </Link>
-            . Questions or corrections?{" "}
-            <a href={`mailto:${SITE.email}`} className="link font-bold text-text">
-              Email me
-            </a>
-            .
-          </p>
+            <div className="min-w-0">
+              {post.affiliate && (
+                <div className="mb-10">
+                  <AffiliateNote />
+                </div>
+              )}
+
+              {segments.map((s, i) =>
+                s.kind === "html" ? (
+                  <div key={i} className="prose-post" dangerouslySetInnerHTML={{__html: s.html}} />
+                ) : (
+                  <ProductCard key={i} product={s.product} />
+                )
+              )}
+
+              {post.faq.length > 0 && (
+                <section aria-labelledby="faq" className="mt-20">
+                  <h2 id="faq" className="cut cut-md scroll-mt-6">
+                    Quick answers
+                  </h2>
+                  <dl className={`mt-7 ${css.answers}`}>
+                    {post.faq.map((f) => (
+                      <div key={f.q}>
+                        <dt>{f.q}</dt>
+                        <dd>{f.a}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              )}
+
+              <p className="mt-14 text-soft">
+                Written by{" "}
+                <Link href="/#about" className="link font-semibold text-ink">
+                  {SITE.name}
+                </Link>
+                . Questions or corrections?{" "}
+                <a href={`mailto:${SITE.email}`} className="link font-semibold text-ink">
+                  Email me
+                </a>
+                .
+              </p>
+            </div>
+          </div>
         </div>
       </article>
 
       {related.length > 0 && (
-        <section aria-labelledby="more-title" className="shell pb-24 sm:pb-32">
-          <h2 id="more-title" data-split className="display text-[clamp(2.5rem,6vw,5rem)]">
-            Keep reading
-          </h2>
-          <ul className="mt-10 grid gap-6 md:grid-cols-3">
-            {related.map((p) => (
-              <li key={p.slug}>
-                <PostCard post={p} />
-              </li>
-            ))}
-          </ul>
+        <section aria-labelledby="more-title" className="room room-shop relative overflow-x-clip pb-24 sm:pb-28">
+          <Awning className="-mt-8" />
+          <div className="shell pt-12 sm:pt-16">
+            <h2 id="more-title" className="cut cut-lg">
+              Keep reading
+            </h2>
+            <div className="mt-12 sm:mt-14">
+              <Rack posts={related} columns={4} heading="h3" />
+            </div>
+          </div>
         </section>
       )}
     </main>

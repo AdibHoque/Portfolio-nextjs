@@ -1,0 +1,136 @@
+/* The Velvet & Vanity shop front: an awning (components/Awning.tsx), the name
+   on the wall, and the latest pins hanging in a lit window. */
+
+.shop {
+  position: relative;
+  z-index: 7;
+}
+/* ── The window ───────────────────────────────────────────────────── */
+
+.window {
+  position: relative;
+  padding: 0 clamp(1rem, 3vw, 2.75rem) clamp(1.5rem, 3vw, 2.5rem);
+  background-color: #1b4a3c;
+  background-image: radial-gradient(70% 75% at 50% 0%, rgb(255 222 140 / 0.62), rgb(255 211 107 / 0.2) 55%, transparent 80%), url("/paper.webp");
+  box-shadow: inset 0 16px 26px -8px rgb(2 20 15 / 0.75), inset 14px 0 22px -14px rgb(2 20 15 / 0.7), inset -14px 0 22px -14px rgb(2 20 15 / 0.6);
+  outline: 0.7rem solid var(--frame);
+  --frame: #fffaf0;
+}
+:global(:root[data-light="night"]) .window {
+  --frame: #c9a45a;
+  background-image: radial-gradient(75% 85% at 50% 0%, rgb(255 214 120 / 0.9), rgb(255 201 79 / 0.36) 55%, transparent 88%), url("/paper.webp");
+  box-shadow: inset 0 16px 26px -8px rgb(2 20 15 / 0.6), 0 0 90px rgb(255 201 79 / 0.24);
+}
+/* The sill. */
+.window::after {
+  content: "";
+  position: absolute;
+  left: -1.5rem;
+  right: -1.5rem;
+  top: calc(100% + 0.7rem);
+  height: 0.9rem;
+  background: var(--frame);
+  box-shadow: inset 0 -5px 5px -3px rgb(var(--shade) / 0.35), 0 14px 14px -4px rgb(var(--shade) / 0.5);
+}
+.pins {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2.4vw, 2.25rem);
+  /* Shadows stay inside the window. */
+  clip-path: inset(0 -1rem calc(-1 * clamp(1.5rem, 3vw, 2.5rem)));
+}
+.hang {
+  display: block;
+  transform-origin: 50% 0;
+}
+/* The strings are different lengths, as they would be. */
+.hang::before {
+  content: "";
+  display: block;
+  width: 1.5px;
+  height: var(--string);
+  margin-inline: auto;
+  background: rgb(255 244 214 / 0.85);
+}
+.pin {
+  position: relative;
+  display: block;
+}
+.pin img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 1px 2px rgb(2 20 15 / 0.5), 0 24px 26px -6px rgb(2 20 15 / 0.55), 0 50px 44px -10px rgb(2 20 15 / 0.4);
+}
+/* The clip that holds the paper. */
+.pin::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -0.4rem;
+  left: calc(50% - 0.55rem);
+  width: 1.1rem;
+  height: 0.95rem;
+  background: var(--lamp);
+  clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hang:hover,
+  .hang:focus-visible {
+    animation: swing 1.7s cubic-bezier(0.36, 0, 0.3, 1);
+  }
+  /* A little draught as the window goes by. */
+  @supports (animation-timeline: view()) {
+    .sway {
+      display: block;
+      transform-origin: 50% 0;
+      animation: sway linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes swing {
+  18% { rotate: 4.2deg; }
+  42% { rotate: -2.9deg; }
+  64% { rotate: 1.6deg; }
+  84% { rotate: -0.6deg; }
+}
+@keyframes sway {
+  0% { rotate: var(--sway); }
+  34% { rotate: calc(var(--sway) * -0.7); }
+  62% { rotate: calc(var(--sway) * 0.35); }
+  100% { rotate: calc(var(--sway) * -0.15); }
+}
+
+/* ── New on the blog ──────────────────────────────────────────────── */
+
+.posts li + li {
+  border-top: 2px solid var(--rule);
+}
+.post {
+  display: block;
+  padding: 1.15rem 0 1.25rem;
+}
+.post b {
+  display: block;
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+.post span {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--soft);
+  font-size: 1.0313rem;
+}
+.post b i {
+  font-style: normal;
+  background-image: linear-gradient(var(--mark), var(--mark));
+  background-repeat: no-repeat;
+  background-size: 0 2px;
+  background-position: 0 96%;
+  transition: background-size 0.45s var(--settle);
+}
+.post:hover b i { background-size: 100% 2px; }

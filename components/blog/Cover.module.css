@@ -1,0 +1,38 @@
+.cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  container-type: inline-size;
+  color: #12302a;
+  box-shadow: 0 0 0 0.5px rgb(var(--shade) / 0.35), 0 1px 2px rgb(var(--shade) / 0.35),
+    0 12px 16px -5px rgb(var(--shade) / 0.36), 0 28px 34px -14px rgb(var(--shade) / 0.42);
+}
+.cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.masthead {
+  position: absolute;
+  z-index: 1;
+  top: 5%;
+  left: 7.5%;
+  right: 4%;
+  font-size: 2.5rem;
+  font-size: 18cqi;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  text-wrap: wrap;
+}
+/* Light along the spine, and the grain of the paper. */
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg, rgb(255 255 255 / 0.3), transparent 1.8%, rgb(6 20 16 / 0.18) 3.2%, transparent 6%),
+    url("/paper.webp");
+  background-size: 100% 100%, 180px;
+}

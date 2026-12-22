@@ -1,16 +1,14 @@
-import {SITE} from "@/constants/site";
-import {ogSize, renderCard} from "@/lib/og";
+import fs from "node:fs";
+import path from "node:path";
+import {ogSize} from "@/lib/og";
 
-// Static route, generated once at build time. Feeds og:image and
-// twitter:image, and the Person schema's `image`.
-export const alt = `${SITE.name}, ${SITE.jobTitle}`;
+// The site's share card: a photo of the homepage's own hero, kept beside this
+// file. Take it again if the hero changes. Named by lib/meta.ts and by the
+// Person schema's `image`.
 export const size = ogSize;
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 
 export default function OpengraphImage() {
-  return renderCard({
-    kicker: SITE.roles.join(", "),
-    title: SITE.name,
-    line: SITE.hero.lede,
-  });
+  const photo = fs.readFileSync(path.join(process.cwd(), "app/share-card.jpg"));
+  return new Response(photo, {headers: {"content-type": contentType}});
 }

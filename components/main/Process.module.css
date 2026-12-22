@@ -1,0 +1,188 @@
+/* One page, four times: as a brief, a drawing, a marked-up draft, and live. */
+
+.steps {
+  display: grid;
+  gap: 2.75rem 1.5rem;
+}
+.step {
+  min-width: 0;
+}
+.sheet {
+  position: relative;
+  aspect-ratio: 1.42;
+  rotate: var(--tilt);
+  transition: rotate 0.5s var(--settle), translate 0.5s var(--settle);
+}
+.step:hover .sheet {
+  rotate: 0deg;
+  translate: 0 -6px;
+}
+.paper {
+  position: absolute;
+  inset: 0;
+  background-image: url("/paper.webp");
+  box-shadow: 0 1px 2px rgb(var(--shade) / 0.3), 0 14px 18px -8px rgb(var(--shade) / 0.36),
+    0 30px 38px -18px rgb(var(--shade) / 0.42);
+}
+
+/* 1. The brief, as it was typed. */
+.brief {
+  display: flex;
+  align-items: center;
+  padding: 1.25rem 1.4rem;
+  background-color: var(--butter);
+  color: var(--ink);
+  font-size: clamp(1rem, 1.28vw, 1.1875rem);
+  line-height: 1.42;
+  font-weight: 520;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.9rem), calc(100% - 1.9rem) 100%, 0 100%);
+}
+.fold {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+  background: linear-gradient(135deg, var(--fold) 50%, transparent 50%);
+  filter: drop-shadow(-1px -1px 2px rgb(var(--shade) / 0.35));
+}
+/* The brief is clipped to its folded corner, so its shadow goes on the sheet. */
+.step:first-child .sheet {
+  filter: drop-shadow(0 1px 1px rgb(var(--shade) / 0.3)) drop-shadow(0 12px 9px rgb(var(--shade) / 0.3));
+}
+.step { --fold: #ffe9b4; }
+:global(:root[data-light="night"]) .step { --fold: #8a6a22; }
+
+/* 2. The drawing. */
+.drawing {
+  background-color: #2f6f8f;
+}
+.drawing svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 3 and 4. The page itself. */
+.page {
+  overflow: hidden;
+  background-color: #10181d;
+}
+.page img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+}
+.marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.marks path {
+  fill: none;
+  stroke: #ff6a3d;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.note {
+  position: absolute;
+  white-space: nowrap;
+  background: #ff6a3d;
+  color: #1a0d06;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.4rem 0.6rem 0.5rem;
+  clip-path: polygon(0 2px, 100% 0, calc(100% - 3px) 100%, 2px calc(100% - 1px));
+}
+.live {
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.7rem 0.5rem;
+  color: #12302a;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.bar::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: #2f9e5b;
+}
+.live .shot {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.name {
+  margin-top: 1.7rem;
+}
+.line {
+  margin-top: 0.45rem;
+  color: var(--soft);
+  max-width: 34ch;
+}
+
+@media (min-width: 640px) {
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  /* The brief keeps its full width so it can be read; the rest sit beside
+     their words. */
+  .step:not(:first-child) {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+    align-items: center;
+  }
+  .step:not(:first-child) .sheet { grid-row: span 2; }
+  .step:not(:first-child) .name { margin-top: 0; align-self: end; }
+  .step:not(:first-child) .line { align-self: start; font-size: 1.0625rem; line-height: 1.4; }
+  .step:first-child .sheet { aspect-ratio: 2.1; }
+  .bar { font-size: 0.75rem; padding: 0.3rem 0.5rem 0.36rem; }
+  .bar::before { width: 0.5rem; height: 0.5rem; }
+  .note { font-size: 0.75rem; }
+}
+
+/* The red pencil draws as the page comes up the screen. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .marks path {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 90% cover 42%;
+    }
+    .note {
+      animation: pop linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 45%;
+    }
+  }
+}
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+}
+@keyframes pop {
+  0%, 60% { scale: 0; }
+}

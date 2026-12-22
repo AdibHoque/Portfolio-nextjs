@@ -1,52 +1,39 @@
+import fs from "node:fs";
+import path from "node:path";
 import {ImageResponse} from "next/server";
-import {LOGO_FOIL, LOGO_PATH} from "@/components/Logo";
+import {LOGO_DISC, LOGO_INK, LOGO_PATH} from "@/components/Logo";
+import {PAPER, type Paper} from "@/constants/paper";
 import {SITE} from "@/constants/site";
 
-// Shared renderer for social cards (the site card and one per blog post).
-// Satori needs static TTF files, so the two faces are fetched from Google
-// Fonts at build time as fixed instances: Anybody at its widest and
-// heaviest, Fraunces italic. If the fetch fails the card still renders in
-// the default face.
+// Shared renderer for the blog's share cards: a sheet of the paper stock,
+// the title in cut letters, and beside it the same covers or pins the page
+// shows. Rendered once, at build time, so the fonts and pictures are read
+// straight from the repo. (The homepage's card is a photo of its hero:
+// app/opengraph-image.tsx.)
 
 export const ogSize = {width: 1200, height: 630};
 
-type Font = {name: string; data: ArrayBuffer; weight: 400 | 800; style: "normal" | "italic"};
+const file = (p: string) => fs.readFileSync(path.join(process.cwd(), p));
+const dataUri = (p: string, type: string) => `data:${type};base64,${file(p).toString("base64")}`;
 
-async function googleFont(query: string, name: string, weight: Font["weight"], style: Font["style"]) {
-  const css = await fetch(`https://fonts.googleapis.com/css2?family=${query}`).then((r) => r.text());
-  const url = css.match(/src: url\((.+?)\) format\('truetype'\)/)?.[1];
-  if (!url) throw new Error(`No TTF for ${name}`);
-  const data = await fetch(url).then((r) => r.arrayBuffer());
-  return {name, data, weight, style} satisfies Font;
-}
+export type CardArt = {topic: string; label: string; paper: Paper} | {pin: string};
 
-async function loadFonts(): Promise<Font[]> {
-  try {
-    return await Promise.all([
-      googleFont("Anybody:wdth,wght@150,800", "Anybody", 800, "normal"),
-      googleFont("Fraunces:ital,wght@1,400", "Fraunces", 400, "italic"),
-    ]);
-  } catch {
-    return [];
-  }
-}
-
-const voidC = "#05070e";
-const text = "#eef3ff";
-const dim = "#a8b4cc";
-const foil = "linear-gradient(100deg, #8b93ff 0%, #5aa9ff 25%, #4fe0f0 50%, #5ef2bf 72%, #d8f66a 100%)";
-
-export async function renderCard({
+export function renderCard({
+  paper,
   kicker,
   title,
   line,
+  art,
 }: {
-  kicker: string;
+  paper: Paper;
+  kicker?: string;
   title: string;
-  line: string;
+  line?: string;
+  // One to three covers or pins, dealt like a hand of cards.
+  art: CardArt[];
 }) {
-  const fonts = await loadFonts();
-  const long = title.length > 40;
+  const size = title.length > 60 ? 58 : title.length > 24 ? 68 : 124;
+  const wide = art.length > 1 ? 224 : 300;
 
   return new ImageResponse(
     (
@@ -55,67 +42,91 @@ export async function renderCard({
           height: "100%",
           width: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "60px 72px",
-          backgroundColor: voidC,
-          backgroundImage:
-            "radial-gradient(circle at 12% 0%, rgba(139,147,255,0.35), transparent 45%), radial-gradient(circle at 92% 10%, rgba(79,224,240,0.28), transparent 40%), radial-gradient(circle at 70% 110%, rgba(90,169,255,0.3), transparent 45%)",
-          color: text,
-          fontFamily: "Anybody",
+          position: "relative",
+          backgroundColor: PAPER[paper],
+          color: LOGO_INK,
+          fontFamily: "Text",
         }}
       >
-        <div style={{display: "flex", fontSize: 32, color: dim, fontFamily: "Fraunces", fontStyle: "italic"}}>
-          {kicker}
-        </div>
-
         <div
           style={{
             display: "flex",
-            fontSize: long ? 60 : 108,
-            fontWeight: 800,
-            lineHeight: 0.98,
-            letterSpacing: "-0.02em",
-            textTransform: long ? "none" : "uppercase",
-            maxWidth: 1060,
+            flexDirection: "column",
+            justifyContent: "space-between",
+            width: art.length > 1 ? 610 : 730,
+            padding: "58px 0 54px 64px",
           }}
         >
-          {title}
-        </div>
+          <div style={{display: "flex", flexDirection: "column"}}>
+            {kicker && <div style={{display: "flex", fontSize: 30, marginBottom: 20}}>{kicker}</div>}
+            <div style={{display: "flex", fontFamily: "Cut", fontSize: size, lineHeight: 0.98, letterSpacing: "-0.012em"}}>
+              {title}
+            </div>
+            {line && <div style={{display: "flex", fontSize: 32, lineHeight: 1.35, marginTop: 26}}>{line}</div>}
+          </div>
 
-        <div style={{display: "flex", flexDirection: "column"}}>
-          <div style={{display: "flex", height: 4, width: "100%", backgroundImage: foil, borderRadius: 4}} />
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "flex-end",
-              paddingTop: 24,
-            }}
-          >
-            <div style={{display: "flex", fontSize: 30, color: dim, maxWidth: 800, lineHeight: 1.3, fontFamily: "Fraunces", fontStyle: "italic"}}>
-              {line}
-            </div>
-            <div style={{display: "flex", alignItems: "center", gap: 16, fontSize: 26, fontWeight: 800, color: text}}>
-              <div
-                style={{
-                  display: "flex",
-                  width: 48,
-                  height: 48,
-                  borderRadius: 48 * (14 / 64),
-                  backgroundImage: LOGO_FOIL,
-                }}
-              >
-                <svg width="48" height="48" viewBox="0 0 64 64">
-                  <path d={LOGO_PATH} fill={voidC} />
-                </svg>
-              </div>
-              {new URL(SITE.url).host}
-            </div>
+          <div style={{display: "flex", alignItems: "center", fontSize: 28}}>
+            <svg width="56" height="56" viewBox="0 0 64 64" style={{marginRight: 16}}>
+              <circle cx="32" cy="32" r="32" fill={paper === "butter" ? "#fff6df" : LOGO_DISC} />
+              <path d={LOGO_PATH} fill={LOGO_INK} />
+            </svg>
+            {`${SITE.name}, ${new URL(SITE.url).host}`}
           </div>
         </div>
+
+        {art.map((a, i) => {
+          const at = i - (art.length - 1) / 2;
+          return (
+            <div
+              key={i}
+              style={{
+                display: "flex",
+                position: "absolute",
+                width: wide,
+                height: wide * 1.5,
+                top: art.length > 1 ? 150 + Math.abs(at) * 26 : 92,
+                left: art.length > 1 ? 800 + at * 172 : 822,
+                transform: `rotate(${art.length > 1 ? at * 7 : 3}deg)`,
+                boxShadow: "0 26px 44px rgba(30, 24, 34, 0.42)",
+                overflow: "hidden",
+                backgroundColor: "pin" in a ? "#fff" : PAPER[a.paper],
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                alt=""
+                src={"pin" in a ? dataUri(`public${a.pin}`, "image/jpeg") : dataUri(`public/covers/${a.topic}.svg`, "image/svg+xml")}
+                width={wide}
+                height={wide * 1.5}
+              />
+              {"label" in a && (
+                <div
+                  style={{
+                    display: "flex",
+                    position: "absolute",
+                    top: wide * 0.075,
+                    left: wide * 0.075,
+                    width: wide * 0.88,
+                    fontFamily: "Cut",
+                    fontSize: wide * 0.18,
+                    lineHeight: 0.88,
+                    letterSpacing: "-0.02em",
+                  }}
+                >
+                  {a.label}
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     ),
-    {...ogSize, fonts}
+    {
+      ...ogSize,
+      fonts: [
+        {name: "Text", data: file("app/fonts/card-text.ttf"), weight: 500, style: "normal"},
+        {name: "Cut", data: file("app/fonts/card-cut.ttf"), weight: 800, style: "normal"},
+      ],
+    }
   );
 }

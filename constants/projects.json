@@ -2,7 +2,9 @@
   "ai_built": [
     {
       "title": "Cognition Ireland",
+      "short": "Cognition",
       "kind": "Business website",
+      "action": "Visit the website",
       "description": "A website for a video-ad studio: its ads, industry pages, pricing with a seasonal offer, and a project form that opens WhatsApp or email.",
       "image": "/ProjectImages/CognitionIreland.webp",
       "imageWidth": 1660,
@@ -20,7 +22,9 @@
     },
     {
       "title": "Noakhailla Agro",
+      "short": "Noakhailla",
       "kind": "Online store",
+      "action": "Visit the store",
       "description": "An online store for farm products, with stock tracking and cash-on-delivery ordering.",
       "image": "/ProjectImages/NoakhaillaAgro.png",
       "imageWidth": 1660,
@@ -40,7 +44,9 @@
     },
     {
       "title": "Marvel Watch Codex",
+      "short": "Marvel",
       "kind": "Web app",
+      "action": "Open the app",
       "description": "A phone-first Marvel guide with watch orders, character timelines, ratings and viewing tips.",
       "image": "/ProjectImages/MarvelWatchCodex.png",
       "imageWidth": 1661,
@@ -57,7 +63,9 @@
     },
     {
       "title": "Game Review Genie",
+      "short": "Genie",
       "kind": "Web app",
+      "action": "Open the app",
       "description": "A chess reviewer: paste a game and Stockfish grades every move and scores each player’s accuracy.",
       "image": "/ProjectImages/ChessReviewer.png",
       "imageWidth": 1663,

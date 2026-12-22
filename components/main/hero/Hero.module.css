@@ -1,0 +1,410 @@
+/* The hero is one drawing, placed in design units (see scene.ts). --u is one
+   unit: it grows with the window until either side runs out. */
+
+.hero {
+  --u: max(0.58px, min(100vw / 1440, (var(--screen) - 3.5rem) / 836));
+  --artw: 1440;
+  /* Wall on either side of the drawing. */
+  --side: max(0px, (100vw - var(--artw) * var(--u)) / 2);
+  /* The last term is the words: they stop shrinking before the drawing does. */
+  --tall: max(var(--screen) - 3.5rem, 836 * var(--u), 462 * var(--u) + 21.5rem);
+  position: relative;
+  height: var(--tall);
+  overflow: clip;
+  isolation: isolate;
+  background-image: linear-gradient(180deg, transparent 38%, var(--bg-2)), url("/paper.webp");
+}
+
+.art {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--artw) * var(--u));
+  margin-left: calc(var(--artw) * var(--u) / -2);
+  height: 100%;
+}
+
+/* Reads as one unit in px for the lamp script. */
+.ruler {
+  position: absolute;
+  width: calc(100 * var(--u));
+  visibility: hidden;
+}
+
+/* ── Things on the wall ───────────────────────────────────────────── */
+
+.word,
+.print,
+.shade,
+.lampAt {
+  --x: var(--wx);
+  --y: var(--wy);
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+}
+
+.word {
+  --s: var(--ws);
+  font-family: var(--font-cut), var(--font-text), sans-serif;
+  font-variation-settings: "FLAR" 100;
+  font-weight: 840;
+  font-size: calc(var(--s) * var(--u));
+  line-height: 1;
+  letter-spacing: -0.012em;
+  font-kerning: none;
+  white-space: nowrap;
+}
+.word span {
+  display: inline-block;
+}
+
+/* The letters are paper too: a grain, and a lit top edge. */
+.back {
+  z-index: 2;
+  color: var(--letter-1);
+  text-shadow: 0 -0.004em 0 var(--edge-1);
+}
+.front {
+  z-index: 9;
+  color: var(--letter-2);
+  text-shadow: 0 -0.004em 0 var(--edge-2), 0 0.005em 0 var(--under-2);
+}
+
+.print,
+.shade {
+  --w: var(--ww);
+  --h: var(--wh);
+  --t: var(--wt);
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  rotate: var(--t);
+}
+.print {
+  display: block;
+  color: inherit;
+  transition: translate 0.5s var(--settle), rotate 0.5s var(--settle);
+}
+.print img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: 0 0 0 0.5px rgb(var(--shade) / 0.5), 0 1px 1px rgb(var(--shade) / 0.35);
+}
+.print:hover,
+.print:focus-visible {
+  translate: 0 calc(-9 * var(--u));
+  rotate: 0deg;
+}
+.tag {
+  position: absolute;
+  font-size: max(0.875rem, calc(16 * var(--u)));
+  filter: drop-shadow(0 2px 2px rgb(var(--shade) / 0.4));
+}
+.app { z-index: 4; }
+.app img { border-radius: calc(7 * var(--u)); }
+.app .tag { right: calc(-12 * var(--u)); top: calc(118 * var(--u)); }
+.film { z-index: 6; }
+.film .tag { left: calc(-14 * var(--u)); top: calc(26 * var(--u)); rotate: -2deg; }
+.pin { z-index: 6; }
+.pin .tag { right: calc(-12 * var(--u)); bottom: calc(22 * var(--u)); rotate: 1.5deg; }
+
+/* ── Shadows ──────────────────────────────────────────────────────── */
+
+/* Each shadow is painted once, already soft, on its own layer. Moving the
+   lamp only slides the layers. */
+.cast {
+  --sx: var(--wsx);
+  --sy: var(--wsy);
+  display: inline-block;
+  will-change: transform;
+  transform: translate3d(calc(var(--sx) * var(--u)), calc(var(--sy) * var(--u)), 0);
+}
+.word.shadow {
+  color: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+.back.shadow {
+  z-index: 1;
+  text-shadow: 0 0 calc(9 * var(--u)) rgb(var(--shade) / 0.62);
+}
+.front.shadow {
+  z-index: 8;
+  text-shadow: 0 0 calc(17 * var(--u)) rgb(var(--shade) / 0.72);
+}
+.shade {
+  pointer-events: none;
+}
+.shade .cast {
+  position: absolute;
+  inset: 0;
+}
+.shade .cast::before {
+  content: "";
+  position: absolute;
+  inset: calc(3 * var(--u));
+  background: rgb(var(--shade) / 0.66);
+  filter: blur(calc(9 * var(--u)));
+}
+.shadeApp { z-index: 3; }
+.shadeFilm, .shadePin { z-index: 5; }
+
+/* ── The lamp ─────────────────────────────────────────────────────── */
+
+.lampAt {
+  --r: var(--wr);
+  width: 0;
+  height: 0;
+}
+/* Light on the wall, under everything. */
+.glow,
+.dusk {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+.glow {
+  width: calc(1900 * var(--u));
+  height: calc(1900 * var(--u));
+  left: calc(-950 * var(--u));
+  top: calc(-950 * var(--u));
+  background: var(--glow);
+}
+.lampLight { z-index: 0; }
+/* What the light doesn't reach, over the letters and prints. */
+.lampDusk { z-index: 10; }
+/* No bigger than it takes to cover the hero wherever the lamp can go (SWING
+   and STRETCH in useLamp.ts): on a sharp screen this layer is the page's
+   largest. */
+.dusk {
+  --reach: calc(2300 * var(--u));
+  --l: calc(1700 * var(--u) + var(--side));
+  --t: calc(420 * var(--u));
+  border-radius: 0;
+  left: calc(-1 * var(--l));
+  top: calc(-1 * var(--t));
+  width: calc(var(--l) + 1000 * var(--u) + var(--side));
+  height: calc(var(--t) + 285 * var(--u) + var(--tall));
+  background: radial-gradient(circle var(--reach) at var(--l) var(--t), var(--dusk));
+}
+.lampBody { z-index: 20; }
+.swing {
+  position: absolute;
+  will-change: transform;
+}
+/* The lamp hangs from a point far above; the cord runs up out of sight. */
+.lantern {
+  position: absolute;
+  left: calc(var(--r) * -1.7 * var(--u));
+  top: calc(var(--r) * -1.7 * var(--u));
+  width: calc(var(--r) * 3.4 * var(--u));
+  height: calc(var(--r) * 3.4 * var(--u));
+  overflow: visible;
+  pointer-events: none;
+}
+.cord {
+  position: absolute;
+  left: -0.75px;
+  bottom: calc(var(--r) * 1.05 * var(--u));
+  width: 1.5px;
+  height: 1400px;
+  background: var(--cord);
+}
+/* Grab the lamp itself. */
+.grab {
+  position: absolute;
+  left: calc(var(--r) * -1 * var(--u));
+  top: calc(var(--r) * -1 * var(--u));
+  width: calc(var(--r) * 2 * var(--u));
+  height: calc(var(--r) * 2 * var(--u));
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.grab:active { cursor: grabbing; }
+/* A paper tag on a string: pull it to switch day and night. */
+.pull {
+  position: absolute;
+  left: -2.25rem;
+  top: calc(var(--r) * 1.02 * var(--u));
+  width: 4.5rem;
+  display: grid;
+  justify-items: center;
+  padding-bottom: 0.5rem;
+  transition: translate 0.35s var(--settle);
+}
+.pull::before {
+  content: "";
+  width: 1.5px;
+  height: calc(8px + 18 * var(--u));
+  background: var(--string);
+}
+.pullTag {
+  padding: 0.7rem 0.75rem 0.5rem;
+  background: var(--pull);
+  color: #12302a;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1;
+  clip-path: polygon(26% 0, 74% 0, 100% 30%, 98% 100%, 2% 97%, 0 30%);
+}
+.pull:hover { translate: 0 6px; }
+.pull:active { translate: 0 15px; transition-duration: 0.08s; }
+
+/* ── Words ────────────────────────────────────────────────────────── */
+
+.copyAt {
+  position: absolute;
+  z-index: 12;
+  top: 0;
+  left: 50%;
+  margin-left: calc(var(--artw) * var(--u) / -2);
+}
+.copy {
+  position: absolute;
+  left: calc(56 * var(--u));
+  top: calc(462 * var(--u));
+  width: calc(336 * var(--u));
+}
+.role {
+  font-family: var(--font-cut), sans-serif;
+  font-variation-settings: "FLAR" 100;
+  font-weight: 800;
+  font-size: max(1.1rem, calc(26 * var(--u)));
+  line-height: 1.12;
+  letter-spacing: -0.006em;
+}
+.lede {
+  margin-top: calc(14 * var(--u));
+  font-size: max(0.95rem, calc(18.5 * var(--u)));
+  line-height: 1.45;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: calc(24 * var(--u));
+}
+
+/* ── Light, by day and by night ───────────────────────────────────── */
+
+.hero {
+  --glow: radial-gradient(closest-side, #fff2c9 0, rgb(255 243 210 / 0.93) 13%, rgb(255 246 226 / 0.72) 28%, rgb(250 248 238 / 0.42) 46%, rgb(244 248 246 / 0.17) 68%, rgb(240 248 250 / 0));
+  --dusk: transparent 18%, rgb(30 84 110 / 0.05) 34%, rgb(24 74 100 / 0.15) 60%;
+  --string: #f7f3e2;
+  --pull: #fffdf3;
+  --letter-1: #12302a;
+  --edge-1: #3b6157;
+  --letter-2: #fbfbf6;
+  --edge-2: #ffffff;
+  --under-2: #b9c6c0;
+  --cord: #12302a;
+}
+:global(:root[data-light="night"]) .hero {
+  --glow: radial-gradient(closest-side, #ffd98a 0, rgb(255 204 112 / 0.78) 11%, rgb(236 176 92 / 0.46) 25%, rgb(160 130 96 / 0.24) 45%, rgb(80 100 110 / 0.09) 70%, transparent);
+  --dusk: rgb(6 20 30 / 0) 7%, rgb(6 20 30 / 0.2) 15%, rgb(6 20 30 / 0.5) 30%, rgb(5 17 26 / var(--dusk-far, 0.7)) 55%;
+  --letter-1: #ffbe3d;
+  --edge-1: #ffe09a;
+  --letter-2: #ffe6b8;
+  --edge-2: #fffaf0;
+  --under-2: #a98a55;
+  --cord: #04121a;
+  --string: #ffe9b8;
+  --pull: #ffe9b8;
+}
+
+/* ── Tall: phones and upright tablets ─────────────────────────────── */
+
+@media (max-width: 819px), (max-aspect-ratio: 1/1) {
+  .hero {
+    --artw: 390;
+    /* The words under the drawing. It gives way until they, and the tabs, fit
+       the window too, but not so far that the name turns small. */
+    --say: 14.5rem;
+    --u: min(100vw / 390, max(0.86px, min((var(--screen) - var(--say) - var(--tabs-h)) / 522, 1.9px)));
+    /* Only the light needs to know: more than the drawing and words take. */
+    --tall: calc(522 * var(--u) + 40rem);
+    height: auto;
+    padding-bottom: 4.5rem;
+  }
+  /* The words start just past the end of the q's shadow. */
+  .art {
+    position: relative;
+    height: calc(522 * var(--u));
+  }
+  .word,
+  .print,
+  .shade,
+  .lampAt {
+    --x: var(--tx);
+    --y: var(--ty);
+  }
+  .word { --s: var(--ts); }
+  .print,
+  .shade {
+    --w: var(--tw);
+    --h: var(--th);
+    --t: var(--tt);
+  }
+  .cast {
+    --sx: var(--tsx);
+    --sy: var(--tsy);
+  }
+  .lampAt { --r: var(--tr); }
+  .back.shadow { text-shadow: 0 0 calc(5 * var(--u)) rgb(var(--shade) / 0.62); }
+  .front.shadow { text-shadow: 0 0 calc(8 * var(--u)) rgb(var(--shade) / 0.72); }
+  .shade .cast::before {
+    inset: calc(2 * var(--u));
+    filter: blur(calc(5 * var(--u)));
+  }
+  .hero {
+    --dusk-far: 0.5;
+  }
+  .glow {
+    width: calc(900 * var(--u));
+    height: calc(900 * var(--u));
+    left: calc(-450 * var(--u));
+    top: calc(-450 * var(--u));
+  }
+  .dusk {
+    --reach: calc(1000 * var(--u));
+    --l: calc(520 * var(--u) + var(--side));
+    --t: calc(292 * var(--u));
+    width: calc(var(--l) + 618 * var(--u) + var(--side));
+    height: calc(var(--t) + 390 * var(--u) + var(--tall));
+  }
+  .tag { font-size: 0.8125rem; padding: 0.35rem 0.6rem 0.45rem; }
+  .app .tag { right: auto; left: 41%; top: calc(16 * var(--u)); }
+  .film .tag { left: calc(-8 * var(--u)); top: calc(14 * var(--u)); }
+  .pin .tag { right: calc(-6 * var(--u)); bottom: calc(14 * var(--u)); }
+  .copyAt {
+    position: relative;
+    left: auto;
+    margin: 0;
+  }
+  .copy {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: calc(350 * var(--u));
+    min-width: min(100% - 2.5rem, 20rem);
+    margin-inline: auto;
+  }
+  .role { font-size: 1.6rem; text-wrap: balance; }
+  .lede { font-size: 1.125rem; margin-top: 0.75rem; }
+  .actions { margin-top: 1.4rem; }
+}
+
+/* With this much width the words need fewer lines. They keep the drawing's
+   left edge and run on past its right. */
+@media (min-width: 700px) and (max-width: 819px), (min-width: 820px) and (max-aspect-ratio: 1/1) {
+  .hero {
+    --say: 11.5rem;
+  }
+  .copy {
+    width: auto;
+    margin-inline: calc((100% - 350 * var(--u)) / 2) 2rem;
+  }
+}

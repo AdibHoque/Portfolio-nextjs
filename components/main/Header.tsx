@@ -1,169 +1,135 @@
 "use client";
 
 import Link from "next/link";
+import {usePathname} from "next/navigation";
 import {useEffect, useRef, useState} from "react";
-import Magnetic from "@/components/fx/Magnetic";
+import LightSwitch from "@/components/LightSwitch";
 import Logo from "@/components/Logo";
 import {SITE} from "@/constants/site";
 
-// Absolute hash links so they work from the blog and legal pages too.
+// Absolute hash links, so they work from the blog and legal pages too.
 const links = [
-  {label: "Work", href: "/#work"},
+  {label: "Apps", href: "/#work"},
   {label: "Films", href: "/#films"},
   {label: "Picks", href: "/#picks"},
   {label: "Blog", href: "/blog"},
   {label: "About", href: "/#about"},
 ];
 
-export default function Header() {
-  const [open, setOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  // Whether the panel was open on the previous render, so focus moves back to
-  // the toggle only on a close, never on mount.
-  const wasOpen = useRef(false);
-
-  // Slides away while reading down, comes back on any scroll up.
+// Which homepage section is on screen, as its link. Undefined elsewhere.
+function useHere(pathname: string) {
+  const [here, setHere] = useState<string>();
   useEffect(() => {
-    let last = window.scrollY;
+    if (pathname.startsWith("/blog")) {
+      setHere("/blog");
+      return;
+    }
+    setHere(undefined);
+    if (pathname !== "/") return;
+    const marks = links.flatMap((l) => {
+      const el = l.href.startsWith("/#") ? document.getElementById(l.href.slice(2)) : null;
+      return el ? [{el, href: l.href}] : [];
+    });
+    // A section is "here" while it crosses the middle of the window.
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const href = marks.find((m) => m.el === e.target)?.href;
+          setHere((was) => (e.isIntersecting ? href : was === href ? undefined : was));
+        }
+      },
+      {rootMargin: "-50% 0px -50% 0px"}
+    );
+    marks.forEach((m) => seen.observe(m.el));
+    return () => seen.disconnect();
+  }, [pathname]);
+  return here;
+}
+
+// Desktop: a line of links across the top that steps aside while you read
+// down and comes back when you scroll up. Phones and upright tablets: the same
+// links as a row of tabs along the bottom, with nothing hidden in a menu.
+export default function Header() {
+  const pathname = usePathname();
+  const here = useHere(pathname);
+  const [away, setAway] = useState(false);
+  const [top, setTop] = useState(true);
+  const last = useRef(0);
+
+  useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 40);
-      setHidden(y > 300 && y > last);
-      last = y;
+      setTop(y < 24);
+      if (Math.abs(y - last.current) > 6) {
+        setAway(y > 240 && y > last.current);
+        last.current = y;
+      }
     };
     onScroll();
     window.addEventListener("scroll", onScroll, {passive: true});
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Tells sticky things (the project folders) how much of the top is taken.
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [open]);
+    document.documentElement.style.setProperty("--header", top || away ? "0px" : "var(--header-h)");
+  }, [top, away]);
 
-  // Return focus after the panel has actually closed. Focusing in the same
-  // tick as setOpen loses the race with the `hidden` attribute and focus
-  // falls to <body>.
-  useEffect(() => {
-    if (wasOpen.current && !open) toggleRef.current?.focus();
-    wasOpen.current = open;
-  }, [open]);
+  const home = pathname === "/";
+  // Tabs stay put on the homepage; on a post they make room for the text.
+  const tabsAway = away && pathname.startsWith("/blog/") && !pathname.startsWith("/blog/topic");
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-[70] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        // No transform at rest: a transformed header would trap the fixed
-        // mobile panel inside its own 80px box.
-        hidden && !open ? "-translate-y-full" : ""
-      }`}
-    >
-      <div className="shell flex h-20 items-center justify-between gap-6">
-        <Link
-          href="/"
-          onClick={() => setOpen(false)}
-          className="group flex items-center gap-3"
-          aria-label={`${SITE.name}, home`}
-        >
-          <Logo size={40} className="shadow-[0_10px_30px_-12px_rgba(79,224,240,0.6)]" />
-          <span
-            className="hidden text-[15px] font-bold sm:block"
-            style={{fontVariationSettings: '"wdth" 125'}}
-          >
-            {SITE.name}
-          </span>
-        </Link>
-
-        <nav
-          aria-label="Primary"
-          className={`hidden rounded-full px-2 py-1.5 transition-colors duration-500 md:block ${
-            scrolled ? "glass" : "border border-transparent"
-          }`}
-        >
-          <ul className="flex items-center">
-            {links.map((l) => (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  className="group block rounded-full px-4 py-2 text-[14px] font-semibold text-dim transition-colors hover:text-text"
-                  style={{fontVariationSettings: '"wdth" 115'}}
-                >
-                  {/* On hover the label rolls up and a foil copy rolls in. */}
-                  <span className="relative block overflow-hidden">
-                    <span className="block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
-                      {l.label}
-                    </span>
-                    <span
-                      aria-hidden
-                      className="foil-text absolute inset-0 block translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0"
-                    >
-                      {l.label}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <Magnetic className="hidden md:inline-block">
-            <Link href="/#contact" className="btn-foil px-5 py-2.5 text-sm">
-              Say hello
-            </Link>
-          </Magnetic>
-          <button
-            ref={toggleRef}
-            type="button"
-            onClick={() => setOpen(!open)}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            className="glass rounded-full px-5 py-2.5 text-sm font-bold md:hidden"
-          >
-            {open ? "Close" : "Menu"}
-          </button>
-        </div>
-      </div>
-
-      <div
-        id="mobile-nav"
-        hidden={!open}
-        className="fixed inset-0 top-20 z-[-1] overflow-y-auto bg-void md:hidden"
+    <>
+      <header
+        className={`site-header ${top ? "is-top" : "is-stuck room-paper"} ${away ? "is-away" : ""}`}
       >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(60% 40% at 80% 10%, rgba(90,169,255,0.25), transparent 70%), radial-gradient(50% 40% at 10% 90%, rgba(139,147,255,0.2), transparent 70%)",
-          }}
-        />
-        <nav aria-label="Mobile" className="shell relative pb-10 pt-6">
-          <ul>
-            {[...links, {label: "Say hello", href: "/#contact"}].map((l) => (
-              <li key={l.href} className="border-b border-line">
-                <Link
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="display block py-5 text-[11.5vw] leading-none"
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 text-sm text-dim">{SITE.tagline}</p>
-        </nav>
-      </div>
-    </header>
+        <div className="shell flex h-[4.5rem] items-center gap-6 bar:h-[--header-h] bar:max-lg:gap-4">
+          <Link href="/" className="flex items-center gap-3" aria-label={`${SITE.name}, home`}>
+            <Logo size={42} />
+            {/* Where the row is tight, the mark stands alone. */}
+            <span
+              className={`cut whitespace-nowrap text-[1.25rem] ${
+                home && top ? "sr-only" : "hidden min-[480px]:block bar:max-[959px]:hidden"
+              }`}
+            >
+              {SITE.name}
+            </span>
+          </Link>
+
+          <nav aria-label="Main" className="hidden bar:block lg:ml-3">
+            <ul className="flex items-center gap-1 lg:gap-2">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} aria-current={here === l.href ? "true" : undefined} className="nav-link">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="ml-auto flex items-center gap-2 sm:gap-4">
+            {/* In the hero the lamp itself has the switch. */}
+            <LightSwitch className={home && top ? "hidden" : ""} />
+            <Link href="/#contact" className="btn btn-sm">
+              Start a project
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <nav aria-label="Main" className={`tabs room-paper bar:hidden ${tabsAway ? "is-away" : ""}`}>
+        <ul>
+          {links.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} aria-current={here === l.href ? "true" : undefined}>
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </>
   );
 }

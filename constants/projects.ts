@@ -4,8 +4,12 @@ import raw from "./projects.json";
 // pixel size so next/image reserves the right box and never crops it.
 export interface BuiltProject {
   title: string;
+  // One word of the title, for its folder tab on phones.
+  short: string;
   // Plain-language type of product, e.g. "Online store".
   kind: string;
+  // What the button to the live product says, e.g. "Visit the store".
+  action: string;
   description: string;
   link: string;
   image: string;

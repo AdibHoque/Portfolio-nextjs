@@ -1,0 +1,53 @@
+.cutting {
+  position: relative;
+  width: min(100%, 25rem);
+  margin-inline: auto;
+  aspect-ratio: 0.82;
+}
+.hole,
+.slipped {
+  position: absolute;
+  inset: 0 12% 6% 6%;
+}
+.hole,
+.page {
+  clip-path: polygon(0 1%, 98.5% 0, 100% 99%, 1.5% 100%);
+}
+/* Through the hole: the lamp's yellow, and the shadow of the paper's edge. */
+.hole {
+  background:
+    linear-gradient(rgb(120 70 0 / 0.55), transparent 9%),
+    linear-gradient(90deg, rgb(120 70 0 / 0.4), transparent 8%),
+    radial-gradient(90% 70% at 60% 45%, #ffe39a, var(--lamp) 55%, #eeb033);
+}
+.cutting {
+  filter: drop-shadow(0 1px 0 rgb(255 255 255 / 0.5));
+}
+/* The shadow is on the wrapper: the page itself is clipped to its cut. */
+.slipped {
+  transform: translate(17%, 13%) rotate(8deg);
+  filter: drop-shadow(0 2px 2px rgb(var(--shade) / 0.3)) drop-shadow(0 18px 16px rgb(var(--shade) / 0.34));
+}
+.page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 12% 11%;
+  background-color: var(--bg);
+  background-image: url("/paper.webp");
+  background-size: 180px;
+}
+.page > span {
+  font-size: clamp(5rem, 15vw, 8.5rem);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.4rem;
+}
+.page i {
+  height: 0.7rem;
+  background: var(--rule);
+}
+.page i:last-child {
+  width: 58%;
+}

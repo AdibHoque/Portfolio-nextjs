@@ -1,8 +1,8 @@
 # adibhoque.me
 
-The site of Adib Hoque: AI builder, content creator and affiliate marketer. It shows the apps he builds by directing AI agents, his video ads and content, and a blog (at `/blog`) of gift guides, product picks and AI tool notes that his Pinterest brand, Velvet & Vanity, links to.
+The site of Adib Hoque: AI builder, content creator and affiliate marketer. It shows apps built by directing AI agents, video ads and content, and a blog (at `/blog`) of gift guides, product picks and AI tool notes that the Pinterest brand Velvet & Vanity links to.
 
-Built with Next.js 13 (App Router), TypeScript, Tailwind CSS and GSAP, with a small WebGL shader for the hero.
+Built with Next.js 13 (App Router), TypeScript, Tailwind CSS and CSS Modules. The whole site is static, and has a day and a night version.
 
 ## Run it
 
@@ -17,14 +17,16 @@ npm run lint
 
 | To change | Edit |
 | --- | --- |
-| Name, profiles, homepage copy, FAQ, Amazon store ID | `constants/site.ts` |
-| Projects | `constants/projects.json` (add `imageWidth`/`imageHeight` for each screenshot) |
+| Name, profiles, homepage copy, the three roles and their tools, FAQ, Amazon store ID | `constants/site.ts` |
+| Projects | `constants/projects.json` (each needs `short`, `action` and the screenshot's `imageWidth`/`imageHeight`) |
 | Video ads | `constants/films.ts` |
 | Blog posts | `content/blog/*.md` (pin images in `public/blog/<slug>/`) |
-| Colors and type | `app/globals.css`, `tailwind.config.ts` |
+| Colors by day and night, type | `app/globals.css` (the "rooms"), `constants/paper.ts` |
+| The hero | `components/main/hero/scene.ts` (where everything stands), `useLamp.ts` (how the lamp swings) |
+| Cover and hat drawings | `public/covers/<topic>.svg`, `public/hats/*.svg` |
 | Logo | `components/Logo.tsx` (the icon files in `app/` and `public/icons/` are drawn from it) |
-| Scroll animation | data attributes read by `components/fx/Motion.tsx` |
-| Page titles, share cards, canonical links | `lib/meta.ts` (`pageMetadata()` on each page) |
+| Page titles, canonical links | `lib/meta.ts` (`pageMetadata()` on each page) |
+| Share cards | `lib/og.tsx` (blog), `app/share-card.jpg` (homepage: a 1200×630 photo of the hero) |
 | Structured data, `/llms.txt` | `lib/schema.ts`, `lib/llms.ts` (both built from the data above) |
 
 ## Writing a blog post
@@ -61,7 +63,7 @@ Write the post in Markdown. Put a product card on its own line:
 [[product:candle-warmer]]
 ```
 
-Affiliate posts get the disclosure note automatically. Amazon links get the store ID and `rel="sponsored"` automatically. Don't add Amazon product photos or prices; a pin image must be our own pin graphic.
+A post without a pin gets its topic's cover, so it needs no artwork. Affiliate posts get the disclosure note automatically. Amazon links get the store ID and `rel="sponsored"` automatically. Don't add Amazon product photos or prices; a pin image must be our own pin graphic.
 
 Old `/journal/...` links redirect to `/blog/...` (see `next.config.js`).
 
